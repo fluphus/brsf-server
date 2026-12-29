@@ -21,4 +21,27 @@
   <ItemGroup>
     <EmbeddedResource Include="labels.json" LogicalName="Brs.Local.Management.Labels.json" />
   </ItemGroup>
+  <!-- The optional repository cover is cached at restore time. The WebView never contacts GitHub. -->
+  <PropertyGroup>
+    <LoginCoverFile>$(BaseIntermediateOutputPath)brsf-cover-f446f828.jpg</LoginCoverFile>
+    <_LoginCoverSha256>48cad306375b55e8626f145265b5c16559d122292af3b6e407e2988ff280b454</_LoginCoverSha256>
+  </PropertyGroup>
+  <Target Name="RestoreLoginCover" AfterTargets="_GenerateRestoreProjectSpec"
+          Condition="'$(FetchLoginCover)' != 'false' and '$(DesignTimeBuild)' != 'true'">
+    <GetFileHash Files="$(LoginCoverFile)" Algorithm="SHA256" Condition="Exists('$(LoginCoverFile)')">
+      <Output TaskParameter="Hash" PropertyName="_CachedCoverHash" />
+    </GetFileHash>
+    <DownloadFile Condition="'$(_CachedCoverHash)' != '$(_LoginCoverSha256)'" SkipUnchangedFiles="false"
+                  SourceUrl="https://repository-images.githubusercontent.com/1440778528/f446f828-3b6d-491b-b8a6-15fd2cf9a784"
+                  DestinationFolder="$(BaseIntermediateOutputPath)" DestinationFileName="brsf-cover-f446f828.jpg"
+                  Timeout="6000" Retries="0" ContinueOnError="WarnAndContinue" />
+  </Target>
+  <Target Name="EmbedLoginCover" BeforeTargets="AssignTargetPaths" Condition="Exists('$(LoginCoverFile)')">
+    <GetFileHash Files="$(LoginCoverFile)" Algorithm="SHA256">
+      <Output TaskParameter="Hash" PropertyName="LoginCoverHash" />
+    </GetFileHash>
+    <ItemGroup Condition="'$(LoginCoverHash)' == '$(_LoginCoverSha256)'">
+      <EmbeddedResource Include="$(LoginCoverFile)" LogicalName="Brs.Local.Management.LoginCover.jpg" />
+    </ItemGroup>
+  </Target>
 </Project>

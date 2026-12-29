@@ -1,5 +1,170 @@
 // Stable source-message IDs; interpolation values never select translation keys.
 export const messages = {
+  "维护中 {p0}": {
+    "zh": "维护中 {p0}",
+    "ja": "メンテ中 {p0}",
+    "en": "Maintenance {p0}"
+  },
+  "进入维护": {
+    "zh": "进入维护",
+    "ja": "メンテ開始",
+    "en": "Enter maintenance"
+  },
+  "结束维护": {
+    "zh": "结束维护",
+    "ja": "終了",
+    "en": "End"
+  },
+  "选择账号（导航）": {
+    "zh": "账号",
+    "ja": "セーブ",
+    "en": "Saves"
+  },
+  "资源（导航）": {
+    "zh": "资源",
+    "ja": "資源",
+    "en": "Items"
+  },
+  "装备（导航）": {
+    "zh": "装备",
+    "ja": "装備",
+    "en": "Gear"
+  },
+  "收藏（导航）": {
+    "zh": "收藏",
+    "ja": "収集",
+    "en": "Extras"
+  },
+  "搜索名称或编号": {
+    "zh": "搜索名称或编号",
+    "ja": "名前・IDを検索",
+    "en": "Name or ID"
+  },
+  "查找道具": {
+    "zh": "查找道具",
+    "ja": "アイテム検索",
+    "en": "Find item"
+  },
+  "搜索收藏": {
+    "zh": "搜索收藏",
+    "ja": "コレクション検索",
+    "en": "Search collection"
+  },
+  "浅色主题": {
+    "zh": "浅色主题",
+    "ja": "ライトテーマ",
+    "en": "Light theme"
+  },
+  "深色主题": {
+    "zh": "深色主题",
+    "ja": "ダークテーマ",
+    "en": "Dark theme"
+  },
+  "显示密钥": {
+    "zh": "显示密钥",
+    "ja": "キーを表示",
+    "en": "Show owner key"
+  },
+  "切换账号": {
+    "zh": "切换账号",
+    "ja": "アカウント切替",
+    "en": "Switch account"
+  },
+  "取消": {
+    "zh": "取消",
+    "ja": "キャンセル",
+    "en": "Cancel"
+  },
+  "还没有本地账号": {
+    "zh": "还没有本地账号",
+    "ja": "ローカルアカウントがありません",
+    "en": "No local accounts yet"
+  },
+  "导出的 JSON 仅供查看，不能用于恢复存档。": {
+    "zh": "导出的 JSON 仅供查看，不能用于恢复存档。",
+    "ja": "書き出した JSON は閲覧用です。復元には使えません。",
+    "en": "The exported JSON is for reference only. It cannot restore a save."
+  },
+  "已选择 {p0} 项": {
+    "zh": "已选择 {p0} 项",
+    "ja": "{p0} 件選択中",
+    "en": "{p0} selected"
+  },
+  "清空选择": {
+    "zh": "清空选择",
+    "ja": "選択を解除",
+    "en": "Clear selection"
+  },
+  "创建时间": {
+    "zh": "创建时间",
+    "ja": "作成日時",
+    "en": "Created"
+  },
+  "设置": {
+    "zh": "设置",
+    "ja": "設定",
+    "en": "Settings"
+  },
+  "本机服务": {
+    "zh": "本机服务",
+    "ja": "ローカルサーバー",
+    "en": "Local server"
+  },
+  "进入维护会退出游戏登录。": {
+    "zh": "进入维护会退出游戏登录。",
+    "ja": "プレイヤーはログアウトします。",
+    "en": "Signs the player out of the game."
+  },
+  "恢复原值": {
+    "zh": "恢复原值",
+    "ja": "元に戻す",
+    "en": "Reset changes"
+  },
+  "选择": {
+    "zh": "选择",
+    "ja": "選択",
+    "en": "Select"
+  },
+  "补齐 {p0} 项": {
+    "zh": "补齐 {p0} 项",
+    "ja": "未所持 {p0} 件を追加",
+    "en": "Add {p0} missing"
+  },
+  "补齐前 {p0} 项": {
+    "zh": "补齐前 {p0} 项",
+    "ja": "未所持の先頭 {p0} 件を追加",
+    "en": "Add first {p0} missing"
+  },
+  "拉满": {
+    "zh": "拉满",
+    "ja": "最大強化",
+    "en": "Max out"
+  },
+  "添加": {
+    "zh": "添加",
+    "ja": "追加",
+    "en": "Add"
+  },
+  "授予": {
+    "zh": "授予",
+    "ja": "付与",
+    "en": "Grant"
+  },
+  "解锁": {
+    "zh": "解锁",
+    "ja": "ロック解除",
+    "en": "Unlock"
+  },
+  "预览": {
+    "zh": "预览",
+    "ja": "プレビュー",
+    "en": "Preview"
+  },
+  "旧的引继资料将失效。": {
+    "zh": "旧的引继资料将失效。",
+    "ja": "以前の引き継ぎ情報は無効になります。",
+    "en": "The previous transfer credentials will stop working."
+  },
   "资源": {
     "zh": "资源",
     "ja": "リソース",
@@ -278,7 +443,7 @@ export const messages = {
   "兵装 / 装备": {
     "zh": "兵装 / 装备",
     "ja": "兵装 / 装備",
-    "en": "Units / Equipment"
+    "en": "Units / Gear"
   },
   "账号": {
     "zh": "账号",
@@ -402,8 +567,8 @@ export const messages = {
   },
   "下载整服备份": {
     "zh": "下载整服备份",
-    "ja": "全体バックアップをダウンロード",
-    "en": "Download server backup"
+    "ja": "全体バックアップ",
+    "en": "Server backup"
   },
   "{p0} 个账号": {
     "zh": "{p0} 个账号",
@@ -550,6 +715,21 @@ export const messages = {
     "ja": "このページの兵装を選択",
     "en": "Select units on this page"
   },
+  "暂无兵装": {
+    "zh": "暂无兵装",
+    "ja": "所持している兵装はありません",
+    "en": "No units owned"
+  },
+  "暂无装备": {
+    "zh": "暂无装备",
+    "ja": "所持している装備はありません",
+    "en": "No equipment owned"
+  },
+  "装备库存已满": {
+    "zh": "装备库存已满",
+    "ja": "装備の所持上限に達しました",
+    "en": "Equipment inventory full"
+  },
   "没有匹配的兵装。": {
     "zh": "没有匹配的兵装。",
     "ja": "該当する兵装はありません。",
@@ -576,7 +756,7 @@ export const messages = {
     "en": "Search name, ID or instance"
   },
   "拉满全部已有": {
-    "zh": "拉满全部已有",
+    "zh": "全部拉满",
     "ja": "所持分をすべて最大強化",
     "en": "Max all owned"
   },
@@ -636,9 +816,9 @@ export const messages = {
     "en": "Type"
   },
   "成长目标": {
-    "zh": "成长目标",
-    "ja": "育成目標",
-    "en": "Growth targets"
+    "zh": "调整成长",
+    "ja": "育成を変更",
+    "en": "Edit growth"
   },
   "添加装备": {
     "zh": "添加装备",
@@ -680,8 +860,23 @@ export const messages = {
     "ja": "対象兵装",
     "en": "Related unit"
   },
+  "默认外观": {
+    "zh": "默认外观",
+    "ja": "通常ビジュアル",
+    "en": "Default appearance"
+  },
+  "觉醒外观": {
+    "zh": "觉醒外观",
+    "ja": "覚醒ビジュアル",
+    "en": "Awakened appearance"
+  },
+  "默认可用": {
+    "zh": "默认可用",
+    "ja": "初期解放済み",
+    "en": "Included"
+  },
   "需先拥有母卡": {
-    "zh": "需先拥有母卡",
+    "zh": "需先拥有兵装",
     "ja": "対象兵装の所持が必要",
     "en": "Requires base unit"
   },
@@ -765,10 +960,10 @@ export const messages = {
     "ja": "全体",
     "en": "Global"
   },
-  "对所有账号生效。切换后完全退出并重新启动游戏，各期进度保留。": {
-    "zh": "对所有账号生效。切换后完全退出并重新启动游戏，各期进度保留。",
-    "ja": "全アカウントに適用されます。変更後はゲームを完全終了して再起動してください。各期の進行状況は保持されます。",
-    "en": "Applies to all accounts. Fully quit and restart the game after changing. Progress for each period is preserved."
+  "所有账号共用，切换后保留各期进度。": {
+    "zh": "所有账号共用，切换后保留各期进度。",
+    "ja": "全アカウント共通です。各期の進行状況は保持されます。",
+    "en": "Applies to all accounts. Progress for each period is preserved."
   },
   "高度精鋭戦": {
     "zh": "高度精鋭戦",
@@ -1055,10 +1250,10 @@ export const messages = {
     "ja": "項目",
     "en": "Entry"
   },
-  "展开 {p0} 项变更明细": {
-    "zh": "展开 {p0} 项变更明细",
-    "ja": "{p0} 件の変更詳細を表示",
-    "en": "Expand {p0} changed entries"
+  "{p0} 项变更": {
+    "zh": "{p0} 项变更",
+    "ja": "変更 {p0} 件",
+    "en": "{p0} changes"
   },
   "{p1} 项 · {p2} 处变化": {
     "zh": "{p1} 项 · {p2} 处变化",
@@ -1105,15 +1300,10 @@ export const messages = {
     "ja": "引き継ぎ情報再発行の確認",
     "en": "Confirm credential reissue"
   },
-  "。新号特典会在完成教程后首次进入主页时发放。": {
-    "zh": "。新号特典会在完成教程后首次进入主页时发放。",
-    "ja": "。新規特典はチュートリアル終了後、最初のホーム画面で配布されます。",
-    "en": ". New account rewards are granted on the first home visit after the tutorial."
-  },
-  "创建账号 ": {
-    "zh": "创建账号 ",
-    "ja": "アカウントを作成： ",
-    "en": "Create account "
+  "完成教程后首次进入主页时发放新号特典。": {
+    "zh": "完成教程后首次进入主页时发放新号特典。",
+    "ja": "新規特典はチュートリアル終了後、最初のホーム画面で配布されます。",
+    "en": "Rewards arrive on the first visit to Home after the tutorial."
   },
   "（UID {p1}）重新发行引继资料。": {
     "zh": "（UID {p1}）重新发行引继资料。",
@@ -1221,9 +1411,9 @@ export const messages = {
     "en": " Lock after adding"
   },
   "当前库存剩余容量 {p1} 件，本次最多添加 {p2} 件": {
-    "zh": "当前库存剩余容量 {p1} 件，本次最多添加 {p2} 件",
+    "zh": "剩余 {p1} 个空位，单次最多 {p2} 件",
     "ja": "空き容量 {p1} 個、今回追加できるのは最大 {p2} 個",
-    "en": "{p1} inventory slots free; add up to {p2} this time"
+    "en": "{p1} free slots · {p2} per grant"
   },
   "添加数量": {
     "zh": "添加数量",

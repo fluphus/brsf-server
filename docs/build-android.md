@@ -1,6 +1,6 @@
 # Android 构建
 
-宿主版本为 0.1.14（versionCode 15），包名 `org.brsfragment.localhost`，最低 Android 7.0 / API 24。APK 包含 arm64 和 x64 宿主、完整本地后端与管理 WebUI，提供中文、日文和英文。它不包含游戏客户端。
+宿主版本为 0.1.15（versionCode 16），包名 `org.brsfragment.localhost`，最低 Android 7.0 / API 24。APK 包含 arm64 和 x64 宿主、完整本地后端与管理 WebUI，提供中文、日文和英文。它不包含游戏客户端。
 
 使用仓库 `global.json` 指定的 .NET 10 SDK、Android workload、JDK 21 和 Android SDK 36。在配置好 SDK 的开发环境中运行：
 

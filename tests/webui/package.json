@@ -2,7 +2,7 @@
   "name": "brs-local-webui-tests",
   "private": true,
   "scripts": {
-    "test": "node check.cjs && node locale.cjs && node navigation-css.cjs"
+    "test": "node check.cjs && node locale.cjs && node navigation-css.cjs && node workspace.cjs"
   },
   "engines": {
     "node": ">=24"

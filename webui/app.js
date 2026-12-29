@@ -1,14 +1,6 @@
 import { t, labels, getLanguage, getLocale, getPreference, setLanguagePreference, onLanguageChange, retranslate, apiErrorMessage } from './i18n.js';
-import { catalogLocales } from './catalog-locales.js';
+import { catalogLocales, localDisplayNames, materialDisplay } from './catalog-locales.js';
 import { ManagementApi, ApiError, operationId, randomPassword, expiryMillis, definitionId, definitionName, growthLimits } from './api.js';
-
-/* LOCAL_DISPLAY_NAMES_START */
-const localDisplayNames = {"cards":{"30010002":{"nameZh":"柚月［新兵］","nameJa":"ユズキ[Newbie]","nameEn":"Yuzuki","source":"local-translation"},"30010003":{"nameZh":"芙琳［新兵］","nameJa":"フーリン[Newbie]","nameEn":"Hu-rin","source":"local-translation"},"30010004":{"nameZh":"娜拉［新兵］","nameJa":"ナラ[Newbie]","nameEn":"Nara","source":"local-translation"},"40060015":{"nameZh":"娜奥米［森林迷彩］","nameJa":"ナオミ[森然迷彩]","nameEn":"Naomi","source":"local-translation"},"40080014":{"nameZh":"格蕾丝［蔬菜骚动］","nameJa":"グレイス[Vegetable panic]","nameEn":"Grace","source":"local-translation"},"40110011":{"nameZh":"薇尔玛［救世旋律］","nameJa":"ウィルマ[救世の旋律]","nameEn":"Wilma","source":"local-translation"},"40120010":{"nameZh":"科尔瓦［风暴夜航线］","nameJa":"コルヴァ[嵐夜航路]","nameEn":"Colva","source":"local-translation"},"40170006":{"nameZh":"尼可拉［泡泡巢］","nameJa":"ニコラ[Bubble Nest]","nameEn":"Nichola","source":"local-translation"},"40210213":{"nameZh":"战车［AFARM正式兵装］","nameJa":"チャリオット[AFARM正式兵装]","nameEn":"Chariot","source":"local-translation"},"50010001":{"nameZh":"艾莉什卡［AFARM正式兵装］","nameJa":"エリシュカ[AFARM正式兵装]","nameEn":"Elishka","source":"local-translation"},"50010002":{"nameZh":"柚月［AFARM正式兵装］","nameJa":"ユズキ[AFARM正式兵装]","nameEn":"Yuzuki","source":"local-translation"},"50010003":{"nameZh":"芙琳［AFARM正式兵装］","nameJa":"フーリン[AFARM正式兵装]","nameEn":"Hu-rin","source":"local-translation"},"50010004":{"nameZh":"娜拉［AFARM正式兵装］","nameJa":"ナラ[AFARM正式兵装]","nameEn":"Nara","source":"local-translation"},"50010005":{"nameZh":"伊薇特［AFARM正式兵装］","nameJa":"イヴェット[AFARM正式兵装]","nameEn":"Yvette","source":"local-translation"},"50010006":{"nameZh":"尼可拉［AFARM正式兵装］","nameJa":"ニコラ[AFARM正式兵装]","nameEn":"Nichola","source":"local-translation"},"50010007":{"nameZh":"埃洛伊丝［AFARM正式兵装］","nameJa":"ヘロイーズ[AFARM正式兵装]","nameEn":"Heloise","source":"local-translation"},"50010008":{"nameZh":"阿德莱德［AFARM正式兵装］","nameJa":"アドレイド[AFARM正式兵装]","nameEn":"Adelaide","source":"local-translation"},"50010009":{"nameZh":"阿尔奈丝［AFARM正式兵装］","nameJa":"アルネッセ[AFARM正式兵装]","nameEn":"Aelnesse","source":"local-translation"},"50010010":{"nameZh":"科尔瓦［AFARM正式兵装］","nameJa":"コルヴァ[AFARM正式兵装]","nameEn":"Colva","source":"local-translation"},"50010011":{"nameZh":"薇尔玛［AFARM正式兵装］","nameJa":"ウィルマ[AFARM正式兵装]","nameEn":"Wilma","source":"local-translation"},"50010012":{"nameZh":"艾薇莉尔［AFARM正式兵装］","nameJa":"エイブリル[AFARM正式兵装]","nameEn":"Averil","source":"local-translation"},"50010013":{"nameZh":"康丝坦丝［AFARM正式兵装］","nameJa":"コンスタンス[AFARM正式兵装]","nameEn":"Constance","source":"local-translation"},"50010014":{"nameZh":"格蕾丝［AFARM正式兵装］","nameJa":"グレイス[AFARM正式兵装]","nameEn":"Grace","source":"local-translation"},"50010015":{"nameZh":"娜奥米［AFARM正式兵装］","nameJa":"ナオミ[AFARM正式兵装]","nameEn":"Naomi","source":"local-translation"},"50010016":{"nameZh":"萝拉［AFARM正式兵装］","nameJa":"ローラ[AFARM正式兵装]","nameEn":"Rola","source":"local-translation"},"50010017":{"nameZh":"莉莎［AFARM正式兵装］","nameJa":"リサ[AFARM正式兵装]","nameEn":"Lisa","source":"local-translation"},"50010018":{"nameZh":"艾涅丝［AFARM正式兵装］","nameJa":"エネース[AFARM正式兵装]","nameEn":"Eners","source":"local-translation"},"50010019":{"nameZh":"米娅［AFARM正式兵装］","nameJa":"ミア[AFARM正式兵装]","nameEn":"Mia","source":"local-translation"},"50011001":{"nameZh":"艾莉什卡［Re-AFARM正式兵装］","nameJa":"エリシュカ[Re-AFARM正式兵装]","nameEn":"Elishka","source":"local-translation"},"50012001":{"nameZh":"艾莉什卡［燃烧的魔眼］","nameJa":"エリシュカ[燃える魔眼]","nameEn":"Elishka","source":"local-translation"},"50020005":{"nameZh":"伊薇特［棋盘执掌者］","nameJa":"イヴェット[盤面の担い手]","nameEn":"Yvette","source":"local-translation"},"50020006":{"nameZh":"尼可拉［棋盘执掌者］","nameJa":"ニコラ[盤面の担い手]","nameEn":"Nichola","source":"local-translation"},"50020007":{"nameZh":"埃洛伊丝［棋盘执掌者］","nameJa":"ヘロイーズ[盤面の担い手]","nameEn":"Heloise","source":"local-translation"},"50020008":{"nameZh":"阿德莱德［棋盘执掌者］","nameJa":"アドレイド[盤面の担い手]","nameEn":"Adelaide","source":"local-translation"},"50030201":{"nameZh":"女皇［DAWN FALL］","nameJa":"エンプレス[DAWN FALL]","nameEn":"EMPRESS","source":"local-translation"},"50030202":{"nameZh":"死亡主宰［DAWN FALL］","nameJa":"デッドマスター[DAWN FALL]","nameEn":"DEAD MASTER","source":"local-translation"},"50030203":{"nameZh":"力量［DAWN FALL］","nameJa":"ストレングス[DAWN FALL]","nameEn":"STRENGTH","source":"local-translation"},"50040001":{"nameZh":"艾莉什卡［深渊蔷薇］","nameJa":"エリシュカ[深淵の薔薇]","nameEn":"Elishka","source":"local-translation"},"50040002":{"nameZh":"柚月［深渊蔷薇］","nameJa":"ユズキ[深淵の薔薇]","nameEn":"Yuzuki","source":"local-translation"},"50040003":{"nameZh":"芙琳［深渊蔷薇］","nameJa":"フーリン[深淵の薔薇]","nameEn":"Hu-rin","source":"local-translation"},"50040004":{"nameZh":"娜拉［深渊蔷薇］","nameJa":"ナラ[深淵の薔薇]","nameEn":"Nara","source":"local-translation"},"50050012":{"nameZh":"艾薇莉尔［雪影捕食者］","nameJa":"エイブリル[雪影の捕食者]","nameEn":"Averil","source":"local-translation"},"50050013":{"nameZh":"康丝坦丝［雪影捕食者］","nameJa":"コンスタンス[雪影の捕食者]","nameEn":"Constance","source":"local-translation"},"50050014":{"nameZh":"格蕾丝［雪影捕食者］","nameJa":"グレイス[雪影の捕食者]","nameEn":"Grace","source":"local-translation"},"50060002":{"nameZh":"柚月［森林迷彩］","nameJa":"ユズキ[森然迷彩]","nameEn":"Yuzuki","source":"local-translation"},"50060003":{"nameZh":"芙琳［森林迷彩］","nameJa":"フーリン[森然迷彩]","nameEn":"Hu-rin","source":"local-translation"},"50070009":{"nameZh":"阿尔奈丝［探求胜利］","nameJa":"アルネッセ[勝利への探求]","nameEn":"Aelnesse","source":"local-translation"},"50070010":{"nameZh":"科尔瓦［探求胜利］","nameJa":"コルヴァ[勝利への探求]","nameEn":"Colva","source":"local-translation"},"50070011":{"nameZh":"薇尔玛［探求胜利］","nameJa":"ウィルマ[勝利への探求]","nameEn":"Wilma","source":"local-translation"},"50080006":{"nameZh":"尼可拉［蔬菜骚动］","nameJa":"ニコラ[Vegetable panic]","nameEn":"Nichola","source":"local-translation"},"50080018":{"nameZh":"艾涅丝［蔬菜骚动］","nameJa":"エネース[Vegetable panic]","nameEn":"Eners","source":"local-translation"},"50090015":{"nameZh":"娜奥米［我龙艳美］","nameJa":"ナオミ[我龍艶美]","nameEn":"Naomi","source":"local-translation"},"50090016":{"nameZh":"萝拉［我龙艳美］","nameJa":"ローラ[我龍艶美]","nameEn":"Rola","source":"local-translation"},"50090017":{"nameZh":"莉莎［我龙艳美］","nameJa":"リサ[我龍艶美]","nameEn":"Lisa","source":"local-translation"},"50090018":{"nameZh":"艾涅丝［我龙艳美］","nameJa":"エネース[我龍艶美]","nameEn":"Eners","source":"local-translation"},"50100204":{"nameZh":"露比·萝丝［冰雪帝国］","nameJa":"ルビー・ローズ[氷雪帝国]","nameEn":"Ruby Rose","source":"local-translation"},"50100205":{"nameZh":"魏丝·雪倪［冰雪帝国］","nameJa":"ワイス・シュニー[氷雪帝国]","nameEn":"Weiss Schnee","source":"local-translation"},"50100206":{"nameZh":"布蕾克·贝拉多娜［冰雪帝国］","nameJa":"ブレイク・ベラドンナ[氷雪帝国]","nameEn":"Blake Belladonna","source":"local-translation"},"50100207":{"nameZh":"阳小龙［冰雪帝国］","nameJa":"ヤン・シャオロン[氷雪帝国]","nameEn":"Yang Xiao Long","source":"local-translation"},"50110001":{"nameZh":"艾莉什卡［救世旋律］","nameJa":"エリシュカ[救世の旋律]","nameEn":"Elishka","source":"local-translation"},"50110008":{"nameZh":"阿德莱德［救世旋律］","nameJa":"アドレイド[救世の旋律]","nameEn":"Adelaide","source":"local-translation"},"50120001":{"nameZh":"艾莉什卡［风暴夜航线］","nameJa":"エリシュカ[嵐夜航路]","nameEn":"Elishka","source":"local-translation"},"50120004":{"nameZh":"娜拉［风暴夜航线］","nameJa":"ナラ[嵐夜航路]","nameEn":"Nara","source":"local-translation"},"50120016":{"nameZh":"萝拉［风暴夜航线］","nameJa":"ローラ[嵐夜航路]","nameEn":"Rola","source":"local-translation"},"50130006":{"nameZh":"尼可拉［暗夜刺客］","nameJa":"ニコラ[闇の刺客]","nameEn":"Nichola","source":"local-translation"},"50130007":{"nameZh":"埃洛伊丝［暗夜刺客］","nameJa":"ヘロイーズ[闇の刺客]","nameEn":"Heloise","source":"local-translation"},"50160016":{"nameZh":"萝拉［狩猎本能］","nameJa":"ローラ[狩りの本能]","nameEn":"Rola","source":"local-translation"},"50170001":{"nameZh":"艾莉什卡［泡泡巢］","nameJa":"エリシュカ[Bubble Nest]","nameEn":"Elishka","source":"local-translation"},"50170007":{"nameZh":"埃洛伊丝［泡泡巢］","nameJa":"ヘロイーズ[Bubble Nest]","nameEn":"Heloise","source":"local-translation"},"50170013":{"nameZh":"康丝坦丝［泡泡巢］","nameJa":"コンスタンス[Bubble Nest]","nameEn":"Constance","source":"local-translation"},"50190001":{"nameZh":"艾莉什卡［激斗混战］","nameJa":"エリシュカ[激闘すくらんぶる]","nameEn":"Elishka","source":"local-translation"},"50200208":{"nameZh":"蕾娜［86（八十六）］","nameJa":"レーナ[エイティシックス]","nameEn":"Vladilena Milizé","source":"local-translation"},"50200209":{"nameZh":"辛［86（八十六）］","nameJa":"シン[エイティシックス]","nameEn":"Shinei Nouzen","source":"local-translation"},"50200210":{"nameZh":"西奥［86（八十六）］","nameJa":"セオ[エイティシックス]","nameEn":"Theoto Rikka","source":"local-translation"},"50210026":{"nameZh":"希尔卡［燃烧的魔眼］","nameJa":"ヒルカ[燃える魔眼]","nameEn":"Hilke","source":"local-translation"},"50210212":{"nameZh":"死亡主宰［AFARM正式兵装］","nameJa":"デッドマスター[AFARM正式兵装]","nameEn":"DeadMaster","source":"local-translation"}},"equipment":{"110100101":{"nameZh":"Z／G 短刀","nameJa":"Z／G ナイフ","nameEn":"","source":"local-translation"},"110100102":{"nameZh":"Z／G 短刀","nameJa":"Z／G ナイフ","nameEn":"","source":"local-translation"},"110100103":{"nameZh":"Z／G 短刀","nameJa":"Z／G ナイフ","nameEn":"","source":"local-translation"},"110200101":{"nameZh":"UNVS 巨斧","nameJa":"UNVS グレートアクス","nameEn":"","source":"local-translation"},"110200102":{"nameZh":"UNVS 巨斧","nameJa":"UNVS グレートアクス","nameEn":"","source":"local-translation"},"110200103":{"nameZh":"UNVS 巨斧","nameJa":"UNVS グレートアクス","nameEn":"","source":"local-translation"},"110200104":{"nameZh":"UNVS 巨斧","nameJa":"UNVS グレートアクス","nameEn":"","source":"local-translation"},"110200105":{"nameZh":"UNVS 巨斧","nameJa":"UNVS グレートアクス","nameEn":"","source":"local-translation"},"110200106":{"nameZh":"UNVS 巨斧","nameJa":"UNVS グレートアクス","nameEn":"","source":"local-translation"},"111100101":{"nameZh":"Z／G 左轮手枪","nameJa":"Z／G リボルバー","nameEn":"","source":"local-translation"},"111100102":{"nameZh":"Z／G 左轮手枪","nameJa":"Z／G リボルバー","nameEn":"","source":"local-translation"},"111100103":{"nameZh":"Z／G 左轮手枪","nameJa":"Z／G リボルバー","nameEn":"","source":"local-translation"},"111100104":{"nameZh":"Z／G 左轮手枪","nameJa":"Z／G リボルバー","nameEn":"","source":"local-translation"},"111100105":{"nameZh":"Z／G 左轮手枪","nameJa":"Z／G リボルバー","nameEn":"","source":"local-translation"},"111100106":{"nameZh":"Z／G 左轮手枪","nameJa":"Z／G リボルバー","nameEn":"","source":"local-translation"},"111200101":{"nameZh":"UNVS 无后坐力炮","nameJa":"UNVS 無反動砲","nameEn":"","source":"local-translation"},"111200102":{"nameZh":"UNVS 无后坐力炮","nameJa":"UNVS 無反動砲","nameEn":"","source":"local-translation"},"111200103":{"nameZh":"UNVS 无后坐力炮","nameJa":"UNVS 無反動砲","nameEn":"","source":"local-translation"},"111200104":{"nameZh":"UNVS 无后坐力炮","nameJa":"UNVS 無反動砲","nameEn":"","source":"local-translation"},"111200105":{"nameZh":"UNVS 无后坐力炮","nameJa":"UNVS 無反動砲","nameEn":"","source":"local-translation"},"111200106":{"nameZh":"UNVS 无后坐力炮","nameJa":"UNVS 無反動砲","nameEn":"","source":"local-translation"},"111300101":{"nameZh":"UNVS 精确射手步枪","nameJa":"UNVS マークスマンライフル","nameEn":"","source":"local-translation"},"111300102":{"nameZh":"UNVS 精确射手步枪","nameJa":"UNVS マークスマンライフル","nameEn":"","source":"local-translation"},"111300103":{"nameZh":"UNVS 精确射手步枪","nameJa":"UNVS マークスマンライフル","nameEn":"","source":"local-translation"},"120100101":{"nameZh":"UNVS 9mm DAP弹","nameJa":"UNVS 9mm DAP弾","nameEn":"","source":"local-translation"},"120100102":{"nameZh":"UNVS 9mm DAP弹","nameJa":"UNVS 9mm DAP弾","nameEn":"","source":"local-translation"},"120100103":{"nameZh":"UNVS 9mm DAP弹","nameJa":"UNVS 9mm DAP弾","nameEn":"","source":"local-translation"},"210100101":{"nameZh":"华莱士K 手枪","nameJa":"ウォレスK ハンドガン","nameEn":"","source":"local-translation"},"210100102":{"nameZh":"华莱士K 手枪","nameJa":"ウォレスK ハンドガン","nameEn":"","source":"local-translation"},"210100103":{"nameZh":"华莱士K 手枪","nameJa":"ウォレスK ハンドガン","nameEn":"","source":"local-translation"},"210100104":{"nameZh":"华莱士K 手枪","nameJa":"ウォレスK ハンドガン","nameEn":"","source":"local-translation"},"210100105":{"nameZh":"华莱士K 手枪","nameJa":"ウォレスK ハンドガン","nameEn":"","source":"local-translation"},"210100106":{"nameZh":"华莱士K 手枪","nameJa":"ウォレスK ハンドガン","nameEn":"","source":"local-translation"},"210100107":{"nameZh":"华莱士K 手枪","nameJa":"ウォレスK ハンドガン","nameEn":"","source":"local-translation"},"210100108":{"nameZh":"华莱士K 手枪","nameJa":"ウォレスK ハンドガン","nameEn":"","source":"local-translation"},"210200101":{"nameZh":"UNVS 巨锤","nameJa":"UNVS グレートハンマー","nameEn":"","source":"local-translation"},"210200102":{"nameZh":"UNVS 巨锤","nameJa":"UNVS グレートハンマー","nameEn":"","source":"local-translation"},"210200103":{"nameZh":"UNVS 巨锤","nameJa":"UNVS グレートハンマー","nameEn":"","source":"local-translation"},"210200104":{"nameZh":"UNVS 巨锤","nameJa":"UNVS グレートハンマー","nameEn":"","source":"local-translation"},"211100101":{"nameZh":"Z／G 手枪","nameJa":"Z／G ハンドガン","nameEn":"","source":"local-translation"},"211100102":{"nameZh":"Z／G 手枪","nameJa":"Z／G ハンドガン","nameEn":"","source":"local-translation"},"211100103":{"nameZh":"Z／G 手枪","nameJa":"Z／G ハンドガン","nameEn":"","source":"local-translation"},"211100104":{"nameZh":"Z／G 手枪","nameJa":"Z／G ハンドガン","nameEn":"","source":"local-translation"},"211200101":{"nameZh":"UNVS 霰弹枪","nameJa":"UNVS ショットガン","nameEn":"","source":"local-translation"},"211200102":{"nameZh":"UNVS 霰弹枪","nameJa":"UNVS ショットガン","nameEn":"","source":"local-translation"},"211200103":{"nameZh":"UNVS 霰弹枪","nameJa":"UNVS ショットガン","nameEn":"","source":"local-translation"},"211200104":{"nameZh":"UNVS 霰弹枪","nameJa":"UNVS ショットガン","nameEn":"","source":"local-translation"},"211300101":{"nameZh":"UNVS 狙击步枪M36","nameJa":"UNVS スナイパーライフルM36","nameEn":"","source":"local-translation"},"211300102":{"nameZh":"UNVS 狙击步枪M36","nameJa":"UNVS スナイパーライフルM36","nameEn":"","source":"local-translation"},"211300103":{"nameZh":"UNVS 狙击步枪M36","nameJa":"UNVS スナイパーライフルM36","nameEn":"","source":"local-translation"},"211300104":{"nameZh":"UNVS 狙击步枪M36","nameJa":"UNVS スナイパーライフルM36","nameEn":"","source":"local-translation"},"211300105":{"nameZh":"UNVS 狙击步枪M36","nameJa":"UNVS スナイパーライフルM36","nameEn":"","source":"local-translation"},"211300106":{"nameZh":"UNVS 狙击步枪M36","nameJa":"UNVS スナイパーライフルM36","nameEn":"","source":"local-translation"},"211300107":{"nameZh":"UNVS 狙击步枪M36","nameJa":"UNVS スナイパーライフルM36","nameEn":"","source":"local-translation"},"211300108":{"nameZh":"UNVS 狙击步枪M36","nameJa":"UNVS スナイパーライフルM36","nameEn":"","source":"local-translation"},"220100101":{"nameZh":"UNVS 头盔","nameJa":"UNVS ヘルメット","nameEn":"","source":"local-translation"},"220100102":{"nameZh":"UNVS 头盔","nameJa":"UNVS ヘルメット","nameEn":"","source":"local-translation"},"220100103":{"nameZh":"UNVS 头盔","nameJa":"UNVS ヘルメット","nameEn":"","source":"local-translation"},"220100104":{"nameZh":"UNVS 头盔","nameJa":"UNVS ヘルメット","nameEn":"","source":"local-translation"},"310100100":{"nameZh":"德里克 K-72・GS","nameJa":"デリック K-72・GS","nameEn":"","source":"local-translation"},"310100201":{"nameZh":"阿莱格罗之剑","nameJa":"アレグロのソード","nameEn":"","source":"local-translation"},"310100202":{"nameZh":"阿莱格罗之剑","nameJa":"アレグロのソード","nameEn":"","source":"local-translation"},"310100203":{"nameZh":"阿莱格罗之剑","nameJa":"アレグロのソード","nameEn":"","source":"local-translation"},"310100204":{"nameZh":"阿莱格罗之剑","nameJa":"アレグロのソード","nameEn":"","source":"local-translation"},"310100205":{"nameZh":"阿莱格罗之剑","nameJa":"アレグロのソード","nameEn":"","source":"local-translation"},"310100206":{"nameZh":"阿莱格罗之剑","nameJa":"アレグロのソード","nameEn":"","source":"local-translation"},"310100207":{"nameZh":"阿莱格罗之剑","nameJa":"アレグロのソード","nameEn":"","source":"local-translation"},"310100208":{"nameZh":"阿莱格罗之剑","nameJa":"アレグロのソード","nameEn":"","source":"local-translation"},"310100300":{"nameZh":"UNVS 长剑","nameJa":"UNVS ロングソード","nameEn":"","source":"local-translation"},"310100400":{"nameZh":"UNVS 剑","nameJa":"UNVS ソード","nameEn":"","source":"local-translation"},"310200100":{"nameZh":"UNVS 骑枪","nameJa":"UNVS ランス","nameEn":"","source":"local-translation"},"310200200":{"nameZh":"Z／G 戟","nameJa":"Z／G ハルバード","nameEn":"","source":"local-translation"},"310200300":{"nameZh":"Z／G 薙刀","nameJa":"Z／G グレイブ","nameEn":"","source":"local-translation"},"310200401":{"nameZh":"UNVS 巨矛","nameJa":"UNVS ラージスピア","nameEn":"","source":"local-translation"},"310200402":{"nameZh":"UNVS 巨矛","nameJa":"UNVS ラージスピア","nameEn":"","source":"local-translation"},"310200403":{"nameZh":"UNVS 巨矛","nameJa":"UNVS ラージスピア","nameEn":"","source":"local-translation"},"310200404":{"nameZh":"UNVS 巨矛","nameJa":"UNVS ラージスピア","nameEn":"","source":"local-translation"},"310200405":{"nameZh":"UNVS 巨矛","nameJa":"UNVS ラージスピア","nameEn":"","source":"local-translation"},"310200406":{"nameZh":"UNVS 巨矛","nameJa":"UNVS ラージスピア","nameEn":"","source":"local-translation"},"310200407":{"nameZh":"UNVS 巨矛","nameJa":"UNVS ラージスピア","nameEn":"","source":"local-translation"},"310200408":{"nameZh":"UNVS 巨矛","nameJa":"UNVS ラージスピア","nameEn":"","source":"local-translation"},"310200409":{"nameZh":"UNVS 巨矛","nameJa":"UNVS ラージスピア","nameEn":"","source":"local-translation"},"310200410":{"nameZh":"UNVS 巨矛","nameJa":"UNVS ラージスピア","nameEn":"","source":"local-translation"},"310200411":{"nameZh":"UNVS 巨矛","nameJa":"UNVS ラージスピア","nameEn":"","source":"local-translation"},"310200412":{"nameZh":"UNVS 巨矛","nameJa":"UNVS ラージスピア","nameEn":"","source":"local-translation"},"311100100":{"nameZh":"阿莱格罗手枪","nameJa":"アレグロのハンドガン","nameEn":"","source":"local-translation"},"311100201":{"nameZh":"阿莱格罗突击步枪","nameJa":"アレグロのアサルトライフル","nameEn":"","source":"local-translation"},"311100202":{"nameZh":"阿莱格罗突击步枪","nameJa":"アレグロのアサルトライフル","nameEn":"","source":"local-translation"},"311100203":{"nameZh":"阿莱格罗突击步枪","nameJa":"アレグロのアサルトライフル","nameEn":"","source":"local-translation"},"311100204":{"nameZh":"阿莱格罗突击步枪","nameJa":"アレグロのアサルトライフル","nameEn":"","source":"local-translation"},"311100205":{"nameZh":"阿莱格罗突击步枪","nameJa":"アレグロのアサルトライフル","nameEn":"","source":"local-translation"},"311100206":{"nameZh":"阿莱格罗突击步枪","nameJa":"アレグロのアサルトライフル","nameEn":"","source":"local-translation"},"311100207":{"nameZh":"阿莱格罗突击步枪","nameJa":"アレグロのアサルトライフル","nameEn":"","source":"local-translation"},"311100208":{"nameZh":"阿莱格罗突击步枪","nameJa":"アレグロのアサルトライフル","nameEn":"","source":"local-translation"},"311100209":{"nameZh":"阿莱格罗突击步枪","nameJa":"アレグロのアサルトライフル","nameEn":"","source":"local-translation"},"311100210":{"nameZh":"阿莱格罗突击步枪","nameJa":"アレグロのアサルトライフル","nameEn":"","source":"local-translation"},"311100211":{"nameZh":"阿莱格罗突击步枪","nameJa":"アレグロのアサルトライフル","nameEn":"","source":"local-translation"},"311100212":{"nameZh":"阿莱格罗突击步枪","nameJa":"アレグロのアサルトライフル","nameEn":"","source":"local-translation"},"311100300":{"nameZh":"UNVS 突击步枪","nameJa":"UNVS アサルトライフル","nameEn":"","source":"local-translation"},"311100400":{"nameZh":"UNVS 冲锋枪","nameJa":"UNVS サブマシンガン","nameEn":"","source":"local-translation"},"311200100":{"nameZh":"UNVS 榴弹枪","nameJa":"UNVS グレネードガン","nameEn":"","source":"local-translation"},"311200200":{"nameZh":"Z／G 机枪","nameJa":"Z／G マシンガン","nameEn":"","source":"local-translation"},"311200300":{"nameZh":"Z／G 霰弹枪","nameJa":"Z／G ショットガン","nameEn":"","source":"local-translation"},"311200401":{"nameZh":"UNVS 火箭发射器","nameJa":"UNVS ロケットランチャー","nameEn":"","source":"local-translation"},"311200402":{"nameZh":"UNVS 火箭发射器","nameJa":"UNVS ロケットランチャー","nameEn":"","source":"local-translation"},"311200403":{"nameZh":"UNVS 火箭发射器","nameJa":"UNVS ロケットランチャー","nameEn":"","source":"local-translation"},"311200404":{"nameZh":"UNVS 火箭发射器","nameJa":"UNVS ロケットランチャー","nameEn":"","source":"local-translation"},"311200405":{"nameZh":"UNVS 火箭发射器","nameJa":"UNVS ロケットランチャー","nameEn":"","source":"local-translation"},"311200406":{"nameZh":"UNVS 火箭发射器","nameJa":"UNVS ロケットランチャー","nameEn":"","source":"local-translation"},"311200407":{"nameZh":"UNVS 火箭发射器","nameJa":"UNVS ロケットランチャー","nameEn":"","source":"local-translation"},"311200408":{"nameZh":"UNVS 火箭发射器","nameJa":"UNVS ロケットランチャー","nameEn":"","source":"local-translation"},"311200409":{"nameZh":"UNVS 火箭发射器","nameJa":"UNVS ロケットランチャー","nameEn":"","source":"local-translation"},"311200410":{"nameZh":"UNVS 火箭发射器","nameJa":"UNVS ロケットランチャー","nameEn":"","source":"local-translation"},"311200411":{"nameZh":"UNVS 火箭发射器","nameJa":"UNVS ロケットランチャー","nameEn":"","source":"local-translation"},"311200412":{"nameZh":"UNVS 火箭发射器","nameJa":"UNVS ロケットランチャー","nameEn":"","source":"local-translation"},"311300101":{"nameZh":"阿莱格罗狙击步枪","nameJa":"アレグロのスナイパーライフル","nameEn":"","source":"local-translation"},"311300102":{"nameZh":"阿莱格罗狙击步枪","nameJa":"アレグロのスナイパーライフル","nameEn":"","source":"local-translation"},"311300103":{"nameZh":"阿莱格罗狙击步枪","nameJa":"アレグロのスナイパーライフル","nameEn":"","source":"local-translation"},"311300104":{"nameZh":"阿莱格罗狙击步枪","nameJa":"アレグロのスナイパーライフル","nameEn":"","source":"local-translation"},"311300105":{"nameZh":"阿莱格罗狙击步枪","nameJa":"アレグロのスナイパーライフル","nameEn":"","source":"local-translation"},"311300106":{"nameZh":"阿莱格罗狙击步枪","nameJa":"アレグロのスナイパーライフル","nameEn":"","source":"local-translation"},"311300107":{"nameZh":"阿莱格罗狙击步枪","nameJa":"アレグロのスナイパーライフル","nameEn":"","source":"local-translation"},"311300108":{"nameZh":"阿莱格罗狙击步枪","nameJa":"アレグロのスナイパーライフル","nameEn":"","source":"local-translation"},"311300200":{"nameZh":"UNVS 狙击步枪G72","nameJa":"UNVS スナイパーライフルG72","nameEn":"","source":"local-translation"},"311300300":{"nameZh":"Z／G 电磁轨道炮","nameJa":"Z／G レールガン","nameEn":"","source":"local-translation"},"311300400":{"nameZh":"Z／G 反器材步枪","nameJa":"Z／G 対物ライフル","nameEn":"","source":"local-translation"},"320100100":{"nameZh":"Z／G 护手","nameJa":"Z／G ハンドガード","nameEn":"","source":"local-translation"},"320100200":{"nameZh":"Z／G 枪口制退器","nameJa":"Z／G マズルブレーキ","nameEn":"","source":"local-translation"},"320100300":{"nameZh":"Z／G 消音器","nameJa":"Z／G サイレンサー","nameEn":"","source":"local-translation"},"320100400":{"nameZh":"UNVS 项链","nameJa":"UNVS ネックレス","nameEn":"","source":"local-translation"},"320100500":{"nameZh":"UNVS 燃烧瓶","nameJa":"UNVS 火炎瓶","nameEn":"","source":"local-translation"},"320100600":{"nameZh":"UNVS 烟雾弹","nameJa":"UNVS スモークグレネード","nameEn":"","source":"local-translation"},"320100701":{"nameZh":"UNVS 手套","nameJa":"UNVS グローブ","nameEn":"","source":"local-translation"},"320100702":{"nameZh":"UNVS 手套","nameJa":"UNVS グローブ","nameEn":"","source":"local-translation"},"320100703":{"nameZh":"UNVS 手套","nameJa":"UNVS グローブ","nameEn":"","source":"local-translation"},"320100704":{"nameZh":"UNVS 手套","nameJa":"UNVS グローブ","nameEn":"","source":"local-translation"},"320100705":{"nameZh":"UNVS 手套","nameJa":"UNVS グローブ","nameEn":"","source":"local-translation"},"320100706":{"nameZh":"UNVS 手套","nameJa":"UNVS グローブ","nameEn":"","source":"local-translation"},"320100707":{"nameZh":"UNVS 手套","nameJa":"UNVS グローブ","nameEn":"","source":"local-translation"},"320100708":{"nameZh":"UNVS 手套","nameJa":"UNVS グローブ","nameEn":"","source":"local-translation"},"410100100":{"nameZh":"巨剑 Nod's","nameJa":"ラージソード Nod's","nameEn":"","source":"local-translation"},"410100200":{"nameZh":"德里克 K-21・SW","nameJa":"デリック K-21・SW","nameEn":"","source":"local-translation"},"410100300":{"nameZh":"剑 Nod's","nameJa":"ソード Nod's","nameEn":"","source":"local-translation"},"410100400":{"nameZh":"长刃 EVO2","nameJa":"ロングブレード EVO2","nameEn":"","source":"local-translation"},"410100500":{"nameZh":"刀刃 AIR-S","nameJa":"ブレード AIR-S","nameEn":"","source":"local-translation"},"410100600":{"nameZh":"费尔内长剑","nameJa":"フェルネのロングソード","nameEn":"","source":"local-translation"},"410100700":{"nameZh":"巨剑 GRO7","nameJa":"グランドソード GRO7","nameEn":"","source":"local-translation"},"410200100":{"nameZh":"维塔骑枪","nameJa":"ヴィータランス","nameEn":"","source":"local-translation"},"410200200":{"nameZh":"费尔内戟","nameJa":"フェルネのハルバード","nameEn":"","source":"local-translation"},"410200300":{"nameZh":"薙刀-VM073","nameJa":"グレイブ-VM073","nameEn":"","source":"local-translation"},"410200400":{"nameZh":"费尔内巨矛","nameJa":"フェルネのラージスピア","nameEn":"","source":"local-translation"},"410200500":{"nameZh":"战镰 EVO2","nameJa":"サイス EVO2","nameEn":"","source":"local-translation"},"410200600":{"nameZh":"菲耶罗战斧","nameJa":"フィエロアックス","nameEn":"","source":"local-translation"},"410200700":{"nameZh":"薙刀 AIR-S","nameJa":"グレイブ AIR-S","nameEn":"","source":"local-translation"},"410200800":{"nameZh":"断绝战镰","nameJa":"セビリアンスサイス","nameEn":"","source":"local-translation"},"410200900":{"nameZh":"诅咒之锤","nameJa":"カースハンマー","nameEn":"","source":"local-translation"},"411100100":{"nameZh":"德里克 K-36・AR","nameJa":"デリック K-36・AR","nameEn":"","source":"local-translation"},"411100200":{"nameZh":"突击步枪 Nod's","nameJa":"アサルトライフル Nod's","nameEn":"","source":"local-translation"},"411100300":{"nameZh":"手枪 Nod's","nameJa":"ハンドガン Nod's","nameEn":"","source":"local-translation"},"411100400":{"nameZh":"突击步枪 EVO2","nameJa":"アサルトライフル EVO2","nameEn":"","source":"local-translation"},"411100500":{"nameZh":"费尔内冲锋枪","nameJa":"フェルネのサブマシンガン","nameEn":"","source":"local-translation"},"411100600":{"nameZh":"左轮手枪-VM076","nameJa":"リボルバー-VM076","nameEn":"","source":"local-translation"},"411100700":{"nameZh":"冲锋枪-VM077","nameJa":"サブマシンガン-VM077","nameEn":"","source":"local-translation"},"411100800":{"nameZh":"撒旦突击步枪","nameJa":"サタンアサルト","nameEn":"","source":"local-translation"},"411100900":{"nameZh":"GEAR055-蒸汽步枪","nameJa":"GEAR055-スチームライフル","nameEn":"","source":"local-translation"},"411101000":{"nameZh":"枪盾-VM002","nameJa":"ガンシールド-VM002","nameEn":"","source":"local-translation"},"411101100":{"nameZh":"手枪 EVO3","nameJa":"ハンドガン EVO3","nameEn":"","source":"local-translation"},"411200100":{"nameZh":"机枪-VM071","nameJa":"マシンガン-VM071","nameEn":"","source":"local-translation"},"411200200":{"nameZh":"霰弹枪-VM072","nameJa":"ショットガン-VM072","nameEn":"","source":"local-translation"},"411200300":{"nameZh":"阿尔特机枪","nameJa":"アルテマシンガン","nameEn":"","source":"local-translation"},"411200400":{"nameZh":"维塔发射器","nameJa":"ヴィータランチャー","nameEn":"","source":"local-translation"},"411200500":{"nameZh":"费尔内无后坐力炮","nameJa":"フェルネのリコイルレスガン","nameEn":"","source":"local-translation"},"411200600":{"nameZh":"火箭 AIR-S","nameJa":"ロケット AIR-S","nameEn":"","source":"local-translation"},"411200700":{"nameZh":"费尔内G发射器","nameJa":"フェルネのGランチャー","nameEn":"","source":"local-translation"},"411200800":{"nameZh":"霰弹枪 EVO2","nameJa":"ショットガン EVO2","nameEn":"","source":"local-translation"},"411200900":{"nameZh":"隐匿之弓","nameJa":"コンシールボウ","nameEn":"","source":"local-translation"},"411201000":{"nameZh":"恶魔之枪","nameJa":"デモニックガン","nameEn":"","source":"local-translation"},"411300100":{"nameZh":"德里克 K-58・SR","nameJa":"デリック K-58・SR","nameEn":"","source":"local-translation"},"411300200":{"nameZh":"狙击步枪 Nod's","nameJa":"スナイパーライフル Nod's","nameEn":"","source":"local-translation"},"411300300":{"nameZh":"电磁轨道炮 EVO2","nameJa":"レールガン EVO2","nameEn":"","source":"local-translation"},"411300400":{"nameZh":"狙击步枪 AIR-S","nameJa":"スナイパーライフル AIR-S","nameEn":"","source":"local-translation"},"411300500":{"nameZh":"费尔内电磁轨道炮","nameJa":"フェルネのレールガン","nameEn":"","source":"local-translation"},"411300600":{"nameZh":"反器材步枪-VM074","nameJa":"対物ライフル-VM074","nameEn":"","source":"local-translation"},"411300700":{"nameZh":"维塔战斗步枪","nameJa":"ヴィータバトルライフル","nameEn":"","source":"local-translation"},"411300800":{"nameZh":"地狱狙击枪","nameJa":"ヘルスナイパー","nameEn":"","source":"local-translation"},"420100100":{"nameZh":"费尔内手榴弹","nameJa":"フェルネのグレネード","nameEn":"","source":"local-translation"},"420100200":{"nameZh":"费尔内弹匣袋","nameJa":"フェルネのマガジンポーチ","nameEn":"","source":"local-translation"},"420100300":{"nameZh":"费尔内防弹衣","nameJa":"フェルネのボディアーマー","nameEn":"","source":"local-translation"},"420100400":{"nameZh":"护目镜 AIR-S","nameJa":"ゴーグル AIR-S","nameEn":"","source":"local-translation"},"420100500":{"nameZh":"军靴 AIR-S","nameJa":"ミリタリーブーツ AIR-S","nameEn":"","source":"local-translation"},"420100600":{"nameZh":"菲耶罗闪光弹","nameJa":"フィエロフラッシュバン","nameEn":"","source":"local-translation"},"420100700":{"nameZh":"阿尔特手镯","nameJa":"アルテブレスレット","nameEn":"","source":"local-translation"},"420100800":{"nameZh":"维塔戒指","nameJa":"ヴィータリング","nameEn":"","source":"local-translation"},"420100900":{"nameZh":"动力装甲 EVO2","nameJa":"パワードスーツ EVO2","nameEn":"","source":"local-translation"},"420101000":{"nameZh":"菲耶罗硬壳箱","nameJa":"フィエロハードケース","nameEn":"","source":"local-translation"},"420101100":{"nameZh":"阿尔特耳机","nameJa":"アルテヘッドセット","nameEn":"","source":"local-translation"},"420101200":{"nameZh":"菲耶罗眼镜","nameJa":"フィエログラス","nameEn":"","source":"local-translation"},"420101300":{"nameZh":"黑色三轮车","nameJa":"ブラックトライク","nameEn":"","source":"local-translation"},"420101400":{"nameZh":"守护者们的纹章","nameJa":"守護者たちの紋章","nameEn":"","source":"local-translation"},"420101500":{"nameZh":"手套-VM075","nameJa":"グローブ-VM075","nameEn":"","source":"local-translation"},"420101600":{"nameZh":"A制透镜式指北针","nameJa":"A製レンザティックコンパス","nameEn":"","source":"local-translation"},"420101700":{"nameZh":"多功能提灯EE","nameJa":"マルチランタンEE","nameEn":"","source":"local-translation"},"420101800":{"nameZh":"E试样：T2型头盔","nameJa":"E検体：T2型ヘルメット","nameEn":"","source":"local-translation"},"420101900":{"nameZh":"夜视仪-VM078","nameJa":"ナイトビジョン-VM078","nameEn":"","source":"local-translation"},"420102000":{"nameZh":"收获工具","nameJa":"ハーベストツール","nameEn":"","source":"local-translation"},"420102100":{"nameZh":"作物铲","nameJa":"クロップスコップ","nameEn":"","source":"local-translation"},"420102200":{"nameZh":"头戴耳机","nameJa":"ヘッドホン","nameEn":"","source":"local-translation"},"420102300":{"nameZh":"钩织玩偶","nameJa":"あみぐるみ","nameEn":"","source":"local-translation"},"420102400":{"nameZh":"军帽VSHT","nameJa":"ミリタリーキャップVSHT","nameEn":"","source":"local-translation"},"420102500":{"nameZh":"FERZON制吉他","nameJa":"FERZON製ギター","nameEn":"","source":"local-translation"},"420102600":{"nameZh":"木制啤酒杯","nameJa":"木製ジョッキ","nameEn":"","source":"local-translation"},"420102700":{"nameZh":"单筒望远镜","nameJa":"単眼望遠鏡","nameEn":"","source":"local-translation"},"420102800":{"nameZh":"泡泡泳圈","nameJa":"バブルスウィムリング","nameEn":"","source":"local-translation"},"420102900":{"nameZh":"热带苏打","nameJa":"トロピカルソーダ","nameEn":"","source":"local-translation"},"420103000":{"nameZh":"手枪盒-VM081","nameJa":"ハンドガンケース-VM081","nameEn":"","source":"local-translation"},"420103100":{"nameZh":"M101〈破坏之杖〉「法伊多」","nameJa":"M101 〈バーレット〉「ファイド」","nameEn":"","source":"local-translation"},"420103200":{"nameZh":"双筒望远镜 VIEW2","nameJa":"ビナキュラー VIEW2","nameEn":"","source":"local-translation"},"510100100":{"nameZh":"战略巨剑","nameJa":"大剣ストラテジア","nameEn":"","source":"local-translation"},"510100200":{"nameZh":"E试样：C1型长剑","nameJa":"E検体：C1型ロングソード","nameEn":"","source":"local-translation"},"510100300":{"nameZh":"庆贺之武具","nameJa":"慶賀ノ武具","nameEn":"","source":"local-translation"},"510100400":{"nameZh":"巨人之臂","nameJa":"ギガンティックアーム","nameEn":"","source":"local-translation"},"510100500":{"nameZh":"LS1300K「伊阿珀托斯」","nameJa":"LS1300K「イアペトス」","nameEn":"","source":"local-translation"},"510100600":{"nameZh":"悠远太刀","nameJa":"悠遠ノ太刀","nameEn":"","source":"local-translation"},"510100700":{"nameZh":"TRANS MI-SW360","nameJa":"TRANS MI-SW360","nameEn":"","source":"local-translation"},"510100800":{"nameZh":"GEAR400-旋转式武器","nameJa":"GEAR400-ロータリー","nameEn":"","source":"local-translation"},"510100900":{"nameZh":"艾莉什卡的刀","nameJa":"エリシュカの刀","nameEn":"","source":"local-translation"},"510101000":{"nameZh":"甘博尔·帷幕","nameJa":"ガムボール・シュラウド","nameEn":"","source":"local-translation"},"510101100":{"nameZh":"余烬·塞莉卡","nameJa":"エンバー・セリカ","nameEn":"","source":"local-translation"},"510101200":{"nameZh":"大太刀·鬼灯","nameJa":"大太刀・鬼灯","nameEn":"","source":"local-translation"},"510101300":{"nameZh":"海盗军刀","nameJa":"バッカニアサーベル","nameEn":"","source":"local-translation"},"510101400":{"nameZh":"DZ985α「赫菲斯托斯」","nameJa":"DZ985α「ヘパイストス」","nameEn":"","source":"local-translation"},"510101500":{"nameZh":"战刃","nameJa":"ウォーブレード","nameEn":"","source":"local-translation"},"510101600":{"nameZh":"ROUTE SK-BW880","nameJa":"ROUTE SK-BW880","nameEn":"","source":"local-translation"},"510200100":{"nameZh":"CT350G「阿忒」","nameJa":"CT350G「アーテー」","nameEn":"","source":"local-translation"},"510200200":{"nameZh":"HELIX XR-HV492","nameJa":"HELIX XR-HV492","nameEn":"","source":"local-translation"},"510200300":{"nameZh":"丰沃大槌","nameJa":"豊沃ノ大槌","nameEn":"","source":"local-translation"},"510200400":{"nameZh":"死亡之翼","nameJa":"デッドウィング","nameEn":"","source":"local-translation"},"510200500":{"nameZh":"BG590G「许珀里翁」","nameJa":"BG590G「ヒュペリオン」","nameEn":"","source":"local-translation"},"510200600":{"nameZh":"红尘战镰","nameJa":"紅塵ノ戦鎌","nameEn":"","source":"local-translation"},"510200700":{"nameZh":"斯特莱德战斧","nameJa":"ストライドアックス","nameEn":"","source":"local-translation"},"510200800":{"nameZh":"新月玫瑰","nameJa":"クレセント・ローズ","nameEn":"","source":"local-translation"},"510200900":{"nameZh":"XR2270A「狄斯诺弥亚」","nameJa":"XR2270A「デュスノミア」","nameEn":"","source":"local-translation"},"510201000":{"nameZh":"巴风特EL","nameJa":"バフォメットEL","nameEn":"","source":"local-translation"},"510201100":{"nameZh":"欧米伽武装","nameJa":"オメガアームズ","nameEn":"","source":"local-translation"},"510201200":{"nameZh":"三叉戟","nameJa":"トライデント","nameEn":"","source":"local-translation"},"510201300":{"nameZh":"AK860L「厄瑞玻斯」","nameJa":"AK860L「エレボス」","nameEn":"","source":"local-translation"},"510201400":{"nameZh":"龙虾之钳","nameJa":"ロブスターネイル","nameEn":"","source":"local-translation"},"510201500":{"nameZh":"棕榈短棍","nameJa":"パームカジェル","nameEn":"","source":"local-translation"},"510201600":{"nameZh":"RRR05-长矛","nameJa":"RRR05-スピアー","nameEn":"","source":"local-translation"},"510201700":{"nameZh":"奋迅铁棒","nameJa":"奮迅ノ金棒","nameEn":"","source":"local-translation"},"510201800":{"nameZh":"死亡之镰","nameJa":"デスサイズ","nameEn":"","source":"local-translation"},"511100100":{"nameZh":"VALID RT-MSG60","nameJa":"VALID RT-MSG60","nameEn":"","source":"local-translation"},"511100200":{"nameZh":"E试样：B4型左轮手枪","nameJa":"E検体：B4型リボルバー","nameEn":"","source":"local-translation"},"511100300":{"nameZh":"GD4900K「厄里斯」","nameJa":"GD4900K「エリス」","nameEn":"","source":"local-translation"},"511100400":{"nameZh":"E试样：R4型突击步枪","nameJa":"E検体：R4型アサルトライフル","nameEn":"","source":"local-translation"},"511100500":{"nameZh":"AXIS GW-HG740","nameJa":"AXIS GW-HG740","nameEn":"","source":"local-translation"},"511100600":{"nameZh":"GEAR130-突击武器","nameJa":"GEAR130-アサルト","nameEn":"","source":"local-translation"},"511100700":{"nameZh":"艾莉什卡的大炮","nameJa":"エリシュカの大砲","nameEn":"","source":"local-translation"},"511100800":{"nameZh":"米尔滕紫菀","nameJa":"ミルテンアスター","nameEn":"","source":"local-translation"},"511100900":{"nameZh":"突击步枪VSHT","nameJa":"アサルトライフルVSHT","nameEn":"","source":"local-translation"},"511101000":{"nameZh":"AR-IV003","nameJa":"AR-IV003","nameEn":"","source":"local-translation"},"511101100":{"nameZh":"LR-NC001","nameJa":"LR-NC001","nameEn":"","source":"local-translation"},"511101200":{"nameZh":"重型喇叭枪","nameJa":"ヘヴィブランダーバス","nameEn":"","source":"local-translation"},"511101300":{"nameZh":"祥凤之枪","nameJa":"祥鳳ノ銃","nameEn":"","source":"local-translation"},"511101400":{"nameZh":"伤痕累累的手枪","nameJa":"傷だらけの拳銃","nameEn":"","source":"local-translation"},"511101500":{"nameZh":"共和国陆军制式型号 突击步枪","nameJa":"共和国陸軍制式モデル アサルトライフル","nameEn":"","source":"local-translation"},"511200100":{"nameZh":"AT260B「塔纳托斯」","nameJa":"AT260B「タナトス」","nameEn":"","source":"local-translation"},"511200200":{"nameZh":"BN850L「克拉托斯」","nameJa":"BN850L「クラトス」","nameEn":"","source":"local-translation"},"511200300":{"nameZh":"E试样：M1型火箭","nameJa":"E検体：M1型ロケット","nameEn":"","source":"local-translation"},"511200400":{"nameZh":"STRIDE MK-HM508","nameJa":"STRIDE MK-HM508","nameEn":"","source":"local-translation"},"511200500":{"nameZh":"线圈炮","nameJa":"コイルガン","nameEn":"","source":"local-translation"},"511200600":{"nameZh":"KG1800C「阿瑞斯」","nameJa":"KG1800C「アレス」","nameEn":"","source":"local-translation"},"511200700":{"nameZh":"捕获者步枪M74","nameJa":"キャプターライフルM74","nameEn":"","source":"local-translation"},"511200800":{"nameZh":"食人魔武装","nameJa":"オーガアームズ","nameEn":"","source":"local-translation"},"511200900":{"nameZh":"HMG-LS01","nameJa":"HMG-LS01","nameEn":"","source":"local-translation"},"511201000":{"nameZh":"疯狂暴动","nameJa":"マッドライアット","nameEn":"","source":"local-translation"},"511201100":{"nameZh":"火箭发射器VSHT","nameJa":"ロケットランチャーVSHT","nameEn":"","source":"local-translation"},"511201200":{"nameZh":"连火刚枪","nameJa":"連火ノ剛銃","nameEn":"","source":"local-translation"},"511201300":{"nameZh":"波浪枪","nameJa":"ウェイヴィガン","nameEn":"","source":"local-translation"},"511201400":{"nameZh":"陀飞轮发射器","nameJa":"トゥールビヨンランチャー","nameEn":"","source":"local-translation"},"511201500":{"nameZh":"梦幻水枪","nameJa":"ドリームウォーターガン","nameEn":"","source":"local-translation"},"511201600":{"nameZh":"LEGION FR-LZ008","nameJa":"LEGION FR-LZ008","nameEn":"","source":"local-translation"},"511300100":{"nameZh":"SCREAM NT-RG411","nameJa":"SCREAM NT-RG411","nameEn":"","source":"local-translation"},"511300200":{"nameZh":"LG9500M「摩洛斯」","nameJa":"LG9500M「モロス」","nameEn":"","source":"local-translation"},"511300300":{"nameZh":"E试样：K7型AM步枪","nameJa":"E検体：K7型AMライフル","nameEn":"","source":"local-translation"},"511300400":{"nameZh":"ZEPHYR GM-SR209","nameJa":"ZEPHYR GM-SR209","nameEn":"","source":"local-translation"},"511300500":{"nameZh":"MR440G「涅墨西斯」","nameJa":"MR440G「ネメシス」","nameEn":"","source":"local-translation"},"511300600":{"nameZh":"E试样：G9型等离子炮","nameJa":"E検体：G9型プラズマキャノン","nameEn":"","source":"local-translation"},"511300700":{"nameZh":"狙击步枪VSHT","nameJa":"スナイパーライフルVSHT","nameEn":"","source":"local-translation"},"511300800":{"nameZh":"兹瓦尔加农炮","nameJa":"ズワールカノン","nameEn":"","source":"local-translation"},"511300900":{"nameZh":"ROAR GM-AMR102","nameJa":"ROAR GM-AMR102","nameEn":"","source":"local-translation"},"511301000":{"nameZh":"千里轰枪","nameJa":"千里ノ轟銃","nameEn":"","source":"local-translation"},"520100100":{"nameZh":"AXTON VB-WA053","nameJa":"AXTON VB-WA053","nameEn":"","source":"local-translation"},"520100200":{"nameZh":"TRIFLE WP-SC958","nameJa":"TRIFLE WP-SC958","nameEn":"","source":"local-translation"},"520100300":{"nameZh":"悠久时计","nameJa":"悠久のモントル","nameEn":"","source":"local-translation"},"520100400":{"nameZh":"娴丽护胫","nameJa":"閑麗ノ脛当","nameEn":"","source":"local-translation"},"520100500":{"nameZh":"胜利胸针","nameJa":"勝利のブロッシュ","nameEn":"","source":"local-translation"},"520100600":{"nameZh":"光明发梳","nameJa":"光明のペーニュ","nameEn":"","source":"local-translation"},"520100700":{"nameZh":"凌驾鬼面","nameJa":"凌駕ノ鬼面","nameEn":"","source":"local-translation"},"520100800":{"nameZh":"永恒寒霜","nameJa":"エターナルフロスト","nameEn":"","source":"local-translation"},"520100900":{"nameZh":"皇家纹章","nameJa":"ロイヤルエンブレム","nameEn":"","source":"local-translation"},"520101000":{"nameZh":"颓美胸花","nameJa":"デカダンスコサージュ","nameEn":"","source":"local-translation"},"520101100":{"nameZh":"古老手套","nameJa":"アンシェントグローブ","nameEn":"","source":"local-translation"},"520101200":{"nameZh":"三重药剂","nameJa":"トライメディシン","nameEn":"","source":"local-translation"},"520101300":{"nameZh":"火龙炎扇","nameJa":"火龍炎扇","nameEn":"","source":"local-translation"},"520101400":{"nameZh":"突袭装置","nameJa":"レイドデバイス","nameEn":"","source":"local-translation"}}};
-/* LOCAL_DISPLAY_NAMES_END */
-
-/* MATERIAL_DISPLAY_START */
-const materialDisplay = {"schemaVersion":1,"categories":{"gacha":"抽卡道具","common":"通用养成","skills":"技能素材","awakening":"觉醒素材","equipment":"装备养成","stamina":"体力恢复","exchange":"活动与兑换"},"items":{"6:10001:":{"type":6,"id":10001,"eventId":null,"nameZh":"兵装制造券","nameJa":"兵装製造チケット","category":"gacha","usage":"兵装制造×1","iconRoute":"/management/images/items/6/10001.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":1},"6:20001:":{"type":6,"id":20001,"eventId":null,"nameZh":"兵装十连制造券","nameJa":"10連兵装製造チケット","category":"gacha","usage":"兵装制造×10","iconRoute":"/management/images/items/6/20001.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":2},"6:30001:":{"type":6,"id":30001,"eventId":null,"nameZh":"行动恢复口粮（小）","nameJa":"行動回復糧食(小)","category":"stamina","usage":"恢复10点体力","iconRoute":"/management/images/items/6/30001.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":3},"6:30002:":{"type":6,"id":30002,"eventId":null,"nameZh":"行动恢复口粮（小）【限时】","nameJa":"行動回復糧食(小)【期間限定】","category":"stamina","usage":"恢复10点体力","iconRoute":"/management/images/items/6/30002.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":3},"6:30004:":{"type":6,"id":30004,"eventId":null,"nameZh":"行动恢复口粮（小）【限时】","nameJa":"行動回復糧食(小)【期間限定】","category":"stamina","usage":"恢复10点体力","iconRoute":"/management/images/items/6/30004.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":3},"6:30005:":{"type":6,"id":30005,"eventId":null,"nameZh":"行动恢复口粮（小）【限时】","nameJa":"行動回復糧食(小)【期間限定】","category":"stamina","usage":"恢复10点体力","iconRoute":"/management/images/items/6/30005.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":3},"6:30006:":{"type":6,"id":30006,"eventId":null,"nameZh":"行动恢复口粮（小）【限时】","nameJa":"行動回復糧食(小)【期間限定】","category":"stamina","usage":"恢复10点体力","iconRoute":"/management/images/items/6/30006.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":3},"6:30007:":{"type":6,"id":30007,"eventId":null,"nameZh":"行动恢复口粮（小）【限时】","nameJa":"行動回復糧食(小)【期間限定】","category":"stamina","usage":"恢复10点体力","iconRoute":"/management/images/items/6/30007.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":3},"6:30008:":{"type":6,"id":30008,"eventId":null,"nameZh":"行动恢复口粮（小）【限时】","nameJa":"行動回復糧食(小)【期間限定】","category":"stamina","usage":"恢复10点体力","iconRoute":"/management/images/items/6/30008.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":3},"6:30009:":{"type":6,"id":30009,"eventId":null,"nameZh":"行动恢复口粮（小）【限时】","nameJa":"行動回復糧食(小)【期間限定】","category":"stamina","usage":"恢复10点体力","iconRoute":"/management/images/items/6/30009.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":3},"6:30010:":{"type":6,"id":30010,"eventId":null,"nameZh":"行动恢复口粮（小）【限时】","nameJa":"行動回復糧食(小)【期間限定】","category":"stamina","usage":"恢复10点体力","iconRoute":"/management/images/items/6/30010.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":3},"6:30011:":{"type":6,"id":30011,"eventId":null,"nameZh":"行动恢复口粮（小）【限时】","nameJa":"行動回復糧食(小)【期間限定】","category":"stamina","usage":"恢复10点体力","iconRoute":"/management/images/items/6/30011.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":3},"6:30012:":{"type":6,"id":30012,"eventId":null,"nameZh":"行动恢复口粮（小）【限时】","nameJa":"行動回復糧食(小)【期間限定】","category":"stamina","usage":"恢复10点体力","iconRoute":"/management/images/items/6/30012.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":3},"6:30013:":{"type":6,"id":30013,"eventId":null,"nameZh":"行动恢复口粮（小）【限时】","nameJa":"行動回復糧食(小)【期間限定】","category":"stamina","usage":"恢复10点体力","iconRoute":"/management/images/items/6/30013.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":3},"6:40001:":{"type":6,"id":40001,"eventId":null,"nameZh":"行动恢复口粮（中）","nameJa":"行動回復糧食(中)","category":"stamina","usage":"恢复50%体力","iconRoute":"/management/images/items/6/40001.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":4},"6:40002:":{"type":6,"id":40002,"eventId":null,"nameZh":"行动恢复口粮（大）","nameJa":"行動回復糧食(大)","category":"stamina","usage":"恢复全部体力","iconRoute":"/management/images/items/6/40002.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":4},"6:40003:":{"type":6,"id":40003,"eventId":null,"nameZh":"行动恢复口粮（中）【限时】","nameJa":"行動回復糧食(中)【期間限定】","category":"stamina","usage":"恢复50%体力","iconRoute":"/management/images/items/6/40003.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":4},"6:40004:":{"type":6,"id":40004,"eventId":null,"nameZh":"行动恢复口粮（大）【限时】","nameJa":"行動回復糧食(大)【期間限定】","category":"stamina","usage":"恢复全部体力","iconRoute":"/management/images/items/6/40004.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":4},"6:40005:":{"type":6,"id":40005,"eventId":null,"nameZh":"行动恢复口粮（大）【限时】","nameJa":"行動回復糧食(大)【期間限定】","category":"stamina","usage":"恢复全部体力","iconRoute":"/management/images/items/6/40005.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":4},"6:40006:":{"type":6,"id":40006,"eventId":null,"nameZh":"行动恢复口粮（中）【限时】","nameJa":"行動回復糧食(中)【期間限定】","category":"stamina","usage":"恢复50%体力","iconRoute":"/management/images/items/6/40006.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":4},"6:40007:":{"type":6,"id":40007,"eventId":null,"nameZh":"行动恢复口粮（大）【限时】","nameJa":"行動回復糧食(大)【期間限定】","category":"stamina","usage":"恢复全部体力","iconRoute":"/management/images/items/6/40007.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":4},"6:40008:":{"type":6,"id":40008,"eventId":null,"nameZh":"行动恢复口粮（中）【限时】","nameJa":"行動回復糧食(中)【期間限定】","category":"stamina","usage":"恢复50%体力","iconRoute":"/management/images/items/6/40008.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":4},"6:40009:":{"type":6,"id":40009,"eventId":null,"nameZh":"行动恢复口粮（大）【限时】","nameJa":"行動回復糧食(大)【期間限定】","category":"stamina","usage":"恢复全部体力","iconRoute":"/management/images/items/6/40009.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":4},"6:40010:":{"type":6,"id":40010,"eventId":null,"nameZh":"行动恢复口粮（中）【限时】","nameJa":"行動回復糧食(中)【期間限定】","category":"stamina","usage":"恢复50%体力","iconRoute":"/management/images/items/6/40010.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":4},"6:40011:":{"type":6,"id":40011,"eventId":null,"nameZh":"情人节巧克力","nameJa":"バレンタインチョコレート","category":"stamina","usage":"恢复50%体力","iconRoute":"/management/images/items/6/40011.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":4},"6:40012:":{"type":6,"id":40012,"eventId":null,"nameZh":"行动恢复口粮（大）【限时】","nameJa":"行動回復糧食(大)【期間限定】","category":"stamina","usage":"恢复全部体力","iconRoute":"/management/images/items/6/40012.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":4},"6:40013:":{"type":6,"id":40013,"eventId":null,"nameZh":"行动恢复口粮（中）【限时】","nameJa":"行動回復糧食(中)【期間限定】","category":"stamina","usage":"恢复50%体力","iconRoute":"/management/images/items/6/40013.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":4},"6:40014:":{"type":6,"id":40014,"eventId":null,"nameZh":"行动恢复口粮（大）【限时】","nameJa":"行動回復糧食(大)【期間限定】","category":"stamina","usage":"恢复全部体力","iconRoute":"/management/images/items/6/40014.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":4},"6:40015:":{"type":6,"id":40015,"eventId":null,"nameZh":"行动恢复口粮（中）【限时】","nameJa":"行動回復糧食(中)【期間限定】","category":"stamina","usage":"恢复50%体力","iconRoute":"/management/images/items/6/40015.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":4},"6:40016:":{"type":6,"id":40016,"eventId":null,"nameZh":"行动恢复口粮（大）【限时】","nameJa":"行動回復糧食(大)【期間限定】","category":"stamina","usage":"恢复全部体力","iconRoute":"/management/images/items/6/40016.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":4},"6:40017:":{"type":6,"id":40017,"eventId":null,"nameZh":"行动恢复口粮（中）【限时】","nameJa":"行動回復糧食(中)【期間限定】","category":"stamina","usage":"恢复50%体力","iconRoute":"/management/images/items/6/40017.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":4},"6:40018:":{"type":6,"id":40018,"eventId":null,"nameZh":"行动恢复口粮（大）【限时】","nameJa":"行動回復糧食(大)【期間限定】","category":"stamina","usage":"恢复全部体力","iconRoute":"/management/images/items/6/40018.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":4},"6:40019:":{"type":6,"id":40019,"eventId":null,"nameZh":"行动恢复口粮（中）【限时】","nameJa":"行動回復糧食(中)【期間限定】","category":"stamina","usage":"恢复50%体力","iconRoute":"/management/images/items/6/40019.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":4},"6:40020:":{"type":6,"id":40020,"eventId":null,"nameZh":"行动恢复口粮（大）【限时】","nameJa":"行動回復糧食(大)【期間限定】","category":"stamina","usage":"恢复全部体力","iconRoute":"/management/images/items/6/40020.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":4},"6:40021:":{"type":6,"id":40021,"eventId":null,"nameZh":"行动恢复口粮（中）【限时】","nameJa":"行動回復糧食(中)【期間限定】","category":"stamina","usage":"恢复50%体力","iconRoute":"/management/images/items/6/40021.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":4},"6:40022:":{"type":6,"id":40022,"eventId":null,"nameZh":"行动恢复口粮（大）【限时】","nameJa":"行動回復糧食(大)【期間限定】","category":"stamina","usage":"恢复全部体力","iconRoute":"/management/images/items/6/40022.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":4},"6:40023:":{"type":6,"id":40023,"eventId":null,"nameZh":"行动恢复口粮（中）【限时】","nameJa":"行動回復糧食(中)【期間限定】","category":"stamina","usage":"恢复50%体力","iconRoute":"/management/images/items/6/40023.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":4},"6:40024:":{"type":6,"id":40024,"eventId":null,"nameZh":"行动恢复口粮（大）【限时】","nameJa":"行動回復糧食(大)【期間限定】","category":"stamina","usage":"恢复全部体力","iconRoute":"/management/images/items/6/40024.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":4},"6:40025:":{"type":6,"id":40025,"eventId":null,"nameZh":"行动恢复口粮（中）【限时】","nameJa":"行動回復糧食(中)【期間限定】","category":"stamina","usage":"恢复50%体力","iconRoute":"/management/images/items/6/40025.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":4},"6:40026:":{"type":6,"id":40026,"eventId":null,"nameZh":"行动恢复口粮（大）【限时】","nameJa":"行動回復糧食(大)【期間限定】","category":"stamina","usage":"恢复全部体力","iconRoute":"/management/images/items/6/40026.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":4},"6:40027:":{"type":6,"id":40027,"eventId":null,"nameZh":"行动恢复口粮（中）【限时】","nameJa":"行動回復糧食(中)【期間限定】","category":"stamina","usage":"恢复50%体力","iconRoute":"/management/images/items/6/40027.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":4},"6:40028:":{"type":6,"id":40028,"eventId":null,"nameZh":"行动恢复口粮（大）【限时】","nameJa":"行動回復糧食(大)【期間限定】","category":"stamina","usage":"恢复全部体力","iconRoute":"/management/images/items/6/40028.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":4},"6:40029:":{"type":6,"id":40029,"eventId":null,"nameZh":"行动恢复口粮（大）【限时】","nameJa":"行動回復糧食(大)【期間限定】","category":"stamina","usage":"恢复全部体力","iconRoute":"/management/images/items/6/40029.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":4},"6:50001:":{"type":6,"id":50001,"eventId":null,"nameZh":"A号联合军军票","nameJa":"A号連合軍軍票","category":"exchange","usage":"兑换所货币","iconRoute":"/management/images/items/6/50001.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":5},"6:50002:":{"type":6,"id":50002,"eventId":null,"nameZh":"S号联合军军票","nameJa":"S号連合軍軍票","category":"exchange","usage":"兑换所货币","iconRoute":"/management/images/items/6/50002.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":5},"6:50003:":{"type":6,"id":50003,"eventId":null,"nameZh":"★5兵装自选兑换券","nameJa":"選んでもらえる★5兵装交換チケット","category":"gacha","usage":"AFARM正式兵装★5自选兑换","iconRoute":"/management/images/items/6/50003.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":5},"6:50004:":{"type":6,"id":50004,"eventId":null,"nameZh":"BRS金色雕像","nameJa":"BRSスタチュー(ゴールド)","category":"exchange","usage":"兑换所换取GF","iconRoute":"/management/images/items/6/50004.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":5},"6:50007:":{"type":6,"id":50007,"eventId":null,"nameZh":"解毒剂","nameJa":"解毒剤","category":"exchange","usage":"作战总部增益道具","iconRoute":"/management/images/items/6/50007.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":5},"6:50008:":{"type":6,"id":50008,"eventId":null,"nameZh":"免费通行券","nameJa":"フリーパスチケット","category":"exchange","usage":"作战总部增益道具","iconRoute":"/management/images/items/6/50008.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":5},"6:50009:":{"type":6,"id":50009,"eventId":null,"nameZh":"大口径弹药","nameJa":"大口径弾薬","category":"exchange","usage":"作战总部增益道具","iconRoute":"/management/images/items/6/50009.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":5},"6:50010:":{"type":6,"id":50010,"eventId":null,"nameZh":"解毒剂","nameJa":"解毒剤","category":"exchange","usage":"作战总部增益道具","iconRoute":"/management/images/items/6/50010.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":5},"6:50011:":{"type":6,"id":50011,"eventId":null,"nameZh":"免费通行券","nameJa":"フリーパスチケット","category":"exchange","usage":"作战总部增益道具","iconRoute":"/management/images/items/6/50011.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":5},"6:60001:":{"type":6,"id":60001,"eventId":null,"nameZh":"装备制造券","nameJa":"装備製造チケット","category":"gacha","usage":"装备制造×1","iconRoute":"/management/images/items/6/60001.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":6},"6:70001:":{"type":6,"id":70001,"eventId":null,"nameZh":"装备十连制造券","nameJa":"10連装備製造チケット","category":"gacha","usage":"装备制造×10","iconRoute":"/management/images/items/6/70001.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":7},"6:80001:":{"type":6,"id":80001,"eventId":null,"nameZh":"★5兵装必得制造券","nameJa":"★5兵装確定製造チケット","category":"gacha","usage":"★5必得·兵装制造×1","iconRoute":"/management/images/items/6/80001.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":8},"6:80002:":{"type":6,"id":80002,"eventId":null,"nameZh":"★5主装备必得制造券","nameJa":"★5メイン装備確定製造チケット","category":"gacha","usage":"★5必得·主装备制造×1","iconRoute":"/management/images/items/6/80002.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":8},"6:80003:":{"type":6,"id":80003,"eventId":null,"nameZh":"【DF联动】★5兵装必得制造券","nameJa":"【DFコラボ】★5兵装確定製造チケット","category":"gacha","usage":"对应主题·★5必得·兵装制造×1","iconRoute":"/management/images/items/6/80003.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":8},"6:80004:":{"type":6,"id":80004,"eventId":null,"nameZh":"【RWBY联动】★5兵装必得制造券","nameJa":"【RWBYコラボ】★5兵装確定製造チケット","category":"gacha","usage":"对应主题·★5必得·兵装制造×1","iconRoute":"/management/images/items/6/80004.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":8},"6:80005:":{"type":6,"id":80005,"eventId":null,"nameZh":"【10万人纪念】★5兵装必得制造券","nameJa":"【10万人記念】★5兵装確定製造チケット","category":"gacha","usage":"对应主题·★5必得·兵装制造×1","iconRoute":"/management/images/items/6/80005.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":8},"6:80006:":{"type":6,"id":80006,"eventId":null,"nameZh":"【有机狂宴】★5兵装必得制造券","nameJa":"【有機狂宴】★5兵装確定製造チケット","category":"gacha","usage":"对应主题·★5必得·兵装制造×1","iconRoute":"/management/images/items/6/80006.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":8},"6:80007:":{"type":6,"id":80007,"eventId":null,"nameZh":"【The Science Of Combat】兵装制造券","nameJa":"【The Science Of Combat】兵装製造チケット","category":"gacha","usage":"对应主题·兵装制造×1","iconRoute":"/management/images/items/6/80007.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":8},"6:80008:":{"type":6,"id":80008,"eventId":null,"nameZh":"【RWBY联动】★5装备必得制造券","nameJa":"【RWBYコラボ】★5装備確定製造チケット","category":"gacha","usage":"对应主题·★5必得·装备制造×1","iconRoute":"/management/images/items/6/80008.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":8},"6:80009:":{"type":6,"id":80009,"eventId":null,"nameZh":"【半周年纪念】兵装十连制造券","nameJa":"【ハフアニ記念】10連兵装製造チケット","category":"gacha","usage":"对应主题·兵装制造×10","iconRoute":"/management/images/items/6/80009.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":8},"6:80010:":{"type":6,"id":80010,"eventId":null,"nameZh":"【救世旋律】★5兵装必得制造券","nameJa":"【救世の旋律】★5兵装確定製造チケット","category":"gacha","usage":"对应主题·★5必得·兵装制造×1","iconRoute":"/management/images/items/6/80010.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":8},"6:80011:":{"type":6,"id":80011,"eventId":null,"nameZh":"MF（制造材料）","nameJa":"MF","category":"gacha","usage":"制造材料；远征可获取","iconRoute":"/management/images/items/6/80011.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":8},"6:80012:":{"type":6,"id":80012,"eventId":null,"nameZh":"【风暴夜航线】兵装十连制造券","nameJa":"【嵐夜航路】10連兵装製造チケット","category":"gacha","usage":"对应主题·兵装制造×10","iconRoute":"/management/images/items/6/80012.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":8},"6:80013:":{"type":6,"id":80013,"eventId":null,"nameZh":"【泡泡巢】兵装十连制造券","nameJa":"【Bubble Nest】10連兵装製造チケット","category":"gacha","usage":"对应主题·兵装制造×10","iconRoute":"/management/images/items/6/80013.png","source":"ItemConsumeMaster.ItemCategory/Description","itemCategory":8},"12:10001:":{"type":12,"id":10001,"eventId":null,"nameZh":"初级战术教本","nameJa":"初級戦術教本","category":"common","usage":"兵装基础经验+250","iconRoute":"/management/images/items/12/10001.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":1,"appliesTo":{}},"12:10002:":{"type":12,"id":10002,"eventId":null,"nameZh":"中级战术教本","nameJa":"中級戦術教本","category":"common","usage":"兵装基础经验+750","iconRoute":"/management/images/items/12/10002.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":1,"appliesTo":{}},"12:10003:":{"type":12,"id":10003,"eventId":null,"nameZh":"上级战术教本","nameJa":"上級戦術教本","category":"common","usage":"兵装基础经验+2250","iconRoute":"/management/images/items/12/10003.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":1,"appliesTo":{}},"12:10004:":{"type":12,"id":10004,"eventId":null,"nameZh":"特级战术教本","nameJa":"特級戦術教本","category":"common","usage":"兵装基础经验+6750","iconRoute":"/management/images/items/12/10004.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":1,"appliesTo":{}},"12:20001:":{"type":12,"id":20001,"eventId":null,"nameZh":"EX-S因子","nameJa":"EX-S因子","category":"common","usage":"通用·击杀能力升级","iconRoute":"/management/images/items/12/20001.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":2,"appliesTo":{"cardIds":[30010002,30010003,30010004,40060015,40080014,40110011,40120010,40170006,40210213,50010001,50010002,50010003,50010004,50010005,50010006,50010007,50010008,50010009,50010010,50010011,50010012,50010013,50010014,50010015,50010016,50010017,50010018,50010019,50011001,50012001,50020005,50020006,50020007,50020008,50030201,50030202,50030203,50040001,50040002,50040003,50040004,50050012,50050013,50050014,50060002,50060003,50070009,50070010,50070011,50080006,50080018,50090015,50090016,50090017,50090018,50100204,50100205,50100206,50100207,50110001,50110008,50120001,50120004,50120016,50130006,50130007,50160016,50170001,50170007,50170013,50190001,50200208,50200209,50200210,50210026,50210212],"jobClassIds":[1,2,3,4,5,6],"skills":[1]}},"12:20002:":{"type":12,"id":20002,"eventId":null,"nameZh":"低级生体电流模块","nameJa":"低級生体電流モジュール","category":"common","usage":"通用·主技能/击杀领域升级","iconRoute":"/management/images/items/12/20002.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":2,"appliesTo":{"cardIds":[30010002,30010003,30010004,40060015,40080014,40110011,40120010,40170006,40210213,50010001,50010002,50010003,50010004,50010005,50010006,50010007,50010008,50010009,50010010,50010011,50010012,50010013,50010014,50010015,50010016,50010017,50010018,50010019,50011001,50012001,50020005,50020006,50020007,50020008,50030201,50030202,50030203,50040001,50040002,50040003,50040004,50050012,50050013,50050014,50060002,50060003,50070009,50070010,50070011,50080006,50080018,50090015,50090016,50090017,50090018,50100204,50100205,50100206,50100207,50110001,50110008,50120001,50120004,50120016,50130006,50130007,50160016,50170001,50170007,50170013,50190001,50200208,50200209,50200210,50210026,50210212],"jobClassIds":[1,2,3,4,5,6],"skills":[2,3]}},"12:20003:":{"type":12,"id":20003,"eventId":null,"nameZh":"中级生体电流模块","nameJa":"中級生体電流モジュール","category":"common","usage":"通用·主技能/击杀领域升级","iconRoute":"/management/images/items/12/20003.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":2,"appliesTo":{"cardIds":[30010002,30010003,30010004,40060015,40080014,40110011,40120010,40170006,40210213,50010001,50010002,50010003,50010004,50010005,50010006,50010007,50010008,50010009,50010010,50010011,50010012,50010013,50010014,50010015,50010016,50010017,50010018,50010019,50011001,50012001,50020005,50020006,50020007,50020008,50030201,50030202,50030203,50040001,50040002,50040003,50040004,50050012,50050013,50050014,50060002,50060003,50070009,50070010,50070011,50080006,50080018,50090015,50090016,50090017,50090018,50100204,50100205,50100206,50100207,50110001,50110008,50120001,50120004,50120016,50130006,50130007,50160016,50170001,50170007,50170013,50190001,50200208,50200209,50200210,50210026,50210212],"jobClassIds":[1,2,3,4,5,6],"skills":[2,3]}},"12:20004:":{"type":12,"id":20004,"eventId":null,"nameZh":"高级生体电流模块","nameJa":"上級生体電流モジュール","category":"common","usage":"通用·主技能/击杀领域升级","iconRoute":"/management/images/items/12/20004.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":2,"appliesTo":{"cardIds":[30010002,30010003,30010004,40060015,40080014,40110011,40120010,40170006,40210213,50010001,50010002,50010003,50010004,50010005,50010006,50010007,50010008,50010009,50010010,50010011,50010012,50010013,50010014,50010015,50010016,50010017,50010018,50010019,50011001,50012001,50020005,50020006,50020007,50020008,50030201,50030202,50030203,50040001,50040002,50040003,50040004,50050012,50050013,50050014,50060002,50060003,50070009,50070010,50070011,50080006,50080018,50090015,50090016,50090017,50090018,50100204,50100205,50100206,50100207,50110001,50110008,50120001,50120004,50120016,50130006,50130007,50160016,50170001,50170007,50170013,50190001,50200208,50200209,50200210,50210026,50210212],"jobClassIds":[1,2,3,4,5,6],"skills":[2,3]}},"12:20005:":{"type":12,"id":20005,"eventId":null,"nameZh":"超导有机装置","nameJa":"超電導有機デバイス","category":"common","usage":"通用·主技能/击杀领域升级","iconRoute":"/management/images/items/12/20005.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":2,"appliesTo":{"cardIds":[30010002,30010003,30010004,40060015,40080014,40110011,40120010,40170006,40210213,50010001,50010002,50010003,50010004,50010005,50010006,50010007,50010008,50010009,50010010,50010011,50010012,50010013,50010014,50010015,50010016,50010017,50010018,50010019,50011001,50012001,50020005,50020006,50020007,50020008,50030201,50030202,50030203,50040001,50040002,50040003,50040004,50050012,50050013,50050014,50060002,50060003,50070009,50070010,50070011,50080006,50080018,50090015,50090016,50090017,50090018,50100204,50100205,50100206,50100207,50110001,50110008,50120001,50120004,50120016,50130006,50130007,50160016,50170001,50170007,50170013,50190001,50200208,50200209,50200210,50210026,50210212],"jobClassIds":[1,2,3,4,5,6],"skills":[2,3]}},"12:20006:":{"type":12,"id":20006,"eventId":null,"nameZh":"低浓度葡萄糖制剂","nameJa":"低濃度グルコース製剤","category":"common","usage":"通用·三类技能升级","iconRoute":"/management/images/items/12/20006.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":2,"appliesTo":{"cardIds":[30010002,30010003,30010004,40060015,40080014,40110011,40120010,40170006,40210213,50010001,50010002,50010003,50010004,50010005,50010006,50010007,50010008,50010009,50010010,50010011,50010012,50010013,50010014,50010015,50010016,50010017,50010018,50010019,50011001,50012001,50020005,50020006,50020007,50020008,50030201,50030202,50030203,50040001,50040002,50040003,50040004,50050012,50050013,50050014,50060002,50060003,50070009,50070010,50070011,50080006,50080018,50090015,50090016,50090017,50090018,50100204,50100205,50100206,50100207,50110001,50110008,50120001,50120004,50120016,50130006,50130007,50160016,50170001,50170007,50170013,50190001,50200208,50200209,50200210,50210026,50210212],"jobClassIds":[1,2,3,4,5,6],"skills":[1,2,3]}},"12:20007:":{"type":12,"id":20007,"eventId":null,"nameZh":"中浓度葡萄糖制剂","nameJa":"中濃度グルコース製剤","category":"common","usage":"通用·三类技能升级","iconRoute":"/management/images/items/12/20007.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":2,"appliesTo":{"cardIds":[30010002,30010003,30010004,40060015,40080014,40110011,40120010,40170006,40210213,50010001,50010002,50010003,50010004,50010005,50010006,50010007,50010008,50010009,50010010,50010011,50010012,50010013,50010014,50010015,50010016,50010017,50010018,50010019,50011001,50012001,50020005,50020006,50020007,50020008,50030201,50030202,50030203,50040001,50040002,50040003,50040004,50050012,50050013,50050014,50060002,50060003,50070009,50070010,50070011,50080006,50080018,50090015,50090016,50090017,50090018,50100204,50100205,50100206,50100207,50110001,50110008,50120001,50120004,50120016,50130006,50130007,50160016,50170001,50170007,50170013,50190001,50200208,50200209,50200210,50210026,50210212],"jobClassIds":[1,2,3,4,5,6],"skills":[1,2,3]}},"12:20008:":{"type":12,"id":20008,"eventId":null,"nameZh":"高浓度葡萄糖制剂","nameJa":"高濃度グルコース製剤","category":"common","usage":"通用·三类技能升级","iconRoute":"/management/images/items/12/20008.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":2,"appliesTo":{"cardIds":[30010002,30010003,30010004,40060015,40080014,40110011,40120010,40170006,40210213,50010001,50010002,50010003,50010004,50010005,50010006,50010007,50010008,50010009,50010010,50010011,50010012,50010013,50010014,50010015,50010016,50010017,50010018,50010019,50011001,50012001,50020005,50020006,50020007,50020008,50030201,50030202,50030203,50040001,50040002,50040003,50040004,50050012,50050013,50050014,50060002,50060003,50070009,50070010,50070011,50080006,50080018,50090015,50090016,50090017,50090018,50100204,50100205,50100206,50100207,50110001,50110008,50120001,50120004,50120016,50130006,50130007,50160016,50170001,50170007,50170013,50190001,50200208,50200209,50200210,50210026,50210212],"jobClassIds":[1,2,3,4,5,6],"skills":[1,2,3]}},"12:30001:":{"type":12,"id":30001,"eventId":null,"nameZh":"虚幻幼兔碎片","nameJa":"儚き子兎のピース","category":"skills","usage":"部分兵装的主技能/击杀领域升级","iconRoute":"/management/images/items/12/30001.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":3,"appliesTo":{"cardIds":[30010002,30010003,30010004,50010001,50010002,50010003,50010004,50011001,50012001,50030203,50040001,50040002,50040003,50040004,50060002,50060003,50100204,50110001,50120001,50120004,50170001,50190001,50200208,50210212],"jobClassIds":[1,2,3,4,5,6],"skills":[2,3]}},"12:30002:":{"type":12,"id":30002,"eventId":null,"nameZh":"英勇幼兔碎片","nameJa":"勇みし子兎のピース","category":"skills","usage":"部分兵装的主技能/击杀领域升级","iconRoute":"/management/images/items/12/30002.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":3,"appliesTo":{"cardIds":[30010002,30010003,30010004,50010001,50010002,50010003,50010004,50011001,50012001,50030203,50040001,50040002,50040003,50040004,50060002,50060003,50100204,50110001,50120001,50120004,50170001,50190001,50200208,50210212],"jobClassIds":[1,2,3,4,5,6],"skills":[2,3]}},"12:30003:":{"type":12,"id":30003,"eventId":null,"nameZh":"闪耀幼兔碎片","nameJa":"眩き子兎のピース","category":"skills","usage":"部分兵装的主技能/击杀领域升级","iconRoute":"/management/images/items/12/30003.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":3,"appliesTo":{"cardIds":[30010002,30010003,30010004,50010001,50010002,50010003,50010004,50011001,50012001,50030203,50040001,50040002,50040003,50040004,50060002,50060003,50100204,50110001,50120001,50120004,50170001,50190001,50200208,50210212],"jobClassIds":[1,2,3,4,5,6],"skills":[2,3]}},"12:30004:":{"type":12,"id":30004,"eventId":null,"nameZh":"虚幻士兵碎片","nameJa":"儚き兵員のピース","category":"skills","usage":"部分兵装的主技能/击杀领域升级","iconRoute":"/management/images/items/12/30004.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":3,"appliesTo":{"cardIds":[40170006,40210213,50010005,50010006,50010007,50010008,50020005,50020006,50020007,50020008,50030201,50030202,50080006,50100205,50110008,50130006,50130007,50170007,50200209,50200210],"jobClassIds":[1,2,3,4,5,6],"skills":[2,3]}},"12:30005:":{"type":12,"id":30005,"eventId":null,"nameZh":"英勇士兵碎片","nameJa":"勇みし兵員のピース","category":"skills","usage":"部分兵装的主技能/击杀领域升级","iconRoute":"/management/images/items/12/30005.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":3,"appliesTo":{"cardIds":[40170006,40210213,50010005,50010006,50010007,50010008,50020005,50020006,50020007,50020008,50030201,50030202,50080006,50100205,50110008,50130006,50130007,50170007,50200209,50200210],"jobClassIds":[1,2,3,4,5,6],"skills":[2,3]}},"12:30006:":{"type":12,"id":30006,"eventId":null,"nameZh":"闪耀士兵碎片","nameJa":"眩き兵員のピース","category":"skills","usage":"部分兵装的主技能/击杀领域升级","iconRoute":"/management/images/items/12/30006.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":3,"appliesTo":{"cardIds":[40170006,40210213,50010005,50010006,50010007,50010008,50020005,50020006,50020007,50020008,50030201,50030202,50080006,50100205,50110008,50130006,50130007,50170007,50200209,50200210],"jobClassIds":[1,2,3,4,5,6],"skills":[2,3]}},"12:30007:":{"type":12,"id":30007,"eventId":null,"nameZh":"虚幻老练碎片","nameJa":"儚き手練のピース","category":"skills","usage":"部分兵装的主技能/击杀领域升级","iconRoute":"/management/images/items/12/30007.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":3,"appliesTo":{"cardIds":[40110011,40120010,50010009,50010010,50010011,50010019,50030201,50070009,50070010,50070011,50100206,50100207,50200209,50210212],"jobClassIds":[1,2,4,5,6],"skills":[2,3]}},"12:30008:":{"type":12,"id":30008,"eventId":null,"nameZh":"英勇老练碎片","nameJa":"勇みし手練のピース","category":"skills","usage":"部分兵装的主技能/击杀领域升级","iconRoute":"/management/images/items/12/30008.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":3,"appliesTo":{"cardIds":[40110011,40120010,50010009,50010010,50010011,50010019,50030201,50070009,50070010,50070011,50100206,50100207,50200209,50210212],"jobClassIds":[1,2,4,5,6],"skills":[2,3]}},"12:30009:":{"type":12,"id":30009,"eventId":null,"nameZh":"闪耀老练碎片","nameJa":"眩き手練のピース","category":"skills","usage":"部分兵装的主技能/击杀领域升级","iconRoute":"/management/images/items/12/30009.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":3,"appliesTo":{"cardIds":[40110011,40120010,50010009,50010010,50010011,50010019,50030201,50070009,50070010,50070011,50100206,50100207,50200209,50210212],"jobClassIds":[1,2,4,5,6],"skills":[2,3]}},"12:30010:":{"type":12,"id":30010,"eventId":null,"nameZh":"虚幻戒律碎片","nameJa":"儚き戒律のピース","category":"skills","usage":"部分兵装的主技能/击杀领域升级","iconRoute":"/management/images/items/12/30010.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":3,"appliesTo":{"cardIds":[40080014,40210213,50010012,50010013,50010014,50030203,50050012,50050013,50050014,50100205,50100206,50170013,50200208,50210026],"jobClassIds":[1,2,3,4,5,6],"skills":[2,3]}},"12:30011:":{"type":12,"id":30011,"eventId":null,"nameZh":"英勇戒律碎片","nameJa":"勇みし戒律のピース","category":"skills","usage":"部分兵装的主技能/击杀领域升级","iconRoute":"/management/images/items/12/30011.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":3,"appliesTo":{"cardIds":[40080014,40210213,50010012,50010013,50010014,50030203,50050012,50050013,50050014,50100205,50100206,50170013,50200208,50210026],"jobClassIds":[1,2,3,4,5,6],"skills":[2,3]}},"12:30012:":{"type":12,"id":30012,"eventId":null,"nameZh":"闪耀戒律碎片","nameJa":"眩き戒律のピース","category":"skills","usage":"部分兵装的主技能/击杀领域升级","iconRoute":"/management/images/items/12/30012.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":3,"appliesTo":{"cardIds":[40080014,40210213,50010012,50010013,50010014,50030203,50050012,50050013,50050014,50100205,50100206,50170013,50200208,50210026],"jobClassIds":[1,2,3,4,5,6],"skills":[2,3]}},"12:30013:":{"type":12,"id":30013,"eventId":null,"nameZh":"虚幻奔放碎片","nameJa":"儚き奔放のピース","category":"skills","usage":"部分兵装的主技能/击杀领域升级","iconRoute":"/management/images/items/12/30013.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":3,"appliesTo":{"cardIds":[40060015,50010015,50010016,50010017,50010018,50010019,50030202,50080018,50090015,50090016,50090017,50090018,50100204,50100207,50120016,50160016,50200210,50210026],"jobClassIds":[1,2,3,4,5,6],"skills":[2,3]}},"12:30014:":{"type":12,"id":30014,"eventId":null,"nameZh":"英勇奔放碎片","nameJa":"勇みし奔放のピース","category":"skills","usage":"部分兵装的主技能/击杀领域升级","iconRoute":"/management/images/items/12/30014.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":3,"appliesTo":{"cardIds":[40060015,50010015,50010016,50010017,50010018,50010019,50030202,50080018,50090015,50090016,50090017,50090018,50100204,50100207,50120016,50160016,50200210,50210026],"jobClassIds":[1,2,3,4,5,6],"skills":[2,3]}},"12:30015:":{"type":12,"id":30015,"eventId":null,"nameZh":"闪耀奔放碎片","nameJa":"眩き奔放のピース","category":"skills","usage":"部分兵装的主技能/击杀领域升级","iconRoute":"/management/images/items/12/30015.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":3,"appliesTo":{"cardIds":[40060015,50010015,50010016,50010017,50010018,50010019,50030202,50080018,50090015,50090016,50090017,50090018,50100204,50100207,50120016,50160016,50200210,50210026],"jobClassIds":[1,2,3,4,5,6],"skills":[2,3]}},"12:40001:":{"type":12,"id":40001,"eventId":null,"nameZh":"突破者初级强化材料","nameJa":"Breacher初級強化マテリアル","category":"skills","usage":"突破者（Breacher）技能升级","iconRoute":"/management/images/items/12/40001.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":4,"appliesTo":{"cardIds":[30010004,40170006,40210213,50010002,50010008,50010011,50020007,50030203,50040003,50090015],"jobClassIds":[1],"skills":[1,2,3]}},"12:40002:":{"type":12,"id":40002,"eventId":null,"nameZh":"突破者中级强化材料","nameJa":"Breacher中級強化マテリアル","category":"skills","usage":"突破者（Breacher）技能升级","iconRoute":"/management/images/items/12/40002.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":4,"appliesTo":{"cardIds":[30010004,40170006,40210213,50010002,50010008,50010011,50020007,50030203,50040003,50090015],"jobClassIds":[1],"skills":[1,2,3]}},"12:40003:":{"type":12,"id":40003,"eventId":null,"nameZh":"突破者高级强化材料","nameJa":"Breacher上級強化マテリアル","category":"skills","usage":"突破者（Breacher）技能升级","iconRoute":"/management/images/items/12/40003.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":4,"appliesTo":{"cardIds":[30010004,40170006,40210213,50010002,50010008,50010011,50020007,50030203,50040003,50090015],"jobClassIds":[1],"skills":[1,2,3]}},"12:40004:":{"type":12,"id":40004,"eventId":null,"nameZh":"破坏者初级强化材料","nameJa":"Ravager初級強化マテリアル","category":"skills","usage":"破坏者（Ravager）技能升级","iconRoute":"/management/images/items/12/40004.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":4,"appliesTo":{"cardIds":[30010002,40120010,50010013,50010016,50010018,50010019,50020005,50040001,50060003,50070011,50100207,50130006,50170001,50200209,50210212],"jobClassIds":[2],"skills":[1,2,3]}},"12:40005:":{"type":12,"id":40005,"eventId":null,"nameZh":"破坏者中级强化材料","nameJa":"Ravager中級強化マテリアル","category":"skills","usage":"破坏者（Ravager）技能升级","iconRoute":"/management/images/items/12/40005.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":4,"appliesTo":{"cardIds":[30010002,40120010,50010013,50010016,50010018,50010019,50020005,50040001,50060003,50070011,50100207,50130006,50170001,50200209,50210212],"jobClassIds":[2],"skills":[1,2,3]}},"12:40006:":{"type":12,"id":40006,"eventId":null,"nameZh":"破坏者高级强化材料","nameJa":"Ravager上級強化マテリアル","category":"skills","usage":"破坏者（Ravager）技能升级","iconRoute":"/management/images/items/12/40006.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":4,"appliesTo":{"cardIds":[30010002,40120010,50010013,50010016,50010018,50010019,50020005,50040001,50060003,50070011,50100207,50130006,50170001,50200209,50210212],"jobClassIds":[2],"skills":[1,2,3]}},"12:40007:":{"type":12,"id":40007,"eventId":null,"nameZh":"猎兵初级强化材料","nameJa":"Yaeger初級強化マテリアル","category":"skills","usage":"猎兵（Yaeger）技能升级","iconRoute":"/management/images/items/12/40007.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":4,"appliesTo":{"cardIds":[40060015,50010001,50010005,50010007,50050012,50080006,50090018,50110008,50120001,50200210],"jobClassIds":[3],"skills":[1,2,3]}},"12:40008:":{"type":12,"id":40008,"eventId":null,"nameZh":"猎兵中级强化材料","nameJa":"Yaeger中級強化マテリアル","category":"skills","usage":"猎兵（Yaeger）技能升级","iconRoute":"/management/images/items/12/40008.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":4,"appliesTo":{"cardIds":[40060015,50010001,50010005,50010007,50050012,50080006,50090018,50110008,50120001,50200210],"jobClassIds":[3],"skills":[1,2,3]}},"12:40009:":{"type":12,"id":40009,"eventId":null,"nameZh":"猎兵高级强化材料","nameJa":"Yaeger上級強化マテリアル","category":"skills","usage":"猎兵（Yaeger）技能升级","iconRoute":"/management/images/items/12/40009.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":4,"appliesTo":{"cardIds":[40060015,50010001,50010005,50010007,50050012,50080006,50090018,50110008,50120001,50200210],"jobClassIds":[3],"skills":[1,2,3]}},"12:40010:":{"type":12,"id":40010,"eventId":null,"nameZh":"毁灭者初级强化材料","nameJa":"Destro初級強化マテリアル","category":"skills","usage":"毁灭者（Destro）技能升级","iconRoute":"/management/images/items/12/40010.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":4,"appliesTo":{"cardIds":[40110011,50010006,50010014,50010015,50012001,50020008,50030201,50060002,50090016,50100204,50160016,50170013],"jobClassIds":[4],"skills":[1,2,3]}},"12:40011:":{"type":12,"id":40011,"eventId":null,"nameZh":"毁灭者中级强化材料","nameJa":"Destro中級強化マテリアル","category":"skills","usage":"毁灭者（Destro）技能升级","iconRoute":"/management/images/items/12/40011.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":4,"appliesTo":{"cardIds":[40110011,50010006,50010014,50010015,50012001,50020008,50030201,50060002,50090016,50100204,50160016,50170013],"jobClassIds":[4],"skills":[1,2,3]}},"12:40012:":{"type":12,"id":40012,"eventId":null,"nameZh":"毁灭者高级强化材料","nameJa":"Destro上級強化マテリアル","category":"skills","usage":"毁灭者（Destro）技能升级","iconRoute":"/management/images/items/12/40012.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":4,"appliesTo":{"cardIds":[40110011,50010006,50010014,50010015,50012001,50020008,50030201,50060002,50090016,50100204,50160016,50170013],"jobClassIds":[4],"skills":[1,2,3]}},"12:40013:":{"type":12,"id":40013,"eventId":null,"nameZh":"执法者初级强化材料","nameJa":"Enforcer初級強化マテリアル","category":"skills","usage":"执法者（Enforcer）技能升级","iconRoute":"/management/images/items/12/40013.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":4,"appliesTo":{"cardIds":[40080014,50010003,50010010,50010012,50040002,50050013,50070009,50090017,50110001,50120004,50130007,50210026],"jobClassIds":[5],"skills":[1,2,3]}},"12:40014:":{"type":12,"id":40014,"eventId":null,"nameZh":"执法者中级强化材料","nameJa":"Enforcer中級強化マテリアル","category":"skills","usage":"执法者（Enforcer）技能升级","iconRoute":"/management/images/items/12/40014.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":4,"appliesTo":{"cardIds":[40080014,50010003,50010010,50010012,50040002,50050013,50070009,50090017,50110001,50120004,50130007,50210026],"jobClassIds":[5],"skills":[1,2,3]}},"12:40015:":{"type":12,"id":40015,"eventId":null,"nameZh":"执法者高级强化材料","nameJa":"Enforcer上級強化マテリアル","category":"skills","usage":"执法者（Enforcer）技能升级","iconRoute":"/management/images/items/12/40015.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":4,"appliesTo":{"cardIds":[40080014,50010003,50010010,50010012,50040002,50050013,50070009,50090017,50110001,50120004,50130007,50210026],"jobClassIds":[5],"skills":[1,2,3]}},"12:40016:":{"type":12,"id":40016,"eventId":null,"nameZh":"专家初级强化材料","nameJa":"Specialist初級強化マテリアル","category":"skills","usage":"专家（Specialist）技能升级","iconRoute":"/management/images/items/12/40016.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":4,"appliesTo":{"cardIds":[30010003,50010004,50010009,50010017,50011001,50020006,50030202,50040004,50050014,50070010,50080018,50100205,50100206,50120016,50170007,50190001,50200208],"jobClassIds":[6],"skills":[1,2,3]}},"12:40017:":{"type":12,"id":40017,"eventId":null,"nameZh":"专家中级强化材料","nameJa":"Specialist中級強化マテリアル","category":"skills","usage":"专家（Specialist）技能升级","iconRoute":"/management/images/items/12/40017.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":4,"appliesTo":{"cardIds":[30010003,50010004,50010009,50010017,50011001,50020006,50030202,50040004,50050014,50070010,50080018,50100205,50100206,50120016,50170007,50190001,50200208],"jobClassIds":[6],"skills":[1,2,3]}},"12:40018:":{"type":12,"id":40018,"eventId":null,"nameZh":"专家高级强化材料","nameJa":"Specialist上級強化マテリアル","category":"skills","usage":"专家（Specialist）技能升级","iconRoute":"/management/images/items/12/40018.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":4,"appliesTo":{"cardIds":[30010003,50010004,50010009,50010017,50011001,50020006,50030202,50040004,50050014,50070010,50080018,50100205,50100206,50120016,50170007,50190001,50200208],"jobClassIds":[6],"skills":[1,2,3]}},"12:50001:":{"type":12,"id":50001,"eventId":null,"nameZh":"突破者共通觉醒碎片","nameJa":"Breacher専用ブースターの断片","category":"awakening","usage":"突破者（Breacher）职业兵装觉醒","iconRoute":"/management/images/items/12/50001.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":5,"appliesTo":{}},"12:50002:":{"type":12,"id":50002,"eventId":null,"nameZh":"破坏者共通觉醒碎片","nameJa":"Ravager専用ブースターの断片","category":"awakening","usage":"破坏者（Ravager）职业兵装觉醒","iconRoute":"/management/images/items/12/50002.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":5,"appliesTo":{}},"12:50003:":{"type":12,"id":50003,"eventId":null,"nameZh":"猎兵共通觉醒碎片","nameJa":"Yaeger専用ブースターの断片","category":"awakening","usage":"猎兵（Yaeger）职业兵装觉醒","iconRoute":"/management/images/items/12/50003.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":5,"appliesTo":{}},"12:50004:":{"type":12,"id":50004,"eventId":null,"nameZh":"毁灭者共通觉醒碎片","nameJa":"Destro専用ブースターの断片","category":"awakening","usage":"毁灭者（Destro）职业兵装觉醒","iconRoute":"/management/images/items/12/50004.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":5,"appliesTo":{}},"12:50005:":{"type":12,"id":50005,"eventId":null,"nameZh":"执法者共通觉醒碎片","nameJa":"Enforcer専用ブースターの断片","category":"awakening","usage":"执法者（Enforcer）职业兵装觉醒","iconRoute":"/management/images/items/12/50005.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":5,"appliesTo":{}},"12:50006:":{"type":12,"id":50006,"eventId":null,"nameZh":"专家共通觉醒碎片","nameJa":"Specialist専用ブースターの断片","category":"awakening","usage":"专家（Specialist）职业兵装觉醒","iconRoute":"/management/images/items/12/50006.png","source":"ItemEnhanceMaster + original skill cost tables / GrowthEngine.Awaken","itemCategory":5,"appliesTo":{}},"11:30010002:":{"type":11,"id":30010002,"eventId":null,"nameZh":"柚月［新兵］觉醒素材","nameJa":"ユズキ[Newbie] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/30010002.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Yuzuki"},"11:30010003:":{"type":11,"id":30010003,"eventId":null,"nameZh":"芙琳［新兵］觉醒素材","nameJa":"フーリン[Newbie] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/30010003.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Hu-rin"},"11:30010004:":{"type":11,"id":30010004,"eventId":null,"nameZh":"娜拉［新兵］觉醒素材","nameJa":"ナラ[Newbie] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/30010004.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Nara"},"11:40060015:":{"type":11,"id":40060015,"eventId":null,"nameZh":"娜奥米［森林迷彩］觉醒素材","nameJa":"ナオミ[森然迷彩] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/40060015.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Naomi"},"11:40080014:":{"type":11,"id":40080014,"eventId":null,"nameZh":"格蕾丝［蔬菜骚动］觉醒素材","nameJa":"グレイス[Vegetable panic] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/40080014.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Grace"},"11:40110011:":{"type":11,"id":40110011,"eventId":null,"nameZh":"薇尔玛［救世旋律］觉醒素材","nameJa":"ウィルマ[救世の旋律] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/40110011.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Wilma"},"11:40120010:":{"type":11,"id":40120010,"eventId":null,"nameZh":"科尔瓦［风暴夜航线］觉醒素材","nameJa":"コルヴァ[嵐夜航路] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/40120010.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Colva"},"11:40170006:":{"type":11,"id":40170006,"eventId":null,"nameZh":"尼可拉［泡泡巢］觉醒素材","nameJa":"ニコラ[Bubble Nest] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/40170006.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Nichola"},"11:40210213:":{"type":11,"id":40210213,"eventId":null,"nameZh":"战车［AFARM正式兵装］觉醒素材","nameJa":"チャリオット[AFARM正式兵装] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/40210213.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Chariot"},"11:50010001:":{"type":11,"id":50010001,"eventId":null,"nameZh":"艾莉什卡［AFARM正式兵装］觉醒素材","nameJa":"エリシュカ[AFARM正式兵装] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50010001.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Elishka"},"11:50010002:":{"type":11,"id":50010002,"eventId":null,"nameZh":"柚月［AFARM正式兵装］觉醒素材","nameJa":"ユズキ[AFARM正式兵装] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50010002.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Yuzuki"},"11:50010003:":{"type":11,"id":50010003,"eventId":null,"nameZh":"芙琳［AFARM正式兵装］觉醒素材","nameJa":"フーリン[AFARM正式兵装] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50010003.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Hu-rin"},"11:50010004:":{"type":11,"id":50010004,"eventId":null,"nameZh":"娜拉［AFARM正式兵装］觉醒素材","nameJa":"ナラ[AFARM正式兵装] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50010004.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Nara"},"11:50010005:":{"type":11,"id":50010005,"eventId":null,"nameZh":"伊薇特［AFARM正式兵装］觉醒素材","nameJa":"イヴェット[AFARM正式兵装] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50010005.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Yvette"},"11:50010006:":{"type":11,"id":50010006,"eventId":null,"nameZh":"尼可拉［AFARM正式兵装］觉醒素材","nameJa":"ニコラ[AFARM正式兵装] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50010006.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Nichola"},"11:50010007:":{"type":11,"id":50010007,"eventId":null,"nameZh":"埃洛伊丝［AFARM正式兵装］觉醒素材","nameJa":"ヘロイーズ[AFARM正式兵装] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50010007.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Heloise"},"11:50010008:":{"type":11,"id":50010008,"eventId":null,"nameZh":"阿德莱德［AFARM正式兵装］觉醒素材","nameJa":"アドレイド[AFARM正式兵装] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50010008.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Adelaide"},"11:50010009:":{"type":11,"id":50010009,"eventId":null,"nameZh":"阿尔奈丝［AFARM正式兵装］觉醒素材","nameJa":"アルネッセ[AFARM正式兵装] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50010009.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Aelnesse"},"11:50010010:":{"type":11,"id":50010010,"eventId":null,"nameZh":"科尔瓦［AFARM正式兵装］觉醒素材","nameJa":"コルヴァ[AFARM正式兵装] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50010010.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Colva"},"11:50010011:":{"type":11,"id":50010011,"eventId":null,"nameZh":"薇尔玛［AFARM正式兵装］觉醒素材","nameJa":"ウィルマ[AFARM正式兵装] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50010011.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Wilma"},"11:50010012:":{"type":11,"id":50010012,"eventId":null,"nameZh":"艾薇莉尔［AFARM正式兵装］觉醒素材","nameJa":"エイブリル[AFARM正式兵装] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50010012.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Averil"},"11:50010013:":{"type":11,"id":50010013,"eventId":null,"nameZh":"康丝坦丝［AFARM正式兵装］觉醒素材","nameJa":"コンスタンス[AFARM正式兵装] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50010013.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Constance"},"11:50010014:":{"type":11,"id":50010014,"eventId":null,"nameZh":"格蕾丝［AFARM正式兵装］觉醒素材","nameJa":"グレイス[AFARM正式兵装] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50010014.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Grace"},"11:50010015:":{"type":11,"id":50010015,"eventId":null,"nameZh":"娜奥米［AFARM正式兵装］觉醒素材","nameJa":"ナオミ[AFARM正式兵装] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50010015.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Naomi"},"11:50010016:":{"type":11,"id":50010016,"eventId":null,"nameZh":"萝拉［AFARM正式兵装］觉醒素材","nameJa":"ローラ[AFARM正式兵装] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50010016.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Rola"},"11:50010017:":{"type":11,"id":50010017,"eventId":null,"nameZh":"莉莎［AFARM正式兵装］觉醒素材","nameJa":"リサ[AFARM正式兵装] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50010017.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Lisa"},"11:50010018:":{"type":11,"id":50010018,"eventId":null,"nameZh":"艾涅丝［AFARM正式兵装］觉醒素材","nameJa":"エネース[AFARM正式兵装] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50010018.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Eners"},"11:50010019:":{"type":11,"id":50010019,"eventId":null,"nameZh":"米娅［AFARM正式兵装］觉醒素材","nameJa":"ミア[AFARM正式兵装] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50010019.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Mia"},"11:50011001:":{"type":11,"id":50011001,"eventId":null,"nameZh":"艾莉什卡［Re-AFARM正式兵装］觉醒素材","nameJa":"エリシュカ[Re-AFARM正式兵装] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50011001.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Elishka"},"11:50012001:":{"type":11,"id":50012001,"eventId":null,"nameZh":"艾莉什卡［燃烧的魔眼］觉醒素材","nameJa":"エリシュカ[燃える魔眼] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50012001.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Elishka"},"11:50020005:":{"type":11,"id":50020005,"eventId":null,"nameZh":"伊薇特［棋盘执掌者］觉醒素材","nameJa":"イヴェット[盤面の担い手] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50020005.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Yvette"},"11:50020006:":{"type":11,"id":50020006,"eventId":null,"nameZh":"尼可拉［棋盘执掌者］觉醒素材","nameJa":"ニコラ[盤面の担い手] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50020006.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Nichola"},"11:50020007:":{"type":11,"id":50020007,"eventId":null,"nameZh":"埃洛伊丝［棋盘执掌者］觉醒素材","nameJa":"ヘロイーズ[盤面の担い手] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50020007.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Heloise"},"11:50020008:":{"type":11,"id":50020008,"eventId":null,"nameZh":"阿德莱德［棋盘执掌者］觉醒素材","nameJa":"アドレイド[盤面の担い手] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50020008.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Adelaide"},"11:50030201:":{"type":11,"id":50030201,"eventId":null,"nameZh":"女皇［DAWN FALL］觉醒素材","nameJa":"エンプレス[DAWN FALL] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50030201.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"EMPRESS"},"11:50030202:":{"type":11,"id":50030202,"eventId":null,"nameZh":"死亡主宰［DAWN FALL］觉醒素材","nameJa":"デッドマスター[DAWN FALL] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50030202.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"DEAD MASTER"},"11:50030203:":{"type":11,"id":50030203,"eventId":null,"nameZh":"力量［DAWN FALL］觉醒素材","nameJa":"ストレングス[DAWN FALL] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50030203.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"STRENGTH"},"11:50040001:":{"type":11,"id":50040001,"eventId":null,"nameZh":"艾莉什卡［深渊蔷薇］觉醒素材","nameJa":"エリシュカ[深淵の薔薇] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50040001.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Elishka"},"11:50040002:":{"type":11,"id":50040002,"eventId":null,"nameZh":"柚月［深渊蔷薇］觉醒素材","nameJa":"ユズキ[深淵の薔薇] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50040002.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Yuzuki"},"11:50040003:":{"type":11,"id":50040003,"eventId":null,"nameZh":"芙琳［深渊蔷薇］觉醒素材","nameJa":"フーリン[深淵の薔薇] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50040003.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Hu-rin"},"11:50040004:":{"type":11,"id":50040004,"eventId":null,"nameZh":"娜拉［深渊蔷薇］觉醒素材","nameJa":"ナラ[深淵の薔薇] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50040004.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Nara"},"11:50050012:":{"type":11,"id":50050012,"eventId":null,"nameZh":"艾薇莉尔［雪影捕食者］觉醒素材","nameJa":"エイブリル[雪影の捕食者] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50050012.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Averil"},"11:50050013:":{"type":11,"id":50050013,"eventId":null,"nameZh":"康丝坦丝［雪影捕食者］觉醒素材","nameJa":"コンスタンス[雪影の捕食者] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50050013.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Constance"},"11:50050014:":{"type":11,"id":50050014,"eventId":null,"nameZh":"格蕾丝［雪影捕食者］觉醒素材","nameJa":"グレイス[雪影の捕食者] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50050014.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Grace"},"11:50060002:":{"type":11,"id":50060002,"eventId":null,"nameZh":"柚月［森林迷彩］觉醒素材","nameJa":"ユズキ[森然迷彩] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50060002.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Yuzuki"},"11:50060003:":{"type":11,"id":50060003,"eventId":null,"nameZh":"芙琳［森林迷彩］觉醒素材","nameJa":"フーリン[森然迷彩] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50060003.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Hu-rin"},"11:50070009:":{"type":11,"id":50070009,"eventId":null,"nameZh":"阿尔奈丝［探求胜利］觉醒素材","nameJa":"アルネッセ[勝利への探求] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50070009.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Aelnesse"},"11:50070010:":{"type":11,"id":50070010,"eventId":null,"nameZh":"科尔瓦［探求胜利］觉醒素材","nameJa":"コルヴァ[勝利への探求] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50070010.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Colva"},"11:50070011:":{"type":11,"id":50070011,"eventId":null,"nameZh":"薇尔玛［探求胜利］觉醒素材","nameJa":"ウィルマ[勝利への探求] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50070011.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Wilma"},"11:50080006:":{"type":11,"id":50080006,"eventId":null,"nameZh":"尼可拉［蔬菜骚动］觉醒素材","nameJa":"ニコラ[Vegetable panic] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50080006.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Nichola"},"11:50080018:":{"type":11,"id":50080018,"eventId":null,"nameZh":"艾涅丝［蔬菜骚动］觉醒素材","nameJa":"エネース[Vegetable panic] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50080018.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Eners"},"11:50090015:":{"type":11,"id":50090015,"eventId":null,"nameZh":"娜奥米［我龙艳美］觉醒素材","nameJa":"ナオミ[我龍艶美] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50090015.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Naomi"},"11:50090016:":{"type":11,"id":50090016,"eventId":null,"nameZh":"萝拉［我龙艳美］觉醒素材","nameJa":"ローラ[我龍艶美] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50090016.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Rola"},"11:50090017:":{"type":11,"id":50090017,"eventId":null,"nameZh":"莉莎［我龙艳美］觉醒素材","nameJa":"リサ[我龍艶美] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50090017.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Lisa"},"11:50090018:":{"type":11,"id":50090018,"eventId":null,"nameZh":"艾涅丝［我龙艳美］觉醒素材","nameJa":"エネース[我龍艶美] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50090018.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Eners"},"11:50100204:":{"type":11,"id":50100204,"eventId":null,"nameZh":"露比·萝丝［冰雪帝国］觉醒素材","nameJa":"ルビー・ローズ[氷雪帝国] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50100204.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Ruby Rose"},"11:50100205:":{"type":11,"id":50100205,"eventId":null,"nameZh":"魏丝·雪倪［冰雪帝国］觉醒素材","nameJa":"ワイス・シュニー[氷雪帝国] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50100205.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Weiss Schnee"},"11:50100206:":{"type":11,"id":50100206,"eventId":null,"nameZh":"布蕾克·贝拉多娜［冰雪帝国］觉醒素材","nameJa":"ブレイク・ベラドンナ[氷雪帝国] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50100206.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Blake Belladonna"},"11:50100207:":{"type":11,"id":50100207,"eventId":null,"nameZh":"阳小龙［冰雪帝国］觉醒素材","nameJa":"ヤン・シャオロン[氷雪帝国] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50100207.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Yang Xiao Long"},"11:50110001:":{"type":11,"id":50110001,"eventId":null,"nameZh":"艾莉什卡［救世旋律］觉醒素材","nameJa":"エリシュカ[救世の旋律] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50110001.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Elishka"},"11:50110008:":{"type":11,"id":50110008,"eventId":null,"nameZh":"阿德莱德［救世旋律］觉醒素材","nameJa":"アドレイド[救世の旋律] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50110008.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Adelaide"},"11:50120001:":{"type":11,"id":50120001,"eventId":null,"nameZh":"艾莉什卡［风暴夜航线］觉醒素材","nameJa":"エリシュカ[嵐夜航路] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50120001.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Elishka"},"11:50120004:":{"type":11,"id":50120004,"eventId":null,"nameZh":"娜拉［风暴夜航线］觉醒素材","nameJa":"ナラ[嵐夜航路] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50120004.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Nara"},"11:50120016:":{"type":11,"id":50120016,"eventId":null,"nameZh":"萝拉［风暴夜航线］觉醒素材","nameJa":"ローラ[嵐夜航路] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50120016.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Rola"},"11:50130006:":{"type":11,"id":50130006,"eventId":null,"nameZh":"尼可拉［暗夜刺客］觉醒素材","nameJa":"ニコラ[闇の刺客] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50130006.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Nichola"},"11:50130007:":{"type":11,"id":50130007,"eventId":null,"nameZh":"埃洛伊丝［暗夜刺客］觉醒素材","nameJa":"ヘロイーズ[闇の刺客] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50130007.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Heloise"},"11:50160016:":{"type":11,"id":50160016,"eventId":null,"nameZh":"萝拉［狩猎本能］觉醒素材","nameJa":"ローラ[狩りの本能] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50160016.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Rola"},"11:50170001:":{"type":11,"id":50170001,"eventId":null,"nameZh":"艾莉什卡［泡泡巢］觉醒素材","nameJa":"エリシュカ[Bubble Nest] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50170001.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Elishka"},"11:50170007:":{"type":11,"id":50170007,"eventId":null,"nameZh":"埃洛伊丝［泡泡巢］觉醒素材","nameJa":"ヘロイーズ[Bubble Nest] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50170007.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Heloise"},"11:50170013:":{"type":11,"id":50170013,"eventId":null,"nameZh":"康丝坦丝［泡泡巢］觉醒素材","nameJa":"コンスタンス[Bubble Nest] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50170013.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Constance"},"11:50190001:":{"type":11,"id":50190001,"eventId":null,"nameZh":"艾莉什卡［激斗混战］觉醒素材","nameJa":"エリシュカ[激闘すくらんぶる] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50190001.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Elishka"},"11:50200208:":{"type":11,"id":50200208,"eventId":null,"nameZh":"蕾娜［86（八十六）］觉醒素材","nameJa":"レーナ[エイティシックス] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50200208.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Vladilena Milizé"},"11:50200209:":{"type":11,"id":50200209,"eventId":null,"nameZh":"辛［86（八十六）］觉醒素材","nameJa":"シン[エイティシックス] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50200209.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Shinei Nouzen"},"11:50200210:":{"type":11,"id":50200210,"eventId":null,"nameZh":"西奥［86（八十六）］觉醒素材","nameJa":"セオ[エイティシックス] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50200210.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Theoto Rikka"},"11:50210026:":{"type":11,"id":50210026,"eventId":null,"nameZh":"希尔卡［燃烧的魔眼］觉醒素材","nameJa":"ヒルカ[燃える魔眼] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50210026.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"Hilke"},"11:50210212:":{"type":11,"id":50210212,"eventId":null,"nameZh":"死亡主宰［AFARM正式兵装］觉醒素材","nameJa":"デッドマスター[AFARM正式兵装] 覚醒素材","category":"awakening","usage":"该版本兵装的觉醒","iconRoute":"/management/images/items/11/50210212.png","source":"CardMaster + GrowthEngine.Awaken","nameEn":"DeadMaster"},"7:130100100:":{"type":7,"id":130100100,"eventId":null,"nameZh":"火热锻钢","nameJa":"火熱の錬鉄鋼","category":"equipment","usage":"装备经验素材","iconRoute":"/management/images/items/7/130100100.png","source":"EquipMaster.EquipType/Description + InventoryMaterialConfig"},"7:230100100:":{"type":7,"id":230100100,"eventId":null,"nameZh":"赤热锻钢","nameJa":"赤熱の錬鉄鋼","category":"equipment","usage":"装备经验素材","iconRoute":"/management/images/items/7/230100100.png","source":"EquipMaster.EquipType/Description + InventoryMaterialConfig"},"7:330100100:":{"type":7,"id":330100100,"eventId":null,"nameZh":"炎热锻钢","nameJa":"炎熱の錬鉄鋼","category":"equipment","usage":"装备经验素材","iconRoute":"/management/images/items/7/330100100.png","source":"EquipMaster.EquipType/Description + InventoryMaterialConfig"},"7:330200100:":{"type":7,"id":330200100,"eventId":null,"nameZh":"硬铅工艺品","nameJa":"硬鉛のクラフト","category":"equipment","usage":"装备突破素材","iconRoute":"/management/images/items/7/330200100.png","source":"EquipMaster.EquipType/Description + InventoryMaterialConfig"},"7:430100100:":{"type":7,"id":430100100,"eventId":null,"nameZh":"灼热锻钢","nameJa":"灼熱の錬鉄鋼","category":"equipment","usage":"装备经验素材","iconRoute":"/management/images/items/7/430100100.png","source":"EquipMaster.EquipType/Description + InventoryMaterialConfig"},"7:430200100:":{"type":7,"id":430200100,"eventId":null,"nameZh":"白银工艺品","nameJa":"白銀のクラフト","category":"equipment","usage":"装备突破素材","iconRoute":"/management/images/items/7/430200100.png","source":"EquipMaster.EquipType/Description + InventoryMaterialConfig"},"7:530100100:":{"type":7,"id":530100100,"eventId":null,"nameZh":"赫灼锻钢","nameJa":"赫灼の錬鉄鋼","category":"equipment","usage":"装备经验素材","iconRoute":"/management/images/items/7/530100100.png","source":"EquipMaster.EquipType/Description + InventoryMaterialConfig"},"7:530200100:":{"type":7,"id":530200100,"eventId":null,"nameZh":"真金工艺品","nameJa":"真金のクラフト","category":"equipment","usage":"装备突破素材","iconRoute":"/management/images/items/7/530200100.png","source":"EquipMaster.EquipType/Description + InventoryMaterialConfig"},"14:10101:101":{"type":14,"id":10101,"eventId":101,"nameZh":"星标巧克力","nameJa":"星印チョコレート","category":"exchange","usage":"苍蓝双炎（联动）兑换","iconRoute":"/management/images/items/14/10101/101.png","source":"EventItemMaster.EventId/Description + EventMaster.Title","eventNameZh":"苍蓝双炎（联动）","eventNameJa":"特別戦域『コラボイベント　蒼き双炎』"},"14:10102:101":{"type":14,"id":10102,"eventId":101,"nameZh":"摩托车零件","nameJa":"バイクパーツ","category":"exchange","usage":"苍蓝双炎（联动）兑换","iconRoute":"/management/images/items/14/10102/101.png","source":"EventItemMaster.EventId/Description + EventMaster.Title","eventNameZh":"苍蓝双炎（联动）","eventNameJa":"特別戦域『コラボイベント　蒼き双炎』"},"14:10201:102":{"type":14,"id":10201,"eventId":102,"nameZh":"柴火","nameJa":"焚き木","category":"exchange","usage":"新绿练兵场兑换","iconRoute":"/management/images/items/14/10201/102.png","source":"EventItemMaster.EventId/Description + EventMaster.Title","eventNameZh":"新绿练兵场","eventNameJa":"特別戦域『若葉茂りし練兵場』"},"14:10202:102":{"type":14,"id":10202,"eventId":102,"nameZh":"烤鱼","nameJa":"焼き魚","category":"exchange","usage":"新绿练兵场兑换","iconRoute":"/management/images/items/14/10202/102.png","source":"EventItemMaster.EventId/Description + EventMaster.Title","eventNameZh":"新绿练兵场","eventNameJa":"特別戦域『若葉茂りし練兵場』"},"14:10203:110":{"type":14,"id":10203,"eventId":110,"nameZh":"柴火","nameJa":"焚き木","category":"exchange","usage":"新绿练兵场兑换","iconRoute":"/management/images/items/14/10203/110.png","source":"EventItemMaster.EventId/Description + EventMaster.Title","eventNameZh":"新绿练兵场","eventNameJa":"特別戦域「若葉茂りし練兵場」"},"14:10204:110":{"type":14,"id":10204,"eventId":110,"nameZh":"烤鱼","nameJa":"焼き魚","category":"exchange","usage":"新绿练兵场兑换","iconRoute":"/management/images/items/14/10204/110.png","source":"EventItemMaster.EventId/Description + EventMaster.Title","eventNameZh":"新绿练兵场","eventNameJa":"特別戦域「若葉茂りし練兵場」"},"14:10301:103":{"type":14,"id":10301,"eventId":103,"nameZh":"蔬菜种子","nameJa":"野菜の種","category":"exchange","usage":"有机狂宴兑换","iconRoute":"/management/images/items/14/10301/103.png","source":"EventItemMaster.EventId/Description + EventMaster.Title","eventNameZh":"有机狂宴","eventNameJa":"特別戦域『有機狂宴』"},"14:10302:103":{"type":14,"id":10302,"eventId":103,"nameZh":"蔬菜汤","nameJa":"野菜スープ","category":"exchange","usage":"有机狂宴兑换","iconRoute":"/management/images/items/14/10302/103.png","source":"EventItemMaster.EventId/Description + EventMaster.Title","eventNameZh":"有机狂宴","eventNameJa":"特別戦域『有機狂宴』"},"14:10401:104":{"type":14,"id":10401,"eventId":104,"nameZh":"玫瑰花瓣","nameJa":"バラの花びら","category":"exchange","usage":"Encounter.R,W,B,Y（RWBY联动）兑换","iconRoute":"/management/images/items/14/10401/104.png","source":"EventItemMaster.EventId/Description + EventMaster.Title","eventNameZh":"Encounter.R,W,B,Y（RWBY联动）","eventNameJa":"特別戦域『コラボイベント　Encounter.R,W,B,Y』"},"14:10402:104":{"type":14,"id":10402,"eventId":104,"nameZh":"达斯特","nameJa":"ダスト","category":"exchange","usage":"Encounter.R,W,B,Y（RWBY联动）兑换","iconRoute":"/management/images/items/14/10402/104.png","source":"EventItemMaster.EventId/Description + EventMaster.Title","eventNameZh":"Encounter.R,W,B,Y（RWBY联动）","eventNameJa":"特別戦域『コラボイベント　Encounter.R,W,B,Y』"},"14:10501:105":{"type":14,"id":10501,"eventId":105,"nameZh":"纪念玫瑰","nameJa":"メモリアルローズ","category":"exchange","usage":"战场回忆兑换","iconRoute":"/management/images/items/14/10501/105.png","source":"EventItemMaster.EventId/Description + EventMaster.Title","eventNameZh":"战场回忆","eventNameJa":"特別戦域『戦場のメモリー』"},"14:10601:106":{"type":14,"id":10601,"eventId":106,"nameZh":"吉他拨片","nameJa":"ギターピック","category":"exchange","usage":"救世旋律兑换","iconRoute":"/management/images/items/14/10601/106.png","source":"EventItemMaster.EventId/Description + EventMaster.Title","eventNameZh":"救世旋律","eventNameJa":"特別戦域『救世の旋律』"},"14:10602:106":{"type":14,"id":10602,"eventId":106,"nameZh":"传奇拨片","nameJa":"レジェンダリーピック","category":"exchange","usage":"救世旋律兑换","iconRoute":"/management/images/items/14/10602/106.png","source":"EventItemMaster.EventId/Description + EventMaster.Title","eventNameZh":"救世旋律","eventNameJa":"特別戦域『救世の旋律』"},"14:10603:106":{"type":14,"id":10603,"eventId":106,"nameZh":"梅文拨片","nameJa":"メイヴァンピック","category":"exchange","usage":"救世旋律兑换","iconRoute":"/management/images/items/14/10603/106.png","source":"EventItemMaster.EventId/Description + EventMaster.Title","eventNameZh":"救世旋律","eventNameJa":"特別戦域『救世の旋律』"},"14:10604:112":{"type":14,"id":10604,"eventId":112,"nameZh":"吉他拨片","nameJa":"ギターピック","category":"exchange","usage":"救世旋律兑换","iconRoute":"/management/images/items/14/10604/112.png","source":"EventItemMaster.EventId/Description + EventMaster.Title","eventNameZh":"救世旋律","eventNameJa":"特別戦域『救世の旋律』"},"14:10605:112":{"type":14,"id":10605,"eventId":112,"nameZh":"传奇拨片","nameJa":"レジェンダリーピック","category":"exchange","usage":"救世旋律兑换","iconRoute":"/management/images/items/14/10605/112.png","source":"EventItemMaster.EventId/Description + EventMaster.Title","eventNameZh":"救世旋律","eventNameJa":"特別戦域『救世の旋律』"},"14:10701:107":{"type":14,"id":10701,"eventId":107,"nameZh":"烟草鱼","nameJa":"タバコフィッシュ","category":"exchange","usage":"风暴夜航线兑换","iconRoute":"/management/images/items/14/10701/107.png","source":"EventItemMaster.EventId/Description + EventMaster.Title","eventNameZh":"风暴夜航线","eventNameJa":"特別戦域『嵐夜航路』"},"14:10702:107":{"type":14,"id":10702,"eventId":107,"nameZh":"黄金杯碎片","nameJa":"黄金の杯の欠片","category":"exchange","usage":"风暴夜航线兑换","iconRoute":"/management/images/items/14/10702/107.png","source":"EventItemMaster.EventId/Description + EventMaster.Title","eventNameZh":"风暴夜航线","eventNameJa":"特別戦域『嵐夜航路』"},"14:10801:108":{"type":14,"id":10801,"eventId":108,"nameZh":"花环","nameJa":"フラワーレイ","category":"exchange","usage":"欢迎来到泡泡巢兑换","iconRoute":"/management/images/items/14/10801/108.png","source":"EventItemMaster.EventId/Description + EventMaster.Title","eventNameZh":"欢迎来到泡泡巢","eventNameJa":"特別戦域『Welcome to the \"Bubble Nest\"』"},"14:10802:108":{"type":14,"id":10802,"eventId":108,"nameZh":"遮阳伞","nameJa":"パラソル","category":"exchange","usage":"欢迎来到泡泡巢兑换","iconRoute":"/management/images/items/14/10802/108.png","source":"EventItemMaster.EventId/Description + EventMaster.Title","eventNameZh":"欢迎来到泡泡巢","eventNameJa":"特別戦域『Welcome to the \"Bubble Nest\"』"},"14:10803:113":{"type":14,"id":10803,"eventId":113,"nameZh":"花环","nameJa":"フラワーレイ","category":"exchange","usage":"欢迎来到泡泡巢兑换","iconRoute":"/management/images/items/14/10803/113.png","source":"EventItemMaster.EventId/Description + EventMaster.Title","eventNameZh":"欢迎来到泡泡巢","eventNameJa":"特別戦域『Welcome to the \"Bubble Nest\"』"},"14:10804:113":{"type":14,"id":10804,"eventId":113,"nameZh":"遮阳伞","nameJa":"パラソル","category":"exchange","usage":"欢迎来到泡泡巢兑换","iconRoute":"/management/images/items/14/10804/113.png","source":"EventItemMaster.EventId/Description + EventMaster.Title","eventNameZh":"欢迎来到泡泡巢","eventNameJa":"特別戦域『Welcome to the \"Bubble Nest\"』"},"14:10901:109":{"type":14,"id":10901,"eventId":109,"nameZh":"冠军腰带","nameJa":"チャンピオンベルト","category":"exchange","usage":"激斗混战兑换","iconRoute":"/management/images/items/14/10901/109.png","source":"EventItemMaster.EventId/Description + EventMaster.Title","eventNameZh":"激斗混战","eventNameJa":"特別戦域『激闘すくらんぶる』"},"14:10902:109":{"type":14,"id":10902,"eventId":109,"nameZh":"星之光辉","nameJa":"星の輝き","category":"exchange","usage":"激斗混战兑换","iconRoute":"/management/images/items/14/10902/109.png","source":"EventItemMaster.EventId/Description + EventMaster.Title","eventNameZh":"激斗混战","eventNameJa":"特別戦域『激闘すくらんぶる』"},"14:11101:111":{"type":14,"id":11101,"eventId":111,"nameZh":"罐装面包","nameJa":"缶詰のパン","category":"exchange","usage":"无首骑士与魔眼的悼炮（联动）兑换","iconRoute":"/management/images/items/14/11101/111.png","source":"EventItemMaster.EventId/Description + EventMaster.Title","eventNameZh":"无首骑士与魔眼的悼炮（联动）","eventNameJa":"特別戦域『コラボイベント「首無き騎士と魔眼の弔砲」』"},"14:11102:111":{"type":14,"id":11102,"eventId":111,"nameZh":"深红篝花","nameJa":"真紅の篝花","category":"exchange","usage":"无首骑士与魔眼的悼炮（联动）兑换","iconRoute":"/management/images/items/14/11102/111.png","source":"EventItemMaster.EventId/Description + EventMaster.Title","eventNameZh":"无首骑士与魔眼的悼炮（联动）","eventNameJa":"特別戦域『コラボイベント「首無き騎士と魔眼の弔砲」』"},"14:20101:201":{"type":14,"id":20101,"eventId":201,"nameZh":"练兵数据","nameJa":"練兵データ","category":"exchange","usage":"AFARM战斗训练兑换","iconRoute":"/management/images/items/14/20101/201.png","source":"EventItemMaster.EventId/Description + EventMaster.Title","eventNameZh":"AFARM战斗训练","eventNameJa":"練兵『AFARM 戦闘訓練』"},"14:20201:202":{"type":14,"id":20201,"eventId":202,"nameZh":"微小因子","nameJa":"小さな因子","category":"exchange","usage":"BRS因子回收～FRAGMENT～兑换","iconRoute":"/management/images/items/14/20201/202.png","source":"EventItemMaster.EventId/Description + EventMaster.Title","eventNameZh":"BRS因子回收～FRAGMENT～","eventNameJa":"期間限定イベント「BRS因子回収 ～FRAGMENT～」"}}};
-/* MATERIAL_DISPLAY_END */
 
 const api = new ManagementApi();
 const $ = (selector, base = document) => base.querySelector(selector);
@@ -24,15 +16,97 @@ const titles = labels({ accounts: "账号", resources: "资源", cards: "兵装"
 const currencyNames = labels({ freeGems: "免费石", paidGems: "付费石", gf: 'GF', friendPoints: "友情点", stamina: "当前体力" });
 const growthNames = labels({ level: "等级", awakening: "觉醒", mainSkillLevel: "主技能", killAbilityLevel: "击杀能力", killZoneSkillLevel: "击杀领域技能", masteryLevel: "熟练度", breakthrough: "突破" });
 const itemTypes = labels({ 6: "道具", 7: "装备材料", 11: "觉醒素材", 12: "强化素材", 14: "活动物品" });
-const state = { page: 'accounts', catalog: null, accounts: [], data: null, uid: '', lease: null, drafts: new Map(), selections: new Map(), search: {}, pages: {}, modes: { cards: 'owned', equipment: 'owned', collection: 'backgrounds' }, loading: false, pending: null, noticeTimer: null, leaseWasExpired: false, responseGeneration: 0, authenticated: false, unreadCredentials: null, resumeRequested: false, expertPeriod: null, expertSelection: null, materialCategory: 'all' };
+const state = {
+  page: 'accounts', catalog: null, rawCatalog: null, accounts: [], data: null, uid: '',
+  lease: null, leaseWasExpired: false, drafts: new Map(), selections: new Map(),
+  search: {}, pages: {}, modes: { cards: 'owned', equipment: 'owned', collection: 'backgrounds' },
+  loading: false, pending: null, noticeTimer: null, responseGeneration: 0, authenticated: false,
+  unreadCredentials: null, resumeRequested: false, expertPeriod: null, expertSelection: null,
+  materialCategory: 'all'
+};
+
+function icon(name) {
+  return `<svg class="icon" aria-hidden="true"><use href="#i-${esc(name)}"/></svg>`;
+}
+
+function avatar(account) {
+  if (!account) return icon('user');
+  const cardId = account.profileCardId ?? state.accounts.find(row => row.uid === account.uid)?.profileCardId;
+  const initial = Array.from(account.name?.trim() || '?')[0].toLocaleUpperCase();
+  const portrait = Number.isSafeInteger(cardId) && cardId > 0
+    ? `<img data-portrait src="/management/images/cards/${cardId}.png" alt="">` : '';
+  return `<span class="avatar" aria-hidden="true">${portrait}<span>${esc(initial)}</span></span>`;
+}
+
+function setTheme(theme) {
+  const light = theme === 'light';
+  document.documentElement.setAttribute?.('data-theme', light ? 'light' : 'dark');
+  $('#theme-toggle').setAttribute('aria-pressed', String(light));
+  $('#theme-toggle').title = light ? t('深色主题') : t('浅色主题');
+}
+
+function positionPreferences() {
+  const target = !$('#login').hidden ? $('#login-tools') : mobileLayout?.matches ? $('#mobile-tools') : $('#work-tools');
+  const controls = $('.preferences');
+  if (controls.parentElement === target) return;
+  const focused = document.activeElement;
+  target.append(controls);
+  if (controls.contains?.(focused)) focused.focus({ preventScroll: true });
+}
+
+function showWorkspace(visible) {
+  const changed = visible ? $('#workspace').hidden : $('#login').hidden;
+  $('#login').hidden = visible;
+  $('#workspace').hidden = !visible;
+  positionPreferences();
+  if (visible && changed) clearNotice();
+  concealOwnerKey();
+  if (!visible && changed && window.matchMedia?.('(pointer: fine)').matches) {
+    $('#owner-key').focus({ preventScroll: true });
+  }
+}
+
+function concealOwnerKey() {
+  const field = $('#owner-key');
+  field.value = '';
+  field.type = 'password';
+  const toggle = $('[data-reveal="owner-key"]');
+  toggle.setAttribute('aria-pressed', 'false');
+  toggle.innerHTML = icon('view');
+}
+
+function closeAccountDialogs() {
+  for (const id of ['account-dialog', 'switch-dialog']) {
+    const dialog = document.getElementById(id);
+    if (dialog.open) dialog.close();
+  }
+  $('#create-form').reset();
+  $('#credentials-form').reset();
+  $('#switch-search').value = '';
+  $('#switch-list').replaceChildren();
+}
+
+function clearNotice() {
+  clearTimeout(state.noticeTimer);
+  $('#notice').hidden = true;
+}
+
+function presentNotice() {
+  // A modal lives in the top layer. Keep its feedback visible and announced there.
+  const target = [...document.querySelectorAll('dialog[open]')].at(-1) ||
+    ($('#login').hidden ? document.body : $('#login-form'));
+  const notice = $('#notice');
+  if (notice.parentElement !== target) target.append(notice);
+}
 
 function notify(message, error = false) {
   const node = $('#notice');
+  presentNotice();
   node.textContent = message;
   node.classList.toggle('error', error);
   node.hidden = false;
   clearTimeout(state.noticeTimer);
-  state.noticeTimer = setTimeout(() => { node.hidden = true; }, error ? 13000 : 6500);
+  state.noticeTimer = setTimeout(clearNotice, error ? 9000 : 3400);
 }
 
 function hideCredentials() {
@@ -109,12 +183,22 @@ function showLogin() {
   state.lease = null; state.data = null; state.uid = ''; state.catalog = null; state.rawCatalog = null; state.accounts = [];
   state.expertPeriod = null; state.expertSelection = null;
   state.drafts.clear(); state.selections.clear();
-  $('#workspace').hidden = true; $('#login').hidden = false;
+  state.page = 'accounts'; state.search = {}; state.pages = {}; state.leaseWasExpired = false;
+  closeAccountDialogs();
+  showWorkspace(false);
   $('#page-content').replaceChildren();
-  $('#owner-key').value = '';
+  $('#selected-account').replaceChildren();
+  $('#maintenance-banner').replaceChildren();
+  $('#maintenance-banner').hidden = true;
 }
 
 function handleError(error) {
+  if (!state.authenticated) showWorkspace(false);
+  if (error.code === 'invalid_key') {
+    notify(t('服主密钥不正确。'), true);
+    $('#owner-key').focus();
+    return;
+  }
   if (error.status === 401 || error.code === 'auth_required') {
     showLogin(); notify(t("登录已过期，请重新登录。"), true); return;
   }
@@ -133,22 +217,75 @@ function handleError(error) {
   notify(explanations[error.code] || (error instanceof ApiError ? error.message : apiErrorMessage(error.code, error.status)), true);
 }
 
-async function run(task) {
-  if (state.loading) return;
-  state.loading = true; document.body.setAttribute('aria-busy', 'true');
-  const buttons = [...document.querySelectorAll('button')].filter(button => !button.disabled && !button.dataset?.copyCredentials && button.id !== 'credentials-dismiss');
-  buttons.forEach(button => { button.disabled = true; });
-  try { await task(); } catch (error) { handleError(error); }
-  finally { state.loading = false; document.body.removeAttribute('aria-busy'); buttons.forEach(button => { if (button.isConnected) button.disabled = false; }); renderAccountStrip(); updateDraftCount(); syncSettingsControls(); if (state.resumeRequested) { state.resumeRequested = false; void resumeManagement(); } }
+function restoreActionFocus(button) {
+  if (!button || button.isConnected || document.activeElement !== document.body) return;
+  const { selectAccount, accountIdentity, action, destination } = button.dataset;
+  let target;
+  if (selectAccount) {
+    if (destination || (!accountIdentity && state.page !== 'accounts')) target = $('#page-title');
+    else target = $('.account-row.selected .account-identity-button') || $('#selected-account');
+  } else if (action) {
+    const next = action === 'begin' ? 'renew' : action === 'release' ? 'begin' : action;
+    target = $(`[data-action="${next}"]`);
+  }
+  target?.focus({ preventScroll: true });
 }
 
-function liveLease() { return !!state.lease && expiryMillis(state.lease.expiresAt) > Date.now(); }
+async function run(task) {
+  if (state.loading) return;
+  state.loading = true;
+  document.body.setAttribute('aria-busy', 'true');
+  const buttons = [...document.querySelectorAll('button')].filter(button =>
+    !button.disabled && !button.dataset?.copyCredentials && button.id !== 'credentials-dismiss');
+  // Keep the initiating button focusable so native dialogs can return focus.
+  const trigger = buttons.find(button => button === document.activeElement);
+  if (trigger) trigger.setAttribute('aria-disabled', 'true');
+  for (const button of buttons) if (button !== trigger) button.disabled = true;
+  try {
+    await task();
+  } catch (error) {
+    handleError(error);
+  } finally {
+    state.loading = false;
+    document.body.removeAttribute('aria-busy');
+    trigger?.removeAttribute('aria-disabled');
+    for (const button of buttons) if (button.isConnected && button !== trigger) button.disabled = false;
+    renderAccountStrip();
+    updateDraftCount();
+    syncSettingsControls();
+    restoreActionFocus(trigger);
+    if (state.resumeRequested) {
+      state.resumeRequested = false;
+      void resumeManagement();
+    }
+  }
+}
+
+function liveLease() {
+  return !!state.lease && expiryMillis(state.lease.expiresAt) > Date.now();
+}
 function writeDisabled() { return !state.data || !liveLease() ? 'disabled' : ''; }
 function busyText(busy = {}) { return [busy.quest && t("战斗中"), busy.loop && t("周回中"), busy.expedition && t("远征中")].filter(Boolean).join(' / ') || t("空闲"); }
-function selectedSet(key) { if (!state.selections.has(key)) state.selections.set(key, new Set()); return state.selections.get(key); }
-function clearSubmittedSelections(key, submitted) { const current = selectedSet(key); for (const id of submitted) current.delete(String(id)); }
-function draft(key, fallback) { return state.drafts.has(key) ? state.drafts.get(key) : fallback; }
-function putDraft(key, value, original) { if (String(value) === String(original)) state.drafts.delete(key); else state.drafts.set(key, value); updateDraftCount(); }
+function selectedSet(key) {
+  if (!state.selections.has(key)) state.selections.set(key, new Set());
+  return state.selections.get(key);
+}
+
+function clearSubmittedSelections(key, submitted) {
+  const current = selectedSet(key);
+  for (const id of submitted) current.delete(String(id));
+}
+
+function draft(key, fallback) {
+  return state.drafts.has(key) ? state.drafts.get(key) : fallback;
+}
+
+function putDraft(key, value, original) {
+  if (String(value) === String(original)) state.drafts.delete(key);
+  else state.drafts.set(key, value);
+  updateDraftCount();
+}
+
 function clearSubmittedDrafts(submitted, originals) {
   for (const [key, value] of submitted) {
     // A missing key means the user returned to the old stored value while preview was in flight.
@@ -156,9 +293,25 @@ function clearSubmittedDrafts(submitted, originals) {
     else if (state.drafts.get(key) === value) state.drafts.delete(key);
   }
 }
-function updateDraftCount() { const count = state.drafts.size; $('#draft-count').textContent = count ? t("{p0} 项未保存修改", {p0: count}) : t("没有未保存修改"); $('#draft-count').classList.toggle('dirty', count > 0); }
+function updateDraftCount() {
+  const count = state.drafts.size;
+  const indicator = $('#draft-count');
+  indicator.hidden = !count;
+  indicator.textContent = count ? t('{p0} 项未保存修改', {p0: count}) : '';
+  indicator.classList.toggle('dirty', count > 0);
+  document.querySelectorAll('[data-reset-drafts]').forEach(button => {
+    const prefix = button.dataset.resetDrafts;
+    button.hidden = ![...state.drafts.keys()].some(key => key.startsWith(prefix));
+  });
+}
 function names(category, id) { const row = (state.catalog?.[category] || []).find(item => String(definitionId(item, category)) === String(id)); return definitionName(row) || t("目录编号 {p0}", {p0: id}); }
-function nameCell(name, meta, glyph) { return `<div class="name-cell"><span class="glyph" aria-hidden="true">${glyph}</span><div><div class="name">${textNode(name)}</div><div class="meta">${esc(meta)}</div></div></div>`; }
+function nameCell(name, meta, badge) {
+  return `<div class="name-cell">
+    ${badge}
+    <div><div class="name">${textNode(name)}</div><div class="meta">${esc(meta)}</div></div>
+  </div>`;
+}
+
 function localizeCatalog(catalog) {
   const localized = { ...catalog };
   const language = getLanguage();
@@ -180,6 +333,17 @@ function localizeCatalog(catalog) {
       usage: mapped ? (language === 'zh' ? entry.usage : language === 'ja' ? extra?.usageJa : extra?.usageEn) || '' : '',
       eventNameZh: mapped ? entry.eventNameZh || '' : '', eventNameJa: mapped ? entry.eventNameJa || '' : '' };
   });
+  const units = new Map(localized.cards.map(row => [row.id, row]));
+  localized.skins = (catalog.skins || []).map(row => {
+    const unit = units.get(row.cardId);
+    const originalName = row.originalName || definitionName(row);
+    if (!unit || !originalName.startsWith(`${unit.originalName} / `)) return row;
+    const variant = originalName.slice(unit.originalName.length + 3);
+    const base = unit.originalName.match(/\[[^\]]+\]$/)?.[0];
+    const name = row.isDefault ? t('默认外观')
+      : base && variant === `${base}：覚醒ビジュアル` ? t('觉醒外观') : variant;
+    return { ...row, name, originalName, aliases: unit.aliases };
+  });
   return localized;
 }
 
@@ -189,120 +353,625 @@ function materialImageRoute(row) {
   if (row.type === 14) return Number.isSafeInteger(row.eventId) && row.eventId > 0 ? `/management/images/items/14/${row.id}/${row.eventId}.png` : null;
   return [6, 7, 11, 12].includes(row.type) && row.eventId == null ? `/management/images/items/${row.type}/${row.id}.png` : null;
 }
-function materialNameCell(row) {
-  const route = materialImageRoute(row);
-  const image = route ? `<img data-catalog-thumb src="${route}" width="64" height="64" loading="lazy" decoding="async" alt=""><span class="catalog-art-fallback" hidden>${t("暂无图标")}</span>` : `<span class="catalog-art-fallback">${t("暂无图标")}</span>`;
-  const original = row.originalName && row.originalName !== definitionName(row) ? `<div class="original-name">${textNode(row.originalName)}</div>` : '';
-  return `<div class="name-cell catalog-name-cell material-name-cell"><span class="catalog-art">${image}</span><div><div class="name">${textNode(definitionName(row))}</div>${row.usage ? `<div class="material-usage">${textNode(row.usage)}</div>` : ''}${original}<div class="meta">#${esc(row.id)}${row.eventId ? t(" · 活动 {p0}", {p0: esc(row.eventId)}) : ''}</div></div></div>`;
+function thumbnail(route, fallback) {
+  const image = route
+    ? `<img data-catalog-thumb src="${route}" width="64" height="64" loading="lazy" decoding="async" alt="">`
+    : '';
+  return `<span class="catalog-art">${image}<span class="catalog-art-fallback" ${route ? 'hidden' : ''}>${fallback}</span></span>`;
 }
+
+function materialNameCell(row) {
+  const badge = thumbnail(materialImageRoute(row), t('暂无图标'));
+  const meta = `#${row.id}${row.eventId ? t(' · 活动 {p0}', {p0: row.eventId}) : ''}`;
+  const note = [row.originalName !== row.name && row.originalName, row.usage].filter(Boolean).join(' · ');
+  return `<div class="name-cell material-name-cell" title="${esc(note)}">
+    ${badge}
+    <div><div class="name">${textNode(definitionName(row))}</div>
+      <div class="meta">${esc(meta)}</div>
+    </div>
+  </div>`;
+}
+
 function materialCategoryFilter() {
   const rows = state.catalog.items;
-  const choices = Object.entries(materialDisplay.categories).map(([key, label]) => ({ key, label: t(label), count: rows.filter(row => row.materialCategory === key).length })).filter(row => row.count);
-  return `<label class="material-filter"><span>${t("分类")}</span><select id="material-category"><option value="all" ${state.materialCategory === 'all' ? 'selected' : ''}>${t("全部（{p1}）", {p1: rows.length})}</option>${choices.map(row => `<option value="${row.key}" ${state.materialCategory === row.key ? 'selected' : ''}>${row.label}（${row.count}）</option>`).join('')}</select></label>`;
+  const choices = Object.entries(materialDisplay.categories).map(([key, label]) => ({
+    key, label: t(label), count: rows.filter(row => row.materialCategory === key).length
+  })).filter(row => row.count);
+  return `<select id="material-category" aria-label="${t('分类')}">
+    <option value="all" ${state.materialCategory === 'all' ? 'selected' : ''}>${t('全部（{p1}）', {p1: rows.length})}</option>
+    ${choices.map(row => `<option value="${row.key}" ${state.materialCategory === row.key ? 'selected' : ''}>${row.label} (${row.count})</option>`).join('')}
+  </select>`;
 }
+
 function catalogNameCell(row, category, meta) {
   const id = Number(definitionId(row, category));
-  const image = Number.isSafeInteger(id) && id > 0
-    ? `<img data-catalog-thumb src="/management/images/${category}/${id}.png" width="64" height="64" loading="lazy" decoding="async" alt=""><span class="catalog-art-fallback" hidden>${t("暂无缩略图")}</span>`
-    : `<span class="catalog-art-fallback">${t("暂无缩略图")}</span>`;
-  const original = [row?.originalName === definitionName(row) ? '' : row?.originalName, row?.latinName].filter(Boolean).join(' · ');
-  return `<div class="name-cell catalog-name-cell"><span class="catalog-art">${image}</span><div><div class="name">${textNode(definitionName(row) || t("装备定义不可用"))}</div>${original ? `<div class="original-name">${textNode(original)}</div>` : ''}<div class="meta">${textNode(meta)}</div></div></div>`;
+  const route = ['cards', 'equipment'].includes(category) && Number.isSafeInteger(id) && id > 0
+    ? `/management/images/${category}/${id}.png` : null;
+  const name = definitionName(row) || t('装备定义不可用');
+  const aliases = [row?.originalName, row?.latinName].filter(alias => alias && alias !== name);
+  return `<div class="name-cell catalog-name-cell" title="${esc(aliases.join(' · '))}">
+    ${thumbnail(route, t('暂无缩略图'))}
+    <div><div class="name">${textNode(name)}</div><div class="meta">${textNode(meta)}</div></div>
+  </div>`;
 }
-function empty(message) { return `<div class="empty">${esc(message)}</div>`; }
-function needAccount() { return `<section class="panel">${empty(t("请先在「账号」页选择一个存档。"))}</section>`; }
-function numberInput(key, value, min, max, options = '') { return `<input type="number" inputmode="numeric" step="1" data-draft="${esc(key)}" data-original="${esc(value)}" value="${esc(draft(key, value))}" min="${esc(min)}" ${Number.isFinite(max) ? `max="${max}"` : ''} ${options}>`; }
+
+function empty(message, symbol = 'search', action = '') {
+  return `<div class="empty">
+    ${icon(symbol)}<p>${esc(message)}</p>${action}
+  </div>`;
+}
+
+function needAccount() {
+  if (!state.accounts.length) return empty(t('还没有本地账号'), 'user', newAccountButton());
+  return `<div class="toolbar">
+    <h2>${t('选择账号')}</h2><span class="spacer"></span>
+    ${searchInput('accounts', t('搜索昵称或 UID'))}
+  </div>${results('accounts', accountResults())}`;
+}
+
+function numberInput(key, value, min, max, options = '') {
+  return `<input type="number" inputmode="numeric" enterkeyhint="go" step="1" class="${state.drafts.has(key) ? 'dirty' : ''}"
+    data-draft="${esc(key)}" data-original="${esc(value)}" value="${esc(draft(key, value))}"
+    min="${esc(min)}" ${Number.isFinite(max) ? `max="${max}"` : ''} ${options}>`;
+}
+
 function paginate(rows, key) {
-  const totalPages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
-  state.pages[key] = Math.min(state.pages[key] || 1, totalPages);
-  const page = state.pages[key];
-  return { rows: rows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), footer: `<div class="pagination"><span>${t("共 {p0} 项 · 第 {p1} / {p2} 页", {p0: rows.length, p1: page, p2: totalPages})}</span><div class="actions"><button data-pagination="${key}" data-offset="-1" ${page <= 1 ? 'disabled' : ''}>${t("上一页")}</button><button data-pagination="${key}" data-offset="1" ${page >= totalPages ? 'disabled' : ''}>${t("下一页")}</button></div></div>` };
+  const total = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+  const page = Math.max(1, Math.min(state.pages[key] || 1, total));
+  state.pages[key] = page;
+  const footer = total <= 1 ? '' : `<div class="pagination">
+    <span>${t('共 {p0} 项 · 第 {p1} / {p2} 页', {p0: rows.length, p1: page, p2: total})}</span>
+    <div class="actions">
+      <button data-pagination="${key}" data-offset="-1" ${page <= 1 ? 'disabled' : ''}>${icon('back')}${t('上一页')}</button>
+      <button data-pagination="${key}" data-offset="1" ${page >= total ? 'disabled' : ''}>${t('下一页')}${icon('next')}</button>
+    </div>
+  </div>`;
+  return { rows: rows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), footer };
 }
+
 function matches(row, key, extras = '') { return `${definitionName(row)} ${row?.originalName || ''} ${row?.latinName || ''} ${row?.aliases || ''} ${row?.id ?? row?.cardId ?? row?.equipId ?? ''} ${extras}`.toLocaleLowerCase().includes((state.search[key] || '').toLocaleLowerCase()); }
-function searchInput(key, placeholder) { return `<input id="search-${key}" type="search" data-search="${key}" value="${esc(state.search[key] || '')}" placeholder="${placeholder}" aria-label="${placeholder}">`; }
-function modeTabs(page, modes) { return `<div class="tabs">${Object.entries(modes).map(([key, label]) => `<button data-mode-page="${page}" data-mode="${key}" class="${state.modes[page] === key ? 'active' : ''}">${label}</button>`).join('')}</div>`; }
+function searchInput(key, placeholder) {
+  const compact = { items: t('查找道具'), collection: t('搜索收藏'), accounts: placeholder };
+  const hint = compact[key] || t('搜索名称或编号');
+  return `<div class="search-field">
+    ${icon('search')}
+    <input id="search-${key}" type="search" data-search="${key}" autocomplete="off"
+      value="${esc(state.search[key])}" placeholder="${esc(hint)}" title="${esc(placeholder)}" aria-label="${esc(placeholder)}">
+  </div>`;
+}
+
+function modeTabs(page, modes) {
+  return `<div class="tabs" role="group" aria-label="${esc(titles[page])}">
+    ${Object.entries(modes).map(([key, label]) => `<button data-mode-page="${page}" data-mode="${key}"
+      aria-pressed="${state.modes[page] === key}">${esc(label)}</button>`).join('')}
+  </div>`;
+}
+
+function results(key, content) {
+  return `<div id="results-${key}" class="results">${content}</div>`;
+}
+
+function leaseCountdown() {
+  const seconds = Math.max(0, Math.ceil((expiryMillis(state.lease.expiresAt) - Date.now()) / 1000));
+  const time = [Math.floor(seconds / 60), seconds % 60].map(n => String(n).padStart(2, '0')).join(':');
+  return t('维护中 {p0}', {p0: time});
+}
 
 function renderAccountStrip() {
-  const data = state.data;
-  $('#selected-account').innerHTML = data ? `<p class="eyebrow">${t("当前选择")}</p><h3>${textNode(data.account.name)}</h3><dl><dt>UID</dt><dd>${esc(state.uid)}</dd><dt>${t("等级")}</dt><dd>Rank ${esc(data.account.rank)}</dd><dt>${t("维护")}</dt><dd><span class="status-dot ${liveLease() ? 'active' : ''}"></span>${liveLease() ? t("维护中") : state.leaseWasExpired ? t("已失效") : t("未进入")}</dd></dl>` : `<p class="eyebrow">${t("当前选择")}</p><p class="small muted">${t("尚未选择账号")}</p>`;
-  hydrateText($('#selected-account'));
+  const { data, uid, leaseWasExpired, loading } = state;
+  const held = liveLease();
+  const selected = $('#selected-account');
+  selected.innerHTML = `${avatar(data?.account)}
+    <span class="account-label">
+      <strong>${data ? textNode(data.account.name) : t('选择账号')}</strong>
+      ${data ? `<small>UID ${esc(uid)}</small>` : ''}
+    </span>${icon('switch')}`;
+  selected.setAttribute('aria-label', data ? `${t('切换账号')} · ${data.account.name} · UID ${uid}` : t('选择账号'));
+  selected.title = data ? `${data.account.name} · UID ${uid}` : t('选择账号');
+  hydrateText(selected);
   const banner = $('#maintenance-banner');
-  banner.hidden = state.page === 'settings';
-  banner.className = `maintenance-banner${liveLease() ? ' held' : state.leaseWasExpired ? ' expired' : ''}`;
-  if (!data) { banner.innerHTML = `<span>${t("选择账号后进入维护。")}</span>`; return; }
-  const remaining = liveLease() ? Math.max(0, Math.ceil((expiryMillis(state.lease.expiresAt) - Date.now()) / 1000)) : 0;
-  banner.innerHTML = liveLease()
-    ? `<span><strong>${t("账号维护中 · {p0} 秒", {p0: remaining})}</strong>${t("　修改后请在游戏中重新登录。")}</span><div class="actions"><button data-action="renew" ${state.loading ? 'disabled' : ''}>${t("续期")}</button><button data-action="release" ${state.loading ? 'disabled' : ''}>${t("释放维护")}</button></div>`
-    : `<span>${state.leaseWasExpired ? t("维护已到期，请重新进入。") : t("当前{p0}。进入维护会退出游戏登录。", {p0: esc(busyText(data.busy))})}</span><button data-action="begin" ${state.loading ? 'disabled' : ''}>${t("进入账号维护")}</button>`;
-  document.querySelectorAll('[data-requires-lease]').forEach(button => { button.disabled = state.loading || !liveLease(); });
+  banner.hidden = !data || state.page === 'settings';
+  banner.className = `maintenance-banner${held ? ' held' : leaseWasExpired ? ' expired' : ''}`;
+  document.querySelectorAll('[data-requires-lease]').forEach(button => {
+    button.disabled = loading || !held || !data;
+    button.title = held ? button.getAttribute?.('aria-label') || '' : t('请先进入账号维护。');
+  });
+  if (banner.hidden) {
+    banner.replaceChildren();
+    return;
+  }
+  const hint = leaseWasExpired ? t('维护已到期，请重新进入。') : t('进入维护会退出游戏登录。');
+  banner.innerHTML = held
+    ? `<div class="lease-label">${icon('clock')}<span id="lease-countdown">${leaseCountdown()}</span></div>
+       <div class="actions">
+         <button data-action="renew">${t('续期')}</button>
+         <button data-action="release">${t('结束维护')}</button>
+       </div>`
+    : `<span class="lease-label" ${leaseWasExpired ? 'role="status"' : ''}>${hint}</span>
+       <button data-action="begin" class="primary">${icon('unlock')}${t('进入维护')}</button>`;
+  if (loading) banner.querySelectorAll('button').forEach(button => { button.disabled = true; });
 }
 
 function render() {
   $('#page-title').textContent = titles[state.page];
-  document.querySelectorAll('[data-page]').forEach(button => { button.classList.toggle('active', button.dataset.page === state.page); button.setAttribute('aria-current', button.dataset.page === state.page ? 'page' : 'false'); });
-  $('#page-content').innerHTML = ({ accounts: renderAccounts, resources: renderResources, cards: renderCards, equipment: renderEquipment, collection: renderCollection, settings: renderSettings })[state.page]();
-  hydrateText($('#page-content'));
+  const count = $('#page-count');
+  const totals = {
+    accounts: state.accounts.length, cards: state.data?.cards.length,
+    equipment: state.data && `${state.data.equipment.length} / ${state.catalog.limits.maxEquipment}`
+  };
+  count.textContent = totals[state.page] ?? '';
+  count.hidden = !count.textContent;
+  document.querySelectorAll('[data-page]').forEach(button => {
+    const current = button.dataset.page === state.page;
+    button.classList.toggle('active', current);
+    button.setAttribute('aria-current', current ? 'page' : 'false');
+  });
+  const content = $('#page-content');
+  const views = {
+    accounts: renderAccounts, resources: renderResources, cards: renderCards,
+    equipment: renderEquipment, collection: renderCollection, settings: renderSettings
+  };
+  content.innerHTML = views[state.page]();
+  hydrateText(content);
   syncSelectHeaders();
-  renderAccountStrip(); updateDraftCount();
+  syncMissingAction();
+  renderAccountStrip();
+  updateDraftCount();
+}
+
+// Search, filters and pagination only replace the result set. In particular,
+// the IME's composing element and any other inputs stay attached to the page.
+function refreshResults(key) {
+  const views = {
+    accounts: accountResults, items: itemResults, cards: cardResults,
+    equipment: equipmentResults, collection: collectionResults
+  };
+  const target = document.getElementById(`results-${key}`);
+  if (!target) return;
+  target.innerHTML = views[key]();
+  hydrateText(target);
+  syncSelectHeaders();
+  syncMissingAction();
 }
 
 function syncSelectHeaders() {
   document.querySelectorAll('[data-select-visible]').forEach(header => {
-    const choices = [...document.querySelectorAll(`[data-selection="${header.dataset.selectVisible}"]:not(:disabled)`)];
+    const key = header.dataset.selectVisible;
+    const choices = [...document.querySelectorAll(`[data-selection="${key}"]:not(:disabled)`)];
     const checked = choices.filter(choice => choice.checked).length;
     header.checked = choices.length > 0 && checked === choices.length;
     header.indeterminate = checked > 0 && checked < choices.length;
     header.disabled = !choices.length;
   });
+  document.querySelectorAll('[data-batch]').forEach(bar => {
+    const count = selectedSet(bar.dataset.batch).size;
+    bar.hidden = !count;
+    $('[data-count]', bar).textContent = t('已选择 {p0} 项', {p0: count});
+  });
+}
+
+function newAccountButton() {
+  return `<button class="primary" data-account-form="create">${icon('plus')}${t('新建账号')}</button>`;
+}
+
+function filteredAccounts(term) {
+  const query = (term || '').trim().toLocaleLowerCase();
+  return state.accounts.filter(row => `${row.name} ${row.uid}`.toLocaleLowerCase().includes(query));
+}
+
+function accountChoices(rows) {
+  return rows.length ? rows.map(row => {
+    const active = String(row.uid) === state.uid;
+    return `<button type="button" class="switch-account" data-select-account="${esc(row.uid)}" aria-pressed="${active}">
+        ${nameCell(row.name, `UID ${row.uid}`, avatar(row))}
+        ${active ? icon('check') : `<span class="muted">Rank ${esc(row.rank)}</span>`}
+      </button>`;
+  }).join('') : empty(t('没有匹配的账号。'));
+}
+
+function renderSwitchList() {
+  const target = $('#switch-list');
+  target.innerHTML = accountChoices(filteredAccounts($('#switch-search').value));
+  hydrateText(target);
+}
+
+function openSwitcher() {
+  if (!state.accounts.length) return openAccountForm('create');
+  clearNotice();
+  $('#switch-search').value = '';
+  renderSwitchList();
+  $('#switch-dialog').showModal();
+}
+
+function labelAccountForm() {
+  const create = !$('#create-form').hidden;
+  $('#account-dialog-title').textContent = create ? t('新建账号') : t('重新发行引继资料');
+  $('#reissue-account').textContent = !create && state.data
+    ? `${state.data.account.name} · UID ${state.uid}` : '';
+}
+
+function openAccountForm(type) {
+  const create = type === 'create';
+  if (!create && (!state.data || !liveLease())) return;
+  clearNotice();
+  $('#create-form').hidden = !create;
+  $('#credentials-form').hidden = create;
+  labelAccountForm();
+  $('#account-dialog').showModal();
+  $(create ? '#create-name' : '#reset-password').focus();
+}
+
+function accountRow(row) {
+  const active = String(row.uid) === state.uid;
+  const busy = row.busy || {};
+  const inUse = busy.quest || busy.loop || busy.expedition;
+  const select = `data-select-account="${esc(row.uid)}"`;
+  const label = page => esc(`${titles[page]} · ${row.name} · UID ${row.uid}`);
+  const count = (page, value, shortName) => `<td class="account-count">
+    <button type="button" class="link" ${select} data-destination="${page}"
+      aria-label="${label(page)} · ${fmt(value)}" title="${label(page)}">
+      <span>${shortName}</span>${fmt(value)}
+    </button>
+  </td>`;
+  return `<tr class="account-row${active ? ' selected' : ''}">
+    <td class="account-identity">
+      <button type="button" class="account-identity-button" data-account-identity="true" ${select}
+        aria-pressed="${active}" title="${active ? t('已选择') : t('选择账号')}">
+        ${nameCell(row.name, `UID ${row.uid}`, avatar(row))}
+        ${active ? icon('check') : ''}
+      </button>
+    </td>
+    <td class="account-meta">Rank ${esc(row.rank)}</td>
+    ${count('cards', row.cardCount, t('兵装'))}
+    ${count('equipment', row.equipmentCount, t('装备（导航）'))}
+    <td class="account-activity">
+      <span class="activity${inUse ? ' busy' : ''}">${esc(busyText(busy))}</span>
+    </td>
+    <td class="account-choose">
+      <button type="button" class="account-select-button" ${select} data-destination="resources"
+        aria-label="${label('resources')}">${t('资源')}${icon('arrow')}</button>
+    </td>
+  </tr>`;
+}
+
+function accountResults() {
+  const { rows, footer } = paginate(filteredAccounts(state.search.accounts), 'accounts');
+  if (state.page !== 'accounts') return accountChoices(rows) + footer;
+  if (!rows.length) return state.accounts.length
+    ? empty(t('没有匹配的账号。'))
+    : empty(t('还没有本地账号'), 'accounts');
+  return `<div class="table-wrap">
+    <table class="accounts-table" aria-label="${t('本地账号')}">
+      <thead><tr><th>${t('账号')}</th><th>${t('等级')}</th><th>${t('兵装')}</th><th>${t('装备')}</th>
+        <th>${t('运行状态')}</th><th><span class="sr-only">${t('资源')}</span></th></tr></thead>
+      <tbody>${rows.map(accountRow).join('')}</tbody>
+    </table>
+  </div>${footer}`;
 }
 
 function renderAccounts() {
-  const rows = state.accounts.filter(row => `${row.name} ${row.uid}`.toLowerCase().includes((state.search.accounts || '').toLowerCase()));
-  const paged = paginate(rows, 'accounts');
-  return `<section class="panel"><div class="panel-head"><div><h2>${t("本地账号")}</h2><p class="muted">${t("选择要管理的账号。")}</p></div><span class="pill">${t("{p0} 个账号", {p0: state.accounts.length})}</span></div><div class="toolbar">${searchInput('accounts', t("搜索昵称或 UID"))}<span class="spacer"></span><button data-action="backup">${t("下载整服备份")}</button></div>${rows.length ? `<div class="table-wrap"><table class="accounts-table"><thead><tr><th>${t("账号")}</th><th>${t("等级")}</th><th>${t("兵装 / 装备")}</th><th>${t("运行状态")}</th><th></th></tr></thead><tbody>${paged.rows.map(row => `<tr class="account-row ${String(row.uid) === state.uid ? 'selected' : ''}"><td class="account-identity"><button type="button" class="account-identity-button" data-account-identity="true" data-select-account="${esc(row.uid)}" aria-pressed="${String(row.uid) === state.uid}">${nameCell(row.name, `UID ${row.uid}`, '▤')}</button></td><td class="account-meta" data-label="${t("等级")}">Rank ${esc(row.rank)}</td><td class="account-meta" data-label="${t("兵装 / 装备")}">${fmt(row.cardCount)} / ${fmt(row.equipmentCount)}</td><td class="account-meta" data-label="${t("运行状态")}"><span class="pill">${esc(busyText(row.busy))}</span></td><td class="account-choose"><button type="button" class="account-select-button" data-select-account="${esc(row.uid)}" aria-pressed="${String(row.uid) === state.uid}">${String(row.uid) === state.uid ? t("已选择") : t("选择账号")}</button></td></tr>`).join('')}</tbody></table></div>${paged.footer}` : empty(t("没有匹配的账号。"))}</section>
-  ${state.data ? `<section class="panel"><div class="panel-head"><div><h2>${textNode(state.data.account.name)}</h2><p class="muted">${t("UID {p1} · 创建于 {p2}", {p1: esc(state.uid), p2: date(state.data.account.createdAt)})}</p></div><button data-action="export">${t("导出此账号")}</button></div><div class="panel-body"><dl class="inline-stat"><div><dt>${t("等级")}</dt><dd>Rank ${esc(state.data.account.rank)}</dd></div><div><dt>${t("已拥有兵装")}</dt><dd>${fmt(state.data.cards.length)}</dd></div><div><dt>${t("有效装备")}</dt><dd>${fmt(state.data.equipment.length)}</dd></div><div><dt>${t("体力 / 自然上限")}</dt><dd>${fmt(state.data.resources.stamina)} / ${fmt(state.data.resources.staminaMax)}</dd></div></dl></div></section>` : ''}
-  <div class="grid-two"><section class="panel"><div class="panel-head"><div><h2>${t("新建账号")}</h2><p class="muted">${t("创建账号并设置引继资料。")}</p></div></div><form id="create-form" class="panel-body"><div class="field"><label for="create-name">${t("新账号昵称")}</label><input id="create-name" name="name" required maxlength="64" autocomplete="off" placeholder="${t("输入昵称")}"></div><div class="field field-spaced"><label for="create-password">${t("引继密码")}</label><div class="form-line"><input id="create-password" name="password" type="password" required pattern="[A-Za-z0-9]{8,12}" minlength="8" maxlength="12" autocomplete="new-password" placeholder="${t("8–12 位英文字母或数字")}"><button type="button" data-generate-password="create-password">${t("随机生成")}</button></div><span class="field-note">${t("可自行输入或随机生成。")}</span></div><div class="form-footer"><span class="muted"></span><button type="submit" class="primary">${t("创建账号")}</button></div></form></section>
-  <section class="panel"><div class="panel-head"><div><h2>${t("重新发行引继资料")}</h2><p class="muted">${t("设置新的引继密码。")}</p></div></div><form id="credentials-form" class="panel-body"><div class="warning">${t("发行后请使用新的 ID / PASS 登录。")}</div><div class="field field-spaced"><label for="reset-password">${t("新引继密码")}</label><div class="form-line"><input id="reset-password" name="password" type="password" required pattern="[A-Za-z0-9]{8,12}" minlength="8" maxlength="12" autocomplete="new-password" placeholder="${t("8–12 位英文字母或数字")}"><button type="button" data-generate-password="reset-password">${t("随机生成")}</button></div></div><div class="form-footer"><span class="muted">${state.uid ? t("当前 UID {p0}", {p0: esc(state.uid)}) : t("请先选择账号")}</span><button type="submit" class="primary" data-requires-lease ${writeDisabled()}>${t("重新发行")}</button></div></form></section></div>
-  <p class="hint">${t("账号 JSON 不支持恢复；SQLite 备份包含全部账号数据。")}</p>`;
+  const { data, accounts } = state;
+  const accountActions = data ? `<div class="account-actions">
+    <div class="save-meta">
+      <span>${t('创建时间')} <strong>${date(data.account.createdAt)}</strong></span>
+      <span>${t('当前体力')} <strong>${fmt(data.resources.stamina)} / ${fmt(data.resources.staminaMax)}</strong></span>
+    </div>
+    <div class="actions">
+      <button data-action="export" title="${t('导出的 JSON 仅供查看，不能用于恢复存档。')}">${icon('download')}${t('导出此账号')}</button>
+      <button data-account-form="credentials" data-requires-lease ${writeDisabled()}>${icon('key')}${t('重新发行引继资料')}</button>
+    </div>
+  </div>` : '';
+  return `<div class="toolbar accounts-toolbar">
+      ${accounts.length ? searchInput('accounts', t('搜索昵称或 UID')) : ''}
+      <span class="spacer"></span>
+      <button data-action="backup">${icon('database')}${t('下载整服备份')}</button>
+      ${newAccountButton()}
+    </div>
+    ${results('accounts', accountResults())}
+    ${accountActions}`;
+}
+
+function resetButton(prefix) {
+  return `<button class="icon-button" data-reset-drafts="${prefix}" hidden
+    aria-label="${t('恢复原值')}" title="${t('恢复原值')}">${icon('undo')}</button>`;
 }
 
 function renderResources() {
   if (!state.data) return needAccount();
-  const resources = state.data.resources;
-  const limits = state.catalog.limits;
-  const caps = { freeGems: limits.maxFreeGems, paidGems: limits.maxPaidGems, gf: limits.maxGf, friendPoints: limits.maxFriendPoints, stamina: limits.maxStamina };
-  const rows = state.catalog.items.filter(row => (state.materialCategory === 'all' || row.materialCategory === state.materialCategory) && matches(row, 'items', `${materialDisplay.categories[row.materialCategory] || ''} ${row.usage || ''} ${row.eventNameZh || ''} ${row.eventNameJa || ''} ${itemTypes[row.type] || ''}`));
-  const paged = paginate(rows, 'items');
-  return `<section class="panel"><div class="panel-head"><div><h2>${t("钱包与体力")}</h2><p class="muted">${t("设置钱包余额与体力。")}</p></div><span class="pill">${t("自然体力上限 {p0}", {p0: fmt(resources.staminaMax)})}</span></div><div class="panel-body"><div class="form-grid">${Object.keys(currencyNames).map(key => `<div class="field"><label>${currencyNames[key]}</label>${numberInput(`wallet:${key}`, resources[key], 0, caps[key], `aria-label="${currencyNames[key]}"`)}<span class="field-note">${t("允许 0–{p2}", {p2: fmt(caps[key])})}</span></div>`).join('')}</div><div class="form-footer"><span class="muted">${t("只提交已修改的数值。")}</span><div class="actions"><button data-action="stamina-full">${t("填入自然上限")}</button><button data-action="wallet-preview" class="primary" data-requires-lease ${writeDisabled()}>${t("预览余额调整")}</button></div></div></div></section>
-  <section class="panel"><div class="panel-head"><div><h2>${t("道具与材料")}</h2><p class="muted">${t("按名称查找并批量设置目标数量；普通装备在「装备」页添加。")}</p></div><button data-action="items-preview" class="primary" data-requires-lease ${writeDisabled()}>${t("预览材料调整")}</button></div><div class="toolbar">${searchInput('items', t("搜索中文、日文、用途或编号"))}${materialCategoryFilter()}<span class="muted small">${t("每次最多 {p6} 项", {p6: fmt(limits.maxItemsPerCommand)})}</span></div>${rows.length ? `<div class="table-wrap"><table class="items-table"><thead><tr><th>${t("道具 / 材料")}</th><th>${t("类别")}</th><th>${t("当前数量")}</th><th>${t("目标数量")}</th></tr></thead><tbody>${paged.rows.map(row => { const item = state.data.items.find(x => x.type === row.type && x.id === row.id && (x.eventId ?? null) === (row.eventId ?? null)); const qty = item?.qty || 0; return `<tr class="item-row"><td class="item-identity">${materialNameCell(row)}</td><td class="item-category" data-label="${t("类别")}"><span class="pill">${esc(t(materialDisplay.categories[row.materialCategory]) || itemTypes[row.type])}</span></td><td class="item-current" data-label="${t("当前数量")}">${fmt(qty)}</td><td class="item-target" data-label="${t("目标数量")}">${numberInput(`item:${row.type}:${row.id}:${row.eventId ?? ''}`, qty, 0, row.maxQty, t("aria-label=\"道具 {p0} 目标数量\"", {p0: row.id}))}</td></tr>`; }).join('')}</tbody></table></div>${paged.footer}` : empty(t("没有匹配的道具。"))}</section>`;
+  const { resources } = state.data;
+  const { limits } = state.catalog;
+  const caps = {
+    freeGems: limits.maxFreeGems, paidGems: limits.maxPaidGems, gf: limits.maxGf,
+    friendPoints: limits.maxFriendPoints, stamina: limits.maxStamina
+  };
+  const fields = Object.keys(currencyNames).map(key => {
+    const options = `id="wallet-${key}" aria-label="${currencyNames[key]}" title="${t('允许 0–{p2}', {p2: fmt(caps[key])})}"`;
+    const fill = key === 'stamina' ? `<button class="link" data-action="stamina-full"
+      title="${t('填入自然上限')}" aria-label="${t('填入自然上限')}">${icon('zap')}${fmt(resources.staminaMax)}</button>` : '';
+    return `<div class="field">
+      <div class="field-label"><label for="wallet-${key}">${currencyNames[key]}</label>${fill}</div>
+      ${numberInput(`wallet:${key}`, resources[key], 0, caps[key], options)}
+    </div>`;
+  }).join('');
+  return `<section class="wallet">
+    <div class="section-heading">
+      <h2>${t('钱包与体力')}</h2>
+      <div class="actions">
+        ${resetButton('wallet:')}
+        <button data-action="wallet-preview" class="primary" data-requires-lease ${writeDisabled()}
+          aria-label="${t('预览余额调整')}" title="${t('预览余额调整')}">${t('预览')}</button>
+      </div>
+    </div>
+    <div class="wallet-fields">${fields}</div>
+  </section>
+  <section class="materials">
+    <div class="section-heading">
+      <h2>${t('道具与材料')}</h2>
+      <div class="actions">
+        ${resetButton('item:')}
+        <button data-action="items-preview" class="primary" data-requires-lease ${writeDisabled()}
+          aria-label="${t('预览材料调整')}" title="${t('预览材料调整')}">${t('预览')}</button>
+      </div>
+    </div>
+    <div class="toolbar">
+      ${searchInput('items', t('搜索中文、日文、用途或编号'))}
+      ${materialCategoryFilter()}
+    </div>
+    ${results('items', itemResults())}
+  </section>`;
+}
+
+function itemResults() {
+  const all = state.catalog.items.filter(row => {
+    if (state.materialCategory !== 'all' && row.materialCategory !== state.materialCategory) return false;
+    const hints = [t(materialDisplay.categories[row.materialCategory]), row.usage, row.eventNameZh,
+      row.eventNameJa, itemTypes[row.type]].filter(Boolean).join(' ');
+    return matches(row, 'items', hints);
+  });
+  const { rows, footer } = paginate(all, 'items');
+  if (!rows.length) return empty(t('没有匹配的道具。'));
+  const owned = new Map(state.data.items.map(item => [materialKey(item), item.qty]));
+  return `<div class="table-wrap"><table class="items-table" aria-label="${t('道具与材料')}">
+    <thead><tr>
+      <th>${t('道具 / 材料')}</th><th>${t('类别')}</th>
+      <th class="quantity">${t('当前数量')}</th><th class="target">${t('目标数量')}</th>
+    </tr></thead>
+    <tbody>${rows.map(row => {
+      const key = materialKey(row);
+      const qty = owned.get(key) ?? 0;
+      const options = t('aria-label="道具 {p0} 目标数量"', {p0: esc(row.id)});
+      return `<tr class="item-row">
+        <td class="item-identity">${materialNameCell(row)}</td>
+        <td class="item-category">${esc(t(materialDisplay.categories[row.materialCategory]) || itemTypes[row.type])}</td>
+        <td class="item-current quantity" data-label="${t('当前数量')}">${fmt(qty)}</td>
+        <td class="item-target target" data-label="${t('目标数量')}">${numberInput(`item:${key}`, qty, 0, row.maxQty, options)}</td>
+      </tr>`;
+    }).join('')}</tbody>
+  </table></div>${footer}`;
+}
+
+// All three catalogs share selection controls. Selection keys include the
+// current mode, so a search or a page change never changes the batch target.
+function selectHeading(key, label) {
+  return `<th class="selection-heading">
+    <label class="select-page" title="${label}">
+      <input type="checkbox" data-select-visible="${key}" aria-label="${label}">
+      <span>${t('选择本页')}</span>
+    </label>
+  </th>`;
+}
+
+function selectCell(key, value, label, disabled = false) {
+  const selection = selectedSet(key);
+  if (disabled) selection.delete(String(value));
+  const selected = selection.has(String(value));
+  return `<td class="selection-cell"><label class="row-select">
+    <input type="checkbox" data-selection="${key}" value="${esc(value)}" ${selected ? 'checked' : ''}
+      ${disabled ? 'disabled' : ''} aria-label="${esc(label)}">
+  </label></td>`;
+}
+
+function batchBar(key, action, label, extra = '') {
+  return `<div class="batch" data-batch="${key}" hidden>
+    <span data-count role="status"></span>
+    <button class="quiet" data-clear-selection="${key}">${t('清空选择')}</button>
+    <span class="spacer"></span>
+    <div class="actions">${extra}
+      <button class="primary" data-action="${action}" data-requires-lease ${writeDisabled()}>${label}</button>
+    </div>
+  </div>`;
+}
+
+function maxAll(category) {
+  if (!state.data[category].length) return '';
+  return `<button data-action="${category}-max-all" data-requires-lease ${writeDisabled()}>${icon('zap')}${t('拉满全部已有')}</button>`;
+}
+
+function rarity(value) {
+  return `<td class="rarity" data-label="${t('稀有度')}"><span>${icon('star')}${esc(value ?? '—')}</span></td>`;
+}
+
+function missingAction() {
+  return `<button data-action="fill-missing" data-requires-lease ${writeDisabled()} hidden></button>`;
+}
+
+function matchingCards() {
+  const owned = new Map(state.data.cards.map(card => [card.cardId, card]));
+  const catalog = state.modes.cards === 'catalog';
+  return state.catalog.cards
+    .filter(row => (catalog || owned.has(row.id)) && matches(row, 'cards', t('稀有度{p0}', {p0: row.rarity})))
+    .map(row => ({ row, card: owned.get(row.id), eligible: !owned.has(row.id) }));
+}
+
+function matchingCollection() {
+  const category = state.modes.collection;
+  const skins = category === 'skins';
+  const { collections, cards } = state.data;
+  const owned = new Set(skins ? collections.skins.map(row => `${row.cardId}:${row.skinId}`) :
+    category === 'backgrounds' ? collections.backgroundIds : collections.titleIds);
+  const units = new Set(cards.map(row => row.cardId));
+  return state.catalog[category]
+    .filter(row => matches(row, 'collection', skins ? names('cards', row.cardId) : ''))
+    .map(row => {
+      const has = owned.has(skins ? `${row.cardId}:${row.id}` : row.id);
+      const missing = skins && !units.has(row.cardId);
+      // Defaults are already usable without an explicit grant in the save.
+      const implicit = row.isDefault && !missing;
+      return { row, has, missing, implicit, eligible: !has && !missing && !implicit };
+    });
+}
+
+// Derive the shortcut and manual checkboxes from the same filtered catalog,
+// before pagination. A preview never has to mutate the user's selection.
+function missingIds() {
+  const rows = state.page === 'cards' ? matchingCards() : matchingCollection();
+  return rows.filter(entry => entry.eligible).map(entry => entry.row.id);
+}
+
+function syncMissingAction() {
+  document.querySelectorAll('[data-action="fill-missing"]').forEach(button => {
+    const count = missingIds().length;
+    const max = state.catalog.limits.maxItemsPerCommand;
+    button.hidden = !count;
+    button.textContent = count > max ? t('补齐前 {p0} 项', {p0: max}) : t('补齐 {p0} 项', {p0: count});
+  });
 }
 
 function renderCards() {
   if (!state.data) return needAccount();
-  const owned = new Map(state.data.cards.map(card => [card.cardId, card]));
-  const mode = state.modes.cards;
-  const rows = state.catalog.cards.filter(row => (mode === 'catalog' || owned.has(row.id)) && matches(row, 'cards', t("稀有度{p0}", {p0: row.rarity})));
-  const paged = paginate(rows, 'cards'); const selection = selectedSet(`cards:${mode}`);
-  return `<section class="panel"><div class="panel-head"><div><h2>${t("兵装管理")}</h2><p class="muted">${t("添加或培养兵装。")}</p></div><span class="pill">${t("已拥有 {p0}", {p0: owned.size})}</span></div><div class="toolbar">${modeTabs('cards', { owned: t("已拥有"), catalog: t("添加兵装") })}${searchInput('cards', t("搜索中文、日文、英文或编号"))}<span class="spacer"></span>${mode === 'owned' ? `<button data-action="cards-max-all" data-requires-lease ${writeDisabled()}>${t("拉满全部已有")}</button><button data-action="cards-max" class="primary" data-requires-lease ${writeDisabled()}>${t("拉满选中 ({p2})", {p2: selection.size})}</button>` : `<button data-action="cards-ensure" class="primary" data-requires-lease ${writeDisabled()}>${t("添加选中 ({p1})", {p1: selection.size})}</button>`}</div>${rows.length ? `<div class="table-wrap"><table class="catalog-table cards-table"><thead><tr><th class="selection-heading"><label class="select-page"><input type="checkbox" data-select-visible="cards:${mode}" aria-label="${t("选择本页兵装")}"><span>${t("选择本页")}</span></label></th><th>${t("兵装")}</th><th>${t("稀有度")}</th><th>${t("持有 / 成长")}</th><th></th></tr></thead><tbody>${paged.rows.map(row => { const card = owned.get(row.id); return `<tr class="has-selection"><td class="selection-cell"><label class="row-select"><input type="checkbox" data-selection="cards:${mode}" value="${row.id}" ${selection.has(String(row.id)) ? 'checked' : ''} aria-label="${t("选择目录编号 {p3}", {p3: row.id})}"></label></td><td class="identity-cell">${catalogNameCell(row, 'cards', `#${row.id}`)}</td><td data-label="${t("稀有度")}">★${esc(row.rarity)}</td><td data-label="${t("成长")}">${card ? `<span class="pill teal">${t("已拥有")}</span>${t("　Lv.{p0} · 觉醒 {p1}", {p0: card.level, p1: card.awakening})}` : `<span class="muted">${t("未拥有")}</span>`}</td><td class="row-actions">${card && mode === 'owned' ? `<button data-card-edit="${row.id}" data-requires-lease ${writeDisabled()}>${t("成长目标")}</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div>${paged.footer}` : empty(t("没有匹配的兵装。"))}</section>`;
+  const owned = state.modes.cards === 'owned';
+  return `<div class="toolbar">
+      ${modeTabs('cards', { owned: t('已拥有'), catalog: t('添加兵装') })}
+      <span class="spacer"></span>
+      ${searchInput('cards', t('搜索中文、日文、英文或编号'))}
+      ${owned ? maxAll('cards') : missingAction()}
+    </div>
+    ${owned
+      ? batchBar('cards:owned', 'cards-max', t('拉满'))
+      : batchBar('cards:catalog', 'cards-ensure', t('添加'))}
+    ${results('cards', cardResults())}`;
+}
+
+function cardResults() {
+  const catalog = state.modes.cards === 'catalog';
+  const key = `cards:${state.modes.cards}`;
+  const { rows, footer } = paginate(matchingCards(), 'cards');
+  if (!catalog && !state.data.cards.length) return empty(t('暂无兵装'), 'cards');
+  if (!rows.length) return empty(t('没有匹配的兵装。'));
+  return `<div class="table-wrap"><table class="catalog-table cards-table" aria-label="${t('兵装')}">
+    <thead><tr>${selectHeading(key, t('选择本页兵装'))}
+      <th>${t('兵装')}</th><th>${t('稀有度')}</th><th>${catalog ? t('状态') : t('成长')}</th>
+      ${catalog ? '' : `<th><span class="sr-only">${t('成长目标')}</span></th>`}
+    </tr></thead>
+    <tbody>${rows.map(({ row, card, eligible }) => {
+      const growth = catalog
+        ? `<span class="${card ? 'positive' : 'muted'}">${card ? t('已拥有') : t('未拥有')}</span>`
+        : t('Lv.{p0} · 觉醒 {p1}', {p0: card.level, p1: card.awakening});
+      return `<tr class="has-selection">
+        ${selectCell(key, row.id, t('选择目录编号 {p3}', {p3: row.id}), catalog && !eligible)}
+        <td class="identity-cell">${catalogNameCell(row, 'cards', `#${row.id}`)}</td>
+        ${rarity(row.rarity)}
+        <td class="growth">${growth}</td>
+        ${catalog ? '' : `<td class="row-actions"><button data-card-edit="${row.id}" data-requires-lease ${writeDisabled()}>
+          ${icon('edit')}${t('成长目标')}</button></td>`}
+      </tr>`;
+    }).join('')}</tbody>
+  </table></div>${footer}`;
 }
 
 function renderEquipment() {
   if (!state.data) return needAccount();
-  const mode = state.modes.equipment;
-  const rows = (mode === 'owned' ? state.data.equipment.map(item => ({ ...item, definition: state.catalog.equipment.find(row => row.id === item.equipId) })) : state.catalog.equipment.map(row => ({ ...row, definition: row }))).filter(row => matches(row.definition, 'equipment', mode === 'owned' ? row.id : ''));
-  const paged = paginate(rows, 'equipment'); const selection = selectedSet('equipment:owned');
-  return `<section class="panel"><div class="panel-head"><div><h2>${t("装备库存")}</h2><p class="muted">${t("每件装备独立管理；成长调整保留原有词条。")}</p></div><span class="pill">${state.data.equipment.length} / ${state.catalog.limits.maxEquipment}</span></div><div class="toolbar">${modeTabs('equipment', { owned: t("已拥有"), catalog: t("添加装备") })}${searchInput('equipment', t("搜索中文、日文、编号或实例"))}<span class="spacer"></span>${mode === 'owned' ? `<button data-action="equipment-lock" data-locked="true" data-requires-lease ${writeDisabled()}>${t("锁定选中")}</button><button data-action="equipment-lock" data-locked="false" data-requires-lease ${writeDisabled()}>${t("解锁选中")}</button><button data-action="equipment-max" class="primary" data-requires-lease ${writeDisabled()}>${t("拉满选中 ({p3})", {p3: selection.size})}</button><button data-action="equipment-max-all" data-requires-lease ${writeDisabled()}>${t("拉满全部已有")}</button>` : ''}</div>${rows.length ? `<div class="table-wrap"><table class="catalog-table equipment-table"><thead><tr>${mode === 'owned' ? `<th class="selection-heading"><label class="select-page"><input type="checkbox" data-select-visible="equipment:owned" aria-label="${t("选择本页装备")}"><span>${t("选择本页")}</span></label></th>` : ''}<th>${t("装备")}</th><th>${t("稀有度")}</th>${mode === 'owned' ? `<th>${t("成长")}</th><th>${t("锁定")}</th>` : `<th>${t("类别")}</th>`}<th></th></tr></thead><tbody>${paged.rows.map(row => `<tr class="${mode === 'owned' ? 'has-selection' : ''}">${mode === 'owned' ? `<td class="selection-cell"><label class="row-select"><input type="checkbox" data-selection="equipment:owned" value="${esc(row.id)}" ${selection.has(String(row.id)) ? 'checked' : ''} aria-label="${t("选择装备实例{p2}", {p2: esc(row.id)})}"></label></td>` : ''}<td class="identity-cell">${catalogNameCell(row.definition, 'equipment', mode === 'owned' ? t("实例 {p0} · 定义 #{p1}", {p0: row.id, p1: row.equipId}) : `#${row.id}`)}</td><td data-label="${t("稀有度")}">★${esc(row.definition?.rarity ?? '—')}</td>${mode === 'owned' ? `<td data-label="${t("成长")}">${t("Lv.{p0} · 突破 {p1}", {p0: row.level, p1: row.breakthrough})}</td><td data-label="${t("锁定")}">${row.locked ? t("已锁定") : t("未锁定")}</td>` : `<td data-label="${t("类别")}"><span class="pill">${t("装备类别 {p0}", {p0: esc(row.type)})}</span></td>`}<td class="row-actions">${mode === 'owned' ? `<button data-equipment-edit="${esc(row.id)}" data-requires-lease ${writeDisabled()}>${t("成长目标")}</button>` : `<button data-equipment-grant="${row.id}" data-requires-lease ${writeDisabled()}>${t("添加装备")}</button>`}</td></tr>`).join('')}</tbody></table></div>${paged.footer}` : empty(t("没有匹配的装备。"))}</section>`;
+  const owned = state.modes.equipment === 'owned';
+  const lockActions = [true, false].map(locked => `<button data-action="equipment-lock" data-locked="${locked}"
+    data-requires-lease ${writeDisabled()}>${icon(locked ? 'lock' : 'unlock')}${locked ? t('锁定') : t('解锁')}</button>`).join('');
+  return `<div class="toolbar">
+      ${modeTabs('equipment', { owned: t('已拥有'), catalog: t('添加装备') })}
+      <span class="spacer"></span>
+      ${searchInput('equipment', t('搜索中文、日文、编号或实例'))}
+      ${owned ? maxAll('equipment') : ''}
+    </div>
+    ${owned ? batchBar('equipment:owned', 'equipment-max', t('拉满'), lockActions) : ''}
+    ${results('equipment', equipmentResults())}`;
+}
+
+function equipmentResults() {
+  const owned = state.modes.equipment === 'owned';
+  const definitions = new Map(state.catalog.equipment.map(row => [row.id, row]));
+  const definition = row => owned ? definitions.get(row.equipId) : row;
+  const all = (owned ? state.data.equipment : state.catalog.equipment)
+    .filter(row => matches(definition(row), 'equipment', owned ? row.id : ''));
+  const { rows, footer } = paginate(all, 'equipment');
+  if (owned && !state.data.equipment.length) return empty(t('暂无装备'), 'equipment');
+  if (!rows.length) return empty(t('没有匹配的装备。'));
+  const access = !owned && state.data.equipment.length >= state.catalog.limits.maxEquipment
+    ? `disabled title="${t('装备库存已满')}"` : `data-requires-lease ${writeDisabled()}`;
+  return `<div class="table-wrap"><table class="catalog-table equipment-table" aria-label="${t('装备')}">
+    <thead><tr>${owned ? selectHeading('equipment:owned', t('选择本页装备')) : ''}
+      <th>${t('装备')}</th><th>${t('稀有度')}</th>
+      ${owned ? `<th>${t('成长')}</th><th>${t('锁定')}</th>` : `<th>${t('类别')}</th>`}
+      <th><span class="sr-only">${owned ? t('成长目标') : t('添加装备')}</span></th>
+    </tr></thead>
+    <tbody>${rows.map(row => {
+      const def = definition(row);
+      const meta = owned ? t('实例 {p0} · 定义 #{p1}', {p0: row.id, p1: row.equipId}) : `#${row.id}`;
+      const toggle = row.locked ? t('解锁') : t('锁定');
+      return `<tr class="${owned ? 'has-selection' : ''}">
+        ${owned ? selectCell('equipment:owned', row.id, t('选择装备实例{p2}', {p2: row.id})) : ''}
+        <td class="identity-cell">${catalogNameCell(def, 'equipment', meta)}</td>
+        ${rarity(def?.rarity)}
+        ${owned ? `<td class="growth">${t('Lv.{p0} · 突破 {p1}', {p0: row.level, p1: row.breakthrough})}</td>
+          <td class="lock-state">
+            <button type="button" class="icon-button" data-action="toggle-lock" data-locked="${!!row.locked}" data-equipment-id="${esc(row.id)}"
+              data-requires-lease ${writeDisabled()} aria-label="${toggle} · ${esc(meta)}" title="${toggle}">
+              ${icon(row.locked ? 'lock' : 'unlock')}
+            </button>
+          </td>`
+          : `<td class="growth">${t('装备类别 {p0}', {p0: esc(row.type)})}</td>`}
+        <td class="row-actions">
+          <button ${owned ? 'data-equipment-edit' : 'data-equipment-grant'}="${esc(row.id)}" ${access}>
+            ${icon(owned ? 'edit' : 'plus')}${owned ? t('成长目标') : t('添加装备')}</button>
+        </td>
+      </tr>`;
+    }).join('')}</tbody>
+  </table></div>${footer}`;
 }
 
 function renderCollection() {
   if (!state.data) return needAccount();
+  return `<div class="toolbar">
+      ${modeTabs('collection', { backgrounds: t('背景'), titles: t('称号'), skins: t('皮肤') })}
+      <span class="spacer"></span>
+      ${searchInput('collection', t('搜索原名、兵装名或编号'))}
+      ${missingAction()}
+    </div>
+    ${batchBar(`collection:${state.modes.collection}`, 'collection-grant', t('授予'))}
+    ${results('collection', collectionResults())}`;
+}
+
+function collectionResults() {
   const category = state.modes.collection;
-  const skinOwned = new Set(state.data.collections.skins.map(row => `${row.cardId}:${row.skinId}`));
-  const owned = new Set(category === 'backgrounds' ? state.data.collections.backgroundIds : category === 'titles' ? state.data.collections.titleIds : []);
-  const cards = new Set(state.data.cards.map(row => row.cardId));
-  const rows = state.catalog[category].filter(row => matches(row, 'collection', category === 'skins' ? names('cards', row.cardId) : ''));
-  const paged = paginate(rows, 'collection'); const selection = selectedSet(`collection:${category}`);
-  const has = row => category === 'skins' ? skinOwned.has(`${row.cardId}:${row.id}`) : owned.has(row.id);
-  return `<section class="panel"><div class="panel-head"><div><h2>${t("授予收藏")}</h2><p class="muted">${t("授予背景、称号或皮肤；皮肤需先拥有对应兵装。")}</p></div></div><div class="toolbar">${modeTabs('collection', { backgrounds: t("背景"), titles: t("称号"), skins: t("皮肤") })}${searchInput('collection', t("搜索原名、兵装名或编号"))}<span class="spacer"></span><button data-action="collection-grant" class="primary" data-requires-lease ${writeDisabled()}>${t("授予选中 ({p3})", {p3: selection.size})}</button></div>${rows.length ? `<div class="table-wrap"><table><thead><tr><th><input type="checkbox" data-select-visible="collection:${category}" aria-label="${t("选择本页可授予收藏")}"></th><th>${t("收藏")}</th><th>${t("状态")}</th>${category === 'skins' ? `<th>${t("对应兵装")}</th>` : ''}</tr></thead><tbody>${paged.rows.map(row => `<tr><td><input type="checkbox" data-selection="collection:${category}" value="${row.id}" ${selection.has(String(row.id)) ? 'checked' : ''} ${has(row) || (category === 'skins' && !cards.has(row.cardId)) ? 'disabled' : ''} aria-label="${t("选择目录编号 {p4}", {p4: row.id})}"></td><td>${nameCell(row.name, `#${row.id}`, '▧')}</td><td><span class="pill ${has(row) ? 'teal' : ''}">${has(row) ? t("已拥有") : category === 'skins' && !cards.has(row.cardId) ? t("需先拥有母卡") : t("可授予")}</span></td>${category === 'skins' ? `<td>${textNode(names('cards', row.cardId))}</td>` : ''}</tr>`).join('')}</tbody></table></div>${paged.footer}` : empty(t("没有匹配的收藏。"))}</section>`;
+  const skins = category === 'skins';
+  const key = `collection:${category}`;
+  const { rows, footer } = paginate(matchingCollection(), 'collection');
+  if (!rows.length) return empty(t('没有匹配的收藏。'));
+  const heading = skins ? t('对应兵装') : category === 'backgrounds' ? t('背景') : t('称号');
+  return `<div class="table-wrap"><table class="catalog-table collection-table" aria-label="${t('收藏')}">
+    <thead><tr>${selectHeading(key, t('选择本页可授予收藏'))}
+      <th>${heading}</th>${skins ? `<th>${t('皮肤')}</th>` : ''}<th>${t('状态')}</th>
+    </tr></thead>
+    <tbody>${rows.map(({ row, has, missing, implicit, eligible }) => {
+      const status = has ? t('已拥有') : missing ? t('需先拥有母卡') : implicit ? t('默认可用') : t('可授予');
+      const badge = skins && Number.isSafeInteger(row.cardId)
+        ? thumbnail(`/management/images/cards/${row.cardId}.png`, t('暂无缩略图')) : '';
+      const name = skins ? names('cards', row.cardId) : row.name;
+      return `<tr class="has-selection">
+        ${selectCell(key, row.id, t('选择目录编号 {p4}', {p4: row.id}), !eligible)}
+        <td class="identity-cell">${nameCell(name, `#${row.id}`, badge)}</td>
+        ${skins ? `<td class="skin-name" title="${esc(row.originalName || '')}">${textNode(row.name)}</td>` : ''}
+        <td class="collection-status"><span class="${has || implicit ? 'positive' : missing ? 'muted' : ''}">${status}</span></td>
+      </tr>`;
+    }).join('')}</tbody>
+  </table></div>${footer}`;
 }
 
 function periodDisplayName(period) {
@@ -312,8 +981,29 @@ function periodDisplayName(period) {
 
 function renderSettings() {
   const data = state.expertPeriod;
-  const current = data?.periods.find(period => period.questTypeId === data.activeQuestTypeId);
-  return `<section class="panel" data-global-settings><div class="panel-head"><div><p class="eyebrow">${t("服务设置")}</p><h2>${t("高度精鋭戦")}</h2><p class="muted">${t("对所有账号生效。切换后完全退出并重新启动游戏，各期进度保留。")}</p></div><span class="pill teal">${t("全局")}</span></div><div class="panel-body">${data ? `<div class="current-period"><small>${t("当前开放期")}</small><strong>${textNode(periodDisplayName(current))}</strong><span class="number">#${esc(data.activeQuestTypeId)}</span></div><div class="server-setting-form"><div class="field"><label for="expert-period-select">${t("切换开放期")}</label><select id="expert-period-select">${data.periods.map(period => `<option value="${esc(period.questTypeId)}" ${String(period.questTypeId) === state.expertSelection ? 'selected' : ''}>${esc(periodDisplayName(period))} · #${esc(period.questTypeId)}</option>`).join('')}</select></div>${data.hasActiveBattle ? `<p class="settings-blocked">${t("请先结束战斗或循环。")}</p>` : ''}<div class="settings-actions"><button data-action="expert-period-refresh">${t("刷新状态")}</button><button id="expert-period-apply" data-action="expert-period-apply" class="primary" ${state.loading || data.hasActiveBattle || state.expertSelection === String(data.activeQuestTypeId) ? 'disabled' : ''}>${t("应用")}</button></div></div>` : `<div class="empty">${t("尚未读取服务设置。")}<div class="actions"><button data-action="expert-period-refresh">${t("读取设置")}</button></div></div>`}</div></section>`;
+  if (!data) return empty(t('尚未读取服务设置。'), 'settings',
+    `<button data-action="expert-period-refresh">${t('读取设置')}</button>`);
+  const current = data.periods.find(period => period.questTypeId === data.activeQuestTypeId);
+  const options = data.periods.map(period => `<option value="${period.questTypeId}"
+    ${String(period.questTypeId) === state.expertSelection ? 'selected' : ''}>
+    ${esc(periodDisplayName(period))} · #${period.questTypeId}</option>`).join('');
+  return `<section class="period-settings" data-global-settings>
+    <h2>${t('高度精鋭戦')}</h2>
+    <div class="settings-row">
+      <span>${t('当前开放期')}</span>
+      <strong>${textNode(periodDisplayName(current))} · #${data.activeQuestTypeId}</strong>
+    </div>
+    <div class="settings-row">
+      <label for="expert-period-select">${t('切换开放期')}</label>
+      <div class="form-line">
+        <select id="expert-period-select">${options}</select>
+        <button id="expert-period-apply" data-action="expert-period-apply" class="primary"
+          ${state.loading || data.hasActiveBattle || state.expertSelection === String(data.activeQuestTypeId) ? 'disabled' : ''}>${t('应用')}</button>
+      </div>
+    </div>
+    <p class="hint">${t('所有账号共用，切换后保留各期进度。')}</p>
+    ${data.hasActiveBattle ? `<p class="warning">${t('请先结束战斗或循环。')}</p>` : ''}
+  </section>`;
 }
 
 function syncSettingsControls() {
@@ -352,16 +1042,23 @@ async function applyExpertPeriod() {
   notify(t("开放期已切换，请完全退出并重新启动游戏。"));
 }
 
+function renderServerStatus() {
+  const label = $('#server-status');
+  label.textContent = t('本机服务');
+  label.title = t('本机服主 · schema {p0}', {p0: state.serverSchema});
+}
+
 async function loadWorkbench() {
   const generation = state.responseGeneration;
   const [catalog, accounts, status] = await Promise.all([api.catalog(), api.accounts(), api.status()]);
   if (generation !== state.responseGeneration) return;
   state.rawCatalog = catalog; state.catalog = localizeCatalog(catalog); state.accounts = accounts.items;
   state.authenticated = true;
-  state.serverSchema = status.schemaVersion ?? '—'; $('#server-status').textContent = t("本机服主 · schema {p0}", {p0: state.serverSchema});
-  $('#login').hidden = true; $('#workspace').hidden = false;
-  render();
-  restoreCredentials();
+  state.serverSchema = status.schemaVersion ?? '—';
+  renderServerStatus();
+  showWorkspace(true);
+  try { await renderWithAccount(); }
+  finally { restoreCredentials(); }
 }
 
 async function resumeManagement() {
@@ -371,7 +1068,7 @@ async function resumeManagement() {
     const session = await api.session();
     if (!session.authenticated) {
       state.authenticated = false; hideCredentials(); abandonReview(); state.leaseWasExpired = !!state.lease; state.lease = null;
-      $('#workspace').hidden = true; $('#login').hidden = false; $('#owner-key').value = '';
+      closeAccountDialogs(); showWorkspace(false);
       return;
     }
     state.authenticated = true;
@@ -379,7 +1076,7 @@ async function resumeManagement() {
     if (previousToken && previousToken !== api.csrfToken) {
       state.leaseWasExpired = !!state.lease; state.lease = null; abandonReview();
     }
-    $('#login').hidden = true; $('#workspace').hidden = false;
+    showWorkspace(true);
     renderAccountStrip(); restoreCredentials();
   });
 }
@@ -391,19 +1088,38 @@ async function refreshData({ preserveDrafts = true } = {}) {
   if (data) state.data = data;
   state.accounts = accounts.items;
   if (!preserveDrafts) { state.drafts.clear(); state.selections.clear(); }
-  render();
+  await renderWithAccount();
+}
+
+// A single save has no selection ambiguity. Reading it never starts maintenance.
+async function renderWithAccount() {
+  if (state.uid || state.accounts.length !== 1) return render();
+  const uid = String(state.accounts[0].uid);
+  const generation = state.responseGeneration;
+  try {
+    const data = await api.account(uid);
+    if (generation !== state.responseGeneration) return;
+    state.data = data;
+    state.uid = uid;
+  } finally {
+    if (generation === state.responseGeneration) render();
+  }
 }
 
 async function selectAccount(uid) {
-  if (uid === state.uid) return;
-  if ((state.drafts.size || liveLease()) && !confirm(t("切换账号会丢弃当前草稿，并释放当前维护。继续切换？"))) return;
+  if (uid === state.uid) return true;
+  if ((state.drafts.size || liveLease()) && !confirm(t("切换账号会丢弃当前草稿，并释放当前维护。继续切换？"))) return false;
   const generation = ++state.responseGeneration;
   hideCredentials(); abandonReview();
   if (liveLease()) { try { await api.release(state.uid, state.lease.leaseId); } finally { state.lease = null; state.leaseWasExpired = false; renderAccountStrip(); } }
   const data = await api.account(uid);
   if (generation !== state.responseGeneration) return;
+  clearNotice();
   state.uid = String(uid); state.data = data; state.lease = null; state.leaseWasExpired = false;
-  state.drafts.clear(); state.selections.clear(); state.pages = {}; abandonReview(); render();
+  state.drafts.clear();
+  state.selections.clear();
+  state.pages = { accounts: state.pages.accounts };
+  return true;
 }
 
 function requireLease() { if (!liveLease()) throw new ApiError('maintenance_required', t("请先进入账号维护。")); }
@@ -469,42 +1185,121 @@ export function buildPreviewSections(changes, catalog) {
 }
 // PREVIEW_DIFF_END
 
+function previewRows(entry, simple) {
+  const item = `<strong>${textNode(entry.name)}</strong>${entry.detail
+    ? `<small class="preview-entry-detail">${textNode(entry.detail)}</small>` : ''}`;
+  return entry.fields.map((field, index) => `<tr>
+    ${index ? '' : `<td rowspan="${entry.fields.length}">${item}</td>`}
+    ${simple ? '' : `<td>${textNode(field.label)}</td>`}
+    <td>${textNode(fmt(field.before))}</td>
+    <td class="preview-after">${textNode(fmt(field.after))}</td>
+  </tr>`).join('');
+}
+
+// A multi-grant can repeat the same starting stats for every new entry.
+// Keep the ownership row for each ID and only share identical initial fields.
+function sharedInitialFields(entries) {
+  const fields = entries[0].fields;
+  if (entries.length < 2 || fields.length < 2 || fields[0].label !== t('持有状态') ||
+      fields[0].before !== t('未拥有') || fields[0].after !== t('已拥有') ||
+      fields.slice(1).some(field => field.before !== '—')) return [];
+  const first = JSON.stringify(fields);
+  return entries.every(entry => JSON.stringify(entry.fields) === first) ? fields.slice(1) : [];
+}
+
 function readablePreview(changes) {
   const sections = buildPreviewSections(changes, state.catalog);
-  if (!sections.length) return `<p class="hint">${t("没有变更。")}</p>`;
-  const total = sections.reduce((count, section) => count + section.entries.length, 0);
-  return `<p class="preview-total">${t("共 {p0} 项实际变更 · {p1} 类数据", {p0: total, p1: sections.length})}</p>${sections.map(section => {
-    const fieldCount = section.entries.reduce((count, entry) => count + entry.fields.length, 0);
-    const table = `<div class="table-wrap preview-table"><table><thead><tr><th>${t("条目")}</th><th>${t("修改项")}</th><th>${t("修改前")}</th><th>${t("修改后")}</th></tr></thead><tbody>${section.entries.map(entry => entry.fields.map((field, index) => `<tr>${index === 0 ? `<td rowspan="${entry.fields.length}"><strong>${textNode(entry.name)}</strong>${entry.detail ? `<small class="preview-entry-detail">${textNode(entry.detail)}</small>` : ''}</td>` : ''}<td>${textNode(field.label)}</td><td>${textNode(typeof field.before === 'number' ? fmt(field.before) : field.before)}</td><td class="preview-after">${textNode(typeof field.after === 'number' ? fmt(field.after) : field.after)}</td></tr>`).join('')).join('')}</tbody></table></div>`;
-    return `<section class="preview-section"><h3>${textNode(section.label)}<span class="pill">${t("{p1} 项 · {p2} 处变化", {p1: section.entries.length, p2: fieldCount})}</span></h3>${section.entries.length > 8 ? `<details class="preview-batch"><summary>${t("展开 {p0} 项变更明细", {p0: section.entries.length})}</summary>${table}</details>` : table}</section>`;
-  }).join('')}`;
+  if (!sections.length) return `<p class="hint">${t('没有变更。')}</p>`;
+  return sections.map(({ label, entries }) => {
+    const initial = sharedInitialFields(entries);
+    const common = initial.length ? `<div class="preview-initial">${initial.map(field =>
+      `<span>${textNode(field.label)} <strong>${textNode(fmt(field.after))}</strong></span>`).join('')}</div>` : '';
+    const rows = initial.length ? entries.map(entry => ({ ...entry, fields: [entry.fields[0]] })) : entries;
+    // Inventory, balances and ownership have just one comparable value.
+    const simple = rows.every(entry => entry.fields.length === 1 &&
+      [t('数量'), t('持有状态')].includes(entry.fields[0].label));
+    const table = `${common}<div class="table-wrap preview-table${simple ? ' simple' : ''}">
+      <table>
+        <thead><tr>
+          <th scope="col">${textNode(label)}</th>
+          ${simple ? '' : `<th scope="col">${t('修改项')}</th>`}
+          <th scope="col">${t('修改前')}</th>
+          <th scope="col">${t('修改后')}</th>
+        </tr></thead>
+        <tbody>${rows.map(entry => previewRows(entry, simple)).join('')}</tbody>
+      </table>
+    </div>`;
+    return `<section class="preview-section" aria-label="${esc(label)}">
+      ${entries.length <= 8 ? table : `<details class="preview-batch" open>
+        <summary>${textNode(label)} · ${t('{p0} 项变更', {p0: entries.length})}</summary>
+        ${table}
+      </details>`}
+    </section>`;
+  }).join('');
+}
+
+function presentReview(title, html, submit, { editor = false, image = '' } = {}) {
+  const dialog = $('#review-dialog');
+  const art = $('#review-art');
+  clearNotice();
+  art.hidden = !image;
+  if (image) art.src = image;
+  else art.removeAttribute('src');
+  $('#review-title').textContent = title;
+  $('#review-body').innerHTML = html;
+  hydrateText($('#review-body'));
+  $('#growth-max').hidden = !editor || !$('#growth-form');
+  $('#review-back').textContent = editor ? t('取消') : t('返回编辑');
+  $('#review-commit').textContent = submit;
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
+  const initial = editor ? $('#review-body input') : $('#review-title');
+  initial?.focus({ preventScroll: true });
+}
+
+function renderCommandReview(presentation) {
+  const account = state.data.account;
+  const target = nameCell(account.name, `UID ${state.uid}`, avatar(account));
+  presentReview(t('确认存档修改'), target + presentation, t('确认写入'));
 }
 
 async function preview(kind, payload, cleanup = null) {
   requireLease();
-  const uid = state.uid; const leaseId = state.lease.leaseId; const generation = state.responseGeneration;
+  const { uid, responseGeneration } = state;
+  const { leaseId } = state.lease;
   const command = { operationId: operationId(), expectedRevision: state.data.revision, kind, payload };
   const result = await api.preview(uid, leaseId, command);
-  if (uid !== state.uid || generation !== state.responseGeneration || !liveLease() || state.lease.leaseId !== leaseId) throw new ApiError('maintenance_required', t("目标或维护状态已变化，请重新预览。"));
+  if (uid !== state.uid || responseGeneration !== state.responseGeneration || !liveLease() || state.lease.leaseId !== leaseId) {
+    throw new ApiError('maintenance_required', t('目标或维护状态已变化，请重新预览。'));
+  }
   const presentation = readablePreview(result.changes);
   state.pending = { type: 'command', uid, command, cleanup, previewChanges: result.changes };
-  $('#review-title').textContent = t("确认存档修改");
-  $('#review-body').innerHTML = `<p class="hint">${t("目标：{p0} · UID {p1}", {p0: textNode(state.data.account.name), p1: esc(state.uid)})}</p>${presentation}<p class="hint">${t("提交后请在游戏中重新登录。")}</p>`;
-  $('#review-commit').textContent = t("确认写入"); $('#review-dialog').showModal();
-  hydrateText($('#review-body'));
+  renderCommandReview(presentation);
+}
+
+function renderCredentialReview() {
+  const { type, name } = state.pending;
+  if (type === 'create') {
+    const body = nameCell(name, t('完成教程后首次进入主页时发放新号特典。'), '');
+    presentReview(t('确认新建账号'), body, t('确认创建'));
+  } else {
+    const account = state.data.account;
+    const body = `${nameCell(account.name, `UID ${state.uid}`, avatar(account))}
+      <p class="warning">${t('旧的引继资料将失效。')}</p>`;
+    presentReview(t('确认重新发行引继资料'), body, t('确认发行'));
+  }
 }
 
 function showCredentialReview(type, name, password) {
   if (type === 'credentials') requireLease();
-  state.pending = { type, uid: state.uid, name, password, operationId: operationId(), expectedRevision: state.data?.revision };
-  $('#review-title').textContent = type === 'create' ? t("确认新建账号") : t("确认重新发行引继资料");
-  $('#review-body').innerHTML = type === 'create' ? `<p>${t("创建账号 ")}<strong>${textNode(name)}</strong>${t("。新号特典会在完成教程后首次进入主页时发放。")}</p>` : `<p>${t("将为 ")}<strong>${textNode(state.data.account.name)}</strong>${t("（UID {p1}）重新发行引继资料。", {p1: esc(state.uid)})}</p>`;
-  const note = document.createElement('p'); note.className = 'warning'; note.textContent = t("请保存成功后显示的引继资料。"); $('#review-body').append(note);
-  hydrateText($('#review-body'));
-  $('#review-commit').textContent = type === 'create' ? t("确认创建") : t("确认发行"); $('#review-dialog').showModal();
+  state.pending = {
+    type, uid: state.uid, name, password, operationId: operationId(), expectedRevision: state.data?.revision
+  };
+  renderCredentialReview();
 }
 
 function showCredentials(credentials, uid = state.uid) {
+  clearNotice();
   const record = credentialRecord({ uid, takeoverId: credentials.takeoverId, password: credentials.password });
   if (!record) throw new ApiError('invalid_credentials', t("请重新发行引继资料。"));
   state.unreadCredentials = record;
@@ -534,39 +1329,115 @@ async function commitPending() {
   abandonReview();
   if (result.credentials) showCredentials(result.credentials, result.uid || pending.uid);
   // The mutation is already durable. Refresh failure must not turn success into a retry invitation.
-  notify(result.replayed ? t("操作已完成。") : t("已保存，请在游戏中重新登录。"));
+  if (!result.credentials) notify(result.replayed ? t("操作已完成。") : t("已保存，请在游戏中重新登录。"));
   try { await refreshData(); } catch (error) { notify(t("已保存；刷新失败，请手动刷新。"), true); }
 }
 
-function openGrowth(category, id) {
+function growthField(key, [min, max], value) {
+  return `<div class="field">
+    <label for="growth-${key}">${growthNames[key]}
+      <small id="range-${key}" data-growth-note="${key}">${min}–${max}</small>
+    </label>
+    <input id="growth-${key}" name="${key}" type="number" inputmode="numeric" step="1" required
+      min="${min}" max="${max}" value="${esc(value)}" aria-describedby="range-${key}">
+  </div>`;
+}
+
+function syncGrowthLimits() {
+  const pending = state.pending;
+  if (pending?.type !== 'growth-editor') return;
+  const step = pending.category === 'cards' ? 'awakening' : 'breakthrough';
+  const field = $(`#growth-${step}`);
+  if (!field?.validity.valid) return;
+  const limits = growthLimits(pending.definition, { [step]: Number(field.value) }, pending.category);
+  for (const [key, [min, max]] of Object.entries(limits)) {
+    if (!Number.isFinite(max)) continue;
+    const input = $(`#growth-${key}`);
+    input.min = min;
+    input.max = max;
+    $(`#range-${key}`).textContent = `${min}–${max}`;
+  }
+}
+
+function openGrowth(category, id, draft = {}) {
   requireLease();
-  const owned = category === 'cards' ? state.data.cards.find(row => row.cardId === Number(id)) : state.data.equipment.find(row => row.id === id);
-  const definition = state.catalog[category].find(row => row.id === (category === 'cards' ? owned.cardId : owned.equipId));
-  if (!definition) throw new ApiError('catalog_unavailable', t("此条目的成长目录不可用。"));
-  const limits = growthLimits(definition, owned, category);
-  state.pending = { type: 'growth-editor', category, id, owned, definition };
-  $('#review-title').textContent = t("{p0} · 成长目标", {p0: names(category, definition.id)});
-  $('#review-body').innerHTML = `<p class="hint">${category === 'cards' ? t("等级和技能上限随觉醒变化。") : t("等级上限随突破变化；保留原有词条。")}</p><form id="growth-form"><div class="grow-editor">${Object.entries(limits).map(([key, [min, max]]) => `<div class="field"><label for="growth-${key}">${growthNames[key]}</label><input id="growth-${key}" name="${key}" type="number" step="1" min="${min}" max="${max}" value="${owned[key]}" required><span class="field-note" data-growth-note="${key}">${t("允许 {p8}–{p9}", {p8: min, p9: max})}</span></div>`).join('')}${category === 'equipment' ? `<label><input type="checkbox" name="locked" ${owned.locked ? 'checked' : ''}>${t(" 锁定装备")}</label>` : ''}</div></form>`;
-  $('#review-commit').textContent = t("预览成长调整"); $('#review-dialog').showModal();
+  const unit = category === 'cards';
+  const owned = unit ? state.data.cards.find(row => row.cardId === Number(id))
+    : state.data.equipment.find(row => row.id === id);
+  const definitionId = unit ? owned?.cardId : owned?.equipId;
+  const definition = state.catalog[category].find(row => row.id === definitionId);
+  if (!definition) throw new ApiError('catalog_unavailable', t('此条目的成长目录不可用。'));
+  const values = { ...owned, ...draft };
+  const limits = growthLimits(definition, values, category);
+  const fields = Object.entries(limits).map(([key, range]) => growthField(key, range, values[key]));
+  const lock = unit ? '' : `<label>
+    <input type="checkbox" name="locked" ${values.locked ? 'checked' : ''}>${t(' 锁定装备')}
+  </label>`;
+  state.pending = { type: 'growth-editor', category, id, definition };
+  presentReview(
+    names(category, definitionId),
+    `<form id="growth-form" class="grow-editor">${fields.join('')}${lock}</form>`,
+    t('预览'), { editor: true, image: `/management/images/${category}/${definitionId}.png` }
+  );
+}
+
+function fillGrowth() {
+  const pending = state.pending;
+  if (pending?.type !== 'growth-editor' || !liveLease()) return;
+  const { definition, category } = pending;
+  const limits = growthLimits(definition, {
+    awakening: definition.maxAwakening, breakthrough: definition.maxBreakthrough
+  }, category);
+  if (Object.values(limits).some(([, cap]) => !Number.isSafeInteger(cap))) {
+    return notify(t('此条目的成长目录不可用。'), true);
+  }
+  for (const [key, [, cap]] of Object.entries(limits)) $(`#growth-${key}`).value = cap;
+  syncGrowthLimits();
 }
 
 async function previewGrowth() {
-  const pending = state.pending; const form = $('#growth-form');
+  const { category, id } = state.pending;
+  const form = $('#growth-form');
   if (!form.reportValidity()) return;
-  const growth = Object.fromEntries([...new FormData(form)].filter(([key]) => key !== 'locked').map(([key, value]) => [key, Number(value)]));
-  if (pending.category === 'equipment') growth.locked = form.elements.locked.checked;
-  const category = pending.category; const id = pending.id;
-  abandonReview();
-  await preview(category === 'cards' ? 'cards.growth' : 'equipment.growth', category === 'cards' ? { cards: [{ cardId: Number(id), ...growth }] } : { equipment: [{ id, ...growth }] });
+  const growth = Object.fromEntries([...new FormData(form)]
+    .filter(([key]) => key !== 'locked')
+    .map(([key, value]) => [key, Number(value)]));
+  if (category === 'cards') {
+    await preview('cards.growth', { cards: [{ cardId: Number(id), ...growth }] });
+  } else {
+    growth.locked = form.elements.locked.checked;
+    await preview('equipment.growth', { equipment: [{ id, ...growth }] });
+  }
 }
 
-function openGrant(id) {
-  requireLease(); state.pending = { type: 'grant-editor', equipId: Number(id) };
+function openGrant(id, draft = {}) {
+  requireLease();
+  const equipId = Number(id);
   const remaining = state.catalog.limits.maxEquipment - state.data.equipment.length;
+  if (remaining <= 0) throw new ApiError('capacity_exceeded', t('装备库存已满'));
   const maximum = Math.min(remaining, state.catalog.limits.maxItemsPerCommand);
-  $('#review-title').textContent = t("添加 {p0}", {p0: names('equipment', id)});
-  $('#review-body').innerHTML = `<form id="grant-form"><div class="field"><label for="grant-quantity">${t("添加数量")}</label><input id="grant-quantity" name="quantity" type="number" min="1" max="${maximum}" value="1" required><span class="field-note">${t("当前库存剩余容量 {p1} 件，本次最多添加 {p2} 件", {p1: remaining, p2: maximum})}</span></div><label class="field-spaced"><input name="locked" type="checkbox">${t(" 添加后锁定")}</label></form>`;
-  $('#review-commit').textContent = t("预览添加装备"); $('#review-dialog').showModal();
+  state.pending = { type: 'grant-editor', equipId };
+  const form = `<form id="grant-form">
+    <div class="field">
+      <label for="grant-quantity">${t('添加数量')}</label>
+      <input id="grant-quantity" name="quantity" type="number" inputmode="numeric"
+        min="1" max="${maximum}" value="${esc(draft.quantity ?? 1)}" required aria-describedby="grant-limit">
+      <span id="grant-limit" class="field-note">${t('当前库存剩余容量 {p1} 件，本次最多添加 {p2} 件', {p1: remaining, p2: maximum})}</span>
+    </div>
+    <label class="field-spaced"><input name="locked" type="checkbox" ${draft.locked ? 'checked' : ''}>${t(' 添加后锁定')}</label>
+  </form>`;
+  presentReview(t('添加 {p0}', {p0: names('equipment', equipId)}), form, t('预览'),
+    { editor: true, image: `/management/images/equipment/${equipId}.png` });
+}
+
+async function previewGrant() {
+  const form = $('#grant-form');
+  if (!form.reportValidity()) return;
+  await preview('equipment.grant', {
+    equipId: state.pending.equipId,
+    quantity: Number(form.elements.quantity.value),
+    locked: form.elements.locked.checked
+  });
 }
 
 async function download(kind) {
@@ -584,13 +1455,31 @@ async function download(kind) {
 }
 
 async function action(name, button) {
-  if (name === 'begin') { state.lease = await api.begin(state.uid); state.leaseWasExpired = false; state.data = await api.account(state.uid); render(); notify(t("已进入维护。")); }
-  else if (name === 'renew') { requireLease(); state.lease = await api.renew(state.uid, state.lease.leaseId); renderAccountStrip(); }
-  else if (name === 'release') { requireLease(); await api.release(state.uid, state.lease.leaseId); state.lease = null; state.leaseWasExpired = false; abandonReview(); render(); notify(t("已释放维护。")); }
+  if (name === 'begin') {
+    state.lease = await api.begin(state.uid);
+    state.leaseWasExpired = false;
+    state.data = await api.account(state.uid);
+    render();
+  } else if (name === 'renew') {
+    requireLease();
+    state.lease = await api.renew(state.uid, state.lease.leaseId);
+  } else if (name === 'release') {
+    requireLease();
+    await api.release(state.uid, state.lease.leaseId);
+    state.lease = null;
+    state.leaseWasExpired = false;
+    abandonReview();
+    render();
+  }
   else if (name === 'expert-period-refresh') await refreshExpertPeriod();
   else if (name === 'expert-period-apply') await applyExpertPeriod();
   else if (name === 'backup' || name === 'export') await download(name);
-  else if (name === 'stamina-full') { putDraft('wallet:stamina', state.data.resources.staminaMax, state.data.resources.stamina); render(); }
+  else if (name === 'stamina-full') {
+    const field = $('#wallet-stamina');
+    field.value = state.data.resources.staminaMax;
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+    if (button.matches(':focus-visible')) field.focus({ preventScroll: true });
+  }
   else if (name === 'wallet-preview') {
     const payload = {}; const limits = state.catalog.limits;
     const submitted = new Map([...state.drafts].filter(([key]) => key.startsWith('wallet:')));
@@ -610,9 +1499,19 @@ async function action(name, button) {
     if (!items.length) throw new ApiError('invalid_request', t("尚未修改道具或材料数量。"));
     if (items.length > state.catalog.limits.maxItemsPerCommand) throw new ApiError('invalid_request', t("每次最多调整 {p0} 项。", {p0: state.catalog.limits.maxItemsPerCommand}));
     await preview('items.set', { items }, () => clearSubmittedDrafts(submitted, originals));
-  } else if (name === 'cards-ensure') {
-    const ids = selectedIds('cards:catalog');
-    await preview('cards.ensure', { cardIds: ids }, () => clearSubmittedSelections('cards:catalog', ids));
+  } else if (name === 'cards-ensure' || name === 'collection-grant' || name === 'fill-missing') {
+    const cards = name === 'cards-ensure' || (name === 'fill-missing' && state.page === 'cards');
+    const category = state.modes.collection;
+    const key = cards ? 'cards:catalog' : `collection:${category}`;
+    const ids = name === 'fill-missing' ? missingIds().slice(0, state.catalog.limits.maxItemsPerCommand) : selectedIds(key);
+    if (!ids.length) return;
+    const cleanup = () => clearSubmittedSelections(key, ids);
+    if (cards) return preview('cards.ensure', { cardIds: ids }, cleanup);
+    const payload = { skins: [], backgroundIds: [], titleIds: [] };
+    if (category === 'skins') {
+      payload.skins = ids.map(id => ({ cardId: state.catalog.skins.find(item => item.id === id).cardId, skinId: id }));
+    } else payload[category === 'backgrounds' ? 'backgroundIds' : 'titleIds'] = ids;
+    await preview('collection.grant', payload, cleanup);
   } else if (name === 'cards-max' || name === 'cards-max-all') {
     const ids = name.endsWith('-all') ? null : selectedIds('cards:owned');
     const submitted = ids || [...selectedSet('cards:owned')];
@@ -621,94 +1520,302 @@ async function action(name, button) {
     const ids = name.endsWith('-all') ? null : selectedIds('equipment:owned', false);
     const submitted = ids || [...selectedSet('equipment:owned')];
     await preview('equipment.max', { equipmentIds: ids }, () => clearSubmittedSelections('equipment:owned', submitted));
+  } else if (name === 'toggle-lock') {
+    const row = state.data.equipment.find(entry => entry.id === button.dataset.equipmentId);
+    if (row) await preview('equipment.lock', { equipmentIds: [row.id], locked: !row.locked });
   } else if (name === 'equipment-lock') {
     const ids = selectedIds('equipment:owned', false);
     await preview('equipment.lock', { equipmentIds: ids, locked: button.dataset.locked === 'true' }, () => clearSubmittedSelections('equipment:owned', ids));
   }
-  else if (name === 'collection-grant') {
-    const category = state.modes.collection; const ids = selectedIds(`collection:${category}`);
-    const payload = { skins: [], backgroundIds: [], titleIds: [] };
-    if (category === 'skins') payload.skins = ids.map(id => { const row = state.catalog.skins.find(item => item.id === id); return { cardId: row.cardId, skinId: row.id }; });
-    else payload[category === 'backgrounds' ? 'backgroundIds' : 'titleIds'] = ids;
-    await preview('collection.grant', payload, () => clearSubmittedSelections(`collection:${category}`, ids));
+}
+
+function navigate(page) {
+  clearNotice();
+  state.page = page;
+  render();
+  document.scrollingElement?.scrollTo?.(0, 0);
+  if (state.page === 'settings') void run(refreshExpertPeriod);
+}
+
+function resetDrafts(prefix) {
+  for (const key of state.drafts.keys()) {
+    if (key.startsWith(prefix)) state.drafts.delete(key);
   }
+  document.querySelectorAll('[data-draft]').forEach(field => {
+    if (field.dataset.draft.startsWith(prefix)) {
+      field.value = field.dataset.original;
+      field.classList.remove('dirty');
+    }
+  });
+  updateDraftCount();
+}
+
+function closeReview(back = false) {
+  const pending = state.pending;
+  if (back && pending?.type === 'command' && liveLease()) {
+    // Restore exactly the values the user previewed, including unsaved lock state.
+    const { kind, payload } = pending.command;
+    if (kind === 'equipment.grant') return openGrant(payload.equipId, payload);
+    if (kind === 'cards.growth') return openGrowth('cards', payload.cards[0].cardId, payload.cards[0]);
+    if (kind === 'equipment.growth') return openGrowth('equipment', payload.equipment[0].id, payload.equipment[0]);
+  }
+  abandonReview();
+  if (back && (pending?.type === 'create' || pending?.type === 'credentials')) openAccountForm(pending.type);
+  else if (pending?.type === 'create') $('#create-form').reset();
 }
 
 document.addEventListener('click', event => {
-  const button = event.target.closest('button'); if (!button || button.disabled) return;
-  if (button.dataset.page) { state.page = button.dataset.page; render(); if (state.page === 'settings') void run(refreshExpertPeriod); }
-  else if (button.dataset.modePage) { state.modes[button.dataset.modePage] = button.dataset.mode; state.pages[button.dataset.modePage] = 1; render(); }
-  else if (button.dataset.pagination) { const key = button.dataset.pagination; state.pages[key] += Number(button.dataset.offset); render(); }
-  else if (button.dataset.selectAccount) {
-    const selection = button.dataset.accountIdentity ? window.getSelection?.() : null;
-    if (selection && String(selection).trim() && selection.containsNode(button, true)) return;
-    run(() => selectAccount(button.dataset.selectAccount));
+  const button = event.target.closest('button');
+  if (!button) {
+    const row = event.target.closest('tr.has-selection');
+    if (!row || event.target.closest('label, input') || window.getSelection?.()?.toString().trim()) return;
+    $('[data-selection]:enabled', row)?.click();
+    return;
   }
-  else if (button.dataset.action) run(() => action(button.dataset.action, button));
-  else if (button.dataset.cardEdit) run(() => openGrowth('cards', button.dataset.cardEdit));
-  else if (button.dataset.equipmentEdit) run(() => openGrowth('equipment', button.dataset.equipmentEdit));
-  else if (button.dataset.equipmentGrant) run(() => openGrant(button.dataset.equipmentGrant));
-  else if (button.dataset.copyCredentials) void copyCredentials(button.dataset.copyCredentials);
-  else if (button.dataset.generatePassword) { const input = document.getElementById(button.dataset.generatePassword); input.value = randomPassword(); notify(t("已生成12位密码。")); }
-  else if (button.hasAttribute('data-close-dialog')) abandonReview();
+  if (button.disabled || button.getAttribute?.('aria-disabled') === 'true') return;
+  const data = button.dataset;
+  if (data.page) navigate(data.page);
+  else if (data.modePage) {
+    clearNotice();
+    state.modes[data.modePage] = data.mode;
+    state.pages[data.modePage] = 1;
+    render();
+    $(`[data-mode-page="${data.modePage}"][data-mode="${data.mode}"]`)?.focus({ preventScroll: true });
+  } else if (data.pagination) {
+    const key = data.pagination;
+    state.pages[key] += Number(data.offset);
+    refreshResults(key);
+    const list = document.getElementById(`results-${key}`);
+    list?.scrollIntoView?.({ block: 'start' });
+    list?.querySelector?.('input:enabled, button:enabled')?.focus({ preventScroll: true });
+  } else if (data.selectAccount) {
+    const selection = data.accountIdentity ? window.getSelection?.() : null;
+    if (selection && String(selection).trim() && selection.containsNode(button, true)) return;
+    run(async () => {
+      if (!await selectAccount(data.selectAccount)) return;
+      if ($('#switch-dialog').open) $('#switch-dialog').close();
+      const page = data.destination;
+      if (page === 'cards' || page === 'equipment') {
+        state.modes[page] = 'owned';
+        state.search[page] = '';
+        state.pages[page] = 1;
+      }
+      if (page) navigate(page);
+      else render();
+    });
+  } else if (button.id === 'selected-account') openSwitcher();
+  else if (data.accountForm) openAccountForm(data.accountForm);
+  else if (data.dismiss) document.getElementById(data.dismiss).close();
+  else if (data.resetDrafts) {
+    const changed = $(`[data-draft^="${data.resetDrafts}"].dirty`);
+    const keyboard = button.matches(':focus-visible');
+    resetDrafts(data.resetDrafts);
+    if (keyboard) (changed || $('#search-items'))?.focus();
+  }
+  else if (data.clearSelection) {
+    const keyboard = button.matches(':focus-visible');
+    selectedSet(data.clearSelection).clear();
+    document.querySelectorAll(`[data-selection="${data.clearSelection}"]`).forEach(box => { box.checked = false; });
+    syncSelectHeaders();
+    const heading = $(`[data-select-visible="${data.clearSelection}"]:enabled`);
+    if (keyboard) (heading || $('[data-search]'))?.focus();
+  } else if (data.reveal) {
+    const field = document.getElementById(data.reveal);
+    const reveal = field.type === 'password';
+    field.type = reveal ? 'text' : 'password';
+    button.setAttribute('aria-pressed', String(reveal));
+    button.innerHTML = icon(reveal ? 'hide' : 'view');
+  } else if (data.action) run(() => action(data.action, button));
+  else if (button.id === 'growth-max') fillGrowth();
+  else if (data.cardEdit) run(() => openGrowth('cards', data.cardEdit));
+  else if (data.equipmentEdit) run(() => openGrowth('equipment', data.equipmentEdit));
+  else if (data.equipmentGrant) run(() => openGrant(data.equipmentGrant));
+  else if (data.copyCredentials) void copyCredentials(data.copyCredentials);
+  else if (data.generatePassword) {
+    document.getElementById(data.generatePassword).value = randomPassword();
+    notify(t('已生成12位密码。'));
+  } else if (button.hasAttribute('data-close-dialog')) closeReview(button.id === 'review-back');
 });
 
+function filterList(input) {
+  if (input.id === 'switch-search') return renderSwitchList();
+  const key = input.dataset.search;
+  if (!key || state.search[key] === input.value) return;
+  state.search[key] = input.value;
+  state.pages[key] = 1;
+  refreshResults(key);
+}
+
+// Replace a stored quantity in one keystroke. Revisiting a draft keeps normal caret behavior.
+document.addEventListener('focusin', event => {
+  const field = event.target;
+  if (field.type === 'number' && field.value === field.defaultValue && !field.classList.contains('dirty')) {
+    field.select();
+  }
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229 || event.repeat || state.loading) return;
+  const input = event.target;
+  if (input.tagName !== 'INPUT') return;
+  let next;
+  if (input.dataset.draft) {
+    const action = input.dataset.draft.startsWith('item:') ? 'items-preview' : 'wallet-preview';
+    next = $(`[data-action="${action}"]`);
+  } else if (input.type === 'number' && ['growth-form', 'grant-form'].includes(input.form?.id)) {
+    next = $('#review-commit');
+  } else if (input.id === 'switch-search' || input.id === 'search-accounts') {
+    const list = input.id === 'switch-search' ? $('#switch-list') : $('#results-accounts');
+    const matches = list.querySelectorAll('.switch-account, .account-identity-button');
+    if (matches.length === 1) next = matches[0];
+  }
+  if (!next || next.disabled) return;
+  event.preventDefault();
+  next.click();
+});
+
+document.addEventListener('compositionend', event => filterList(event.target));
 document.addEventListener('input', event => {
   const input = event.target;
-  if (input.dataset.draft) putDraft(input.dataset.draft, input.value, input.dataset.original);
-  if (input.dataset.search) {
-    const key = input.dataset.search; const position = input.selectionStart;
-    state.search[key] = input.value; state.pages[key] = 1; render();
-    const replacement = document.getElementById(input.id); replacement?.focus(); replacement?.setSelectionRange(position, position);
+  if (input.dataset.draft) {
+    putDraft(input.dataset.draft, input.value, input.dataset.original);
+    input.classList.toggle('dirty', state.drafts.has(input.dataset.draft));
   }
-  if (input.id === 'growth-awakening' || input.id === 'growth-breakthrough') {
-    const pending = state.pending;
-    const current = { awakening: Number($('#growth-awakening')?.value), breakthrough: Number($('#growth-breakthrough')?.value) };
-    for (const [key, [min, max]] of Object.entries(growthLimits(pending.definition, current, pending.category))) {
-      const field = $(`#growth-${key}`); if (field) { field.min = min; field.max = max; $(`[data-growth-note="${key}"]`).textContent = t("允许 {p0}–{p1}", {p0: min, p1: max}); }
-    }
-  }
+  if (!event.isComposing) filterList(input);
+  if (input.id === 'growth-awakening' || input.id === 'growth-breakthrough') syncGrowthLimits();
 });
 
 document.addEventListener('change', event => {
   const input = event.target;
-  if (input.id === 'material-category') { state.materialCategory = input.value; state.pages.items = 1; render(); }
-  if (input.id === 'expert-period-select') { state.expertSelection = input.value; syncSettingsControls(); }
-  if (input.dataset.selection) { const selection = selectedSet(input.dataset.selection); input.checked ? selection.add(input.value) : selection.delete(input.value); render(); }
-  if (input.dataset.selectVisible) { const key = input.dataset.selectVisible; const selection = selectedSet(key); document.querySelectorAll(`[data-selection="${key}"]:not(:disabled)`).forEach(box => { input.checked ? selection.add(box.value) : selection.delete(box.value); }); render(); }
+  if (input.id === 'material-category') {
+    state.materialCategory = input.value;
+    state.pages.items = 1;
+    render();
+    $('#material-category').focus({ preventScroll: true });
+  }
+  if (input.id === 'expert-period-select') {
+    state.expertSelection = input.value;
+    syncSettingsControls();
+  }
+  if (input.dataset.selection) {
+    const selection = selectedSet(input.dataset.selection);
+    input.checked ? selection.add(input.value) : selection.delete(input.value);
+    syncSelectHeaders();
+  }
+  if (input.dataset.selectVisible) {
+    const key = input.dataset.selectVisible;
+    const selection = selectedSet(key);
+    document.querySelectorAll(`[data-selection="${key}"]:not(:disabled)`).forEach(box => {
+      box.checked = input.checked;
+      input.checked ? selection.add(box.value) : selection.delete(box.value);
+    });
+    syncSelectHeaders();
+  }
 });
 
-document.addEventListener('error', event => {
-  const image = event.target;
-  if (image.tagName !== 'IMG' || !image.hasAttribute('data-catalog-thumb')) return;
+function missingImage(image) {
+  if (image.tagName !== 'IMG') return;
+  if (image.hasAttribute('data-portrait')) image.hidden = true;
+  if (!image.hasAttribute('data-catalog-thumb')) return;
   image.hidden = true;
   if (image.nextElementSibling) image.nextElementSibling.hidden = false;
-}, true);
+}
+document.addEventListener('error', event => missingImage(event.target), true);
+document.querySelectorAll('img[data-portrait]').forEach(image => {
+  if (image.complete && !image.naturalWidth) missingImage(image);
+});
 
-$('#login-form').addEventListener('submit', event => { event.preventDefault(); const key = $('#owner-key').value; $('#owner-key').value = ''; run(async () => { await api.login(key); await loadWorkbench(); }); });
+$('#login-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const key = $('#owner-key').value.trim();
+  clearNotice();
+  concealOwnerKey();
+  run(async () => { await api.login(key); await loadWorkbench(); });
+});
 document.addEventListener('submit', event => {
-  if (event.target.id === 'create-form') { event.preventDefault(); const form = event.target; if (!form.reportValidity()) return; const name = form.elements.name.value.trim(); const password = form.elements.password.value; form.elements.password.value = ''; run(() => showCredentialReview('create', name, password)); }
-  if (event.target.id === 'credentials-form') { event.preventDefault(); const form = event.target; if (!form.reportValidity()) return; const password = form.elements.password.value; form.elements.password.value = ''; run(() => showCredentialReview('credentials', '', password)); }
+  const form = event.target;
+  if (form.id === 'growth-form' || form.id === 'grant-form') {
+    event.preventDefault();
+    $('#review-commit').click();
+    return;
+  }
+  if (form.id !== 'create-form' && form.id !== 'credentials-form') return;
+  event.preventDefault();
+  if (state.loading || !form.reportValidity()) return;
+  const create = form.id === 'create-form';
+  const name = create ? form.elements.name.value.trim() : '';
+  if (create && !name) {
+    form.elements.name.value = '';
+    form.reportValidity();
+    return;
+  }
+  const password = form.elements.password.value;
+  form.elements.password.value = '';
+  $('#account-dialog').close();
+  run(() => showCredentialReview(create ? 'create' : 'credentials', name, password));
+});
+
+$('#account-dialog').addEventListener('close', () => {
+  $('#create-password').value = '';
+  $('#reset-password').value = '';
+  if (state.pending?.type !== 'create') $('#create-name').value = '';
+});
+$('#switch-dialog').addEventListener('close', () => {
+  $('#switch-search').value = '';
+  $('#switch-list').replaceChildren();
 });
 $('#review-commit').addEventListener('click', () => run(async () => {
   if (state.pending?.type === 'growth-editor') await previewGrowth();
-  else if (state.pending?.type === 'grant-editor') { const form = $('#grant-form'); if (!form.reportValidity()) return; const payload = { equipId: state.pending.equipId, quantity: Number(form.elements.quantity.value), locked: form.elements.locked.checked }; abandonReview(); await preview('equipment.grant', payload); }
+  else if (state.pending?.type === 'grant-editor') await previewGrant();
   else await commitPending();
 }));
-$('#review-dialog').addEventListener('cancel', () => abandonReview());
+$('#review-dialog').addEventListener('cancel', event => {
+  event.preventDefault();
+  if (!state.loading) closeReview();
+});
 $('#credentials-dialog').addEventListener('cancel', event => { event.preventDefault(); dismissCredentials(); });
 $('#credentials-dismiss').addEventListener('click', dismissCredentials);
-$('#logout').addEventListener('click', () => run(async () => { if (state.drafts.size && !confirm(t("退出会丢弃未保存的修改，继续退出？"))) return; try { await api.logout(); } catch { notify(t("退出请求失败，请检查服务连接。"), true); } finally { dismissCredentials(); showLogin(); } }));
-$('#refresh').addEventListener('click', () => run(async () => { abandonReview(); if (state.page === 'settings') await refreshExpertPeriod(); else await refreshData(); notify(state.drafts.size ? t("已刷新，草稿已保留。") : t("已刷新。")); }));
-window.addEventListener('beforeunload', event => { if (state.drafts.size || liveLease() || state.unreadCredentials) { event.preventDefault(); event.returnValue = ''; } });
+$('#logout').addEventListener('click', () => run(async () => {
+  if (state.drafts.size && !confirm(t('退出会丢弃未保存的修改，继续退出？'))) return;
+  try {
+    await api.logout();
+  } catch {
+    notify(t('退出请求失败，请检查服务连接。'), true);
+  } finally {
+    dismissCredentials();
+    showLogin();
+  }
+}));
+$('#refresh').addEventListener('click', () => run(async () => {
+  abandonReview();
+  if (state.page === 'settings') await refreshExpertPeriod();
+  else await refreshData();
+  notify(state.drafts.size ? t('已刷新，草稿已保留。') : t('已刷新。'));
+}));
+window.addEventListener('beforeunload', event => {
+  if (state.drafts.size || liveLease() || state.unreadCredentials) {
+    event.preventDefault();
+    event.returnValue = '';
+  }
+});
 window.addEventListener('brsf-native-credentials-ready', restoreCredentials);
 window.addEventListener('brsf-management-resume', () => { void resumeManagement(); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') void resumeManagement(); });
-setInterval(() => {
-  if (!state.uid) return;
-  if (state.lease && !liveLease()) { state.lease = null; state.leaseWasExpired = true; abandonReview(); notify(t("维护已到期，请重新进入。"), true); }
-  renderAccountStrip();
-}, 1000);
+function tickLease() {
+  if (!state.lease) return;
+  if (!liveLease()) {
+    state.lease = null;
+    state.leaseWasExpired = true;
+    if (state.pending?.type !== 'create') abandonReview();
+    if ($('#account-dialog').open && !$('#credentials-form').hidden) $('#account-dialog').close();
+    renderAccountStrip();
+    if ($('#maintenance-banner').hidden) notify(t('维护已到期，请重新进入。'), true);
+    return;
+  }
+  const clock = $('#lease-countdown');
+  if (clock) clock.textContent = leaseCountdown();
+}
+setInterval(tickLease, 1000);
 
 function applyStaticLanguage() {
   document.documentElement.lang = getLocale();
@@ -731,11 +1838,8 @@ function restoreFields(fields) {
 function refreshLocalizedDialogs() {
   const pending = state.pending;
   if (pending && $('#review-dialog').open) {
-    if (pending.type === 'command') {
-      $('#review-title').textContent = t('确认存档修改');
-      $('#review-body').innerHTML = `<p class="hint">${t('目标：{p0} · UID {p1}',{p0:textNode(state.data.account.name),p1:esc(state.uid)})}</p>${readablePreview(pending.previewChanges)}<p class="hint">${t('提交后请在游戏中重新登录。')}</p>`;
-      $('#review-commit').textContent = t('确认写入'); hydrateText($('#review-body'));
-    } else if (pending.type === 'create' || pending.type === 'credentials') showCredentialReview(pending.type, pending.name, pending.password);
+    if (pending.type === 'command') renderCommandReview(readablePreview(pending.previewChanges));
+    else if (pending.type === 'create' || pending.type === 'credentials') renderCredentialReview();
     else if (pending.type === 'growth-editor') openGrowth(pending.category, pending.id);
     else if (pending.type === 'grant-editor') openGrant(pending.equipId);
     state.pending = pending;
@@ -753,13 +1857,52 @@ function refreshLanguageUi() {
   applyStaticLanguage();
   if (state.catalog) state.catalog = localizeCatalog(state.rawCatalog || state.catalog);
   if (state.authenticated && state.catalog) render();
-  refreshLocalizedDialogs(); restoreFields(fields);
+  refreshLocalizedDialogs();
+  restoreFields(fields);
+  syncGrowthLimits();
+  if ($('#account-dialog').open) labelAccountForm();
+  if ($('#switch-dialog').open) renderSwitchList();
+  setTheme(document.documentElement.getAttribute('data-theme'));
   if (activeId) document.getElementById(activeId)?.focus();
   if (!$('#notice').hidden) $('#notice').textContent = retranslate($('#notice').textContent);
-  if (state.serverSchema != null) $('#server-status').textContent = t('本机服主 · schema {p0}',{p0:state.serverSchema});
+  if (state.serverSchema != null) renderServerStatus();
+  updateNavigationLabels();
 }
+// The maintenance strip can wrap with narrow windows and longer translations.
+if (typeof ResizeObserver === 'function') {
+  new ResizeObserver(([entry]) => {
+    const topbar = entry.target;
+    topbar.parentElement.style.setProperty('--topbar-height', `${topbar.offsetHeight}px`);
+    topbar.style.setProperty('--maintenance-offset', `${Math.max(0, $('#maintenance-banner').offsetTop - 4)}px`);
+  }).observe($('.topbar'));
+}
+const mobileLayout = window.matchMedia?.('(max-width: 760px)');
+mobileLayout?.addEventListener?.('change', positionPreferences);
+const narrowNavigation = window.matchMedia?.('(max-width: 600px)');
+function updateNavigationLabels() {
+  const compact = {
+    accounts: '选择账号（导航）', resources: '资源（导航）', cards: '兵装',
+    equipment: '装备（导航）', collection: '收藏（导航）', settings: '设置'
+  };
+  document.querySelectorAll('[data-page]').forEach(button => {
+    const title = titles[button.dataset.page];
+    $('[data-i18n]', button).textContent = narrowNavigation?.matches ? t(compact[button.dataset.page]) : title;
+    button.setAttribute('aria-label', title);
+    button.title = title;
+  });
+}
+narrowNavigation?.addEventListener?.('change', updateNavigationLabels);
 onLanguageChange(refreshLanguageUi);
 $('#language-select').addEventListener('change', event => setLanguagePreference(event.target.value));
 applyStaticLanguage();
+updateNavigationLabels();
+let theme;
+try { theme = globalThis.localStorage?.getItem('brsf.theme'); } catch { /* Private browsing. */ }
+setTheme(theme);
+$('#theme-toggle').addEventListener('click', () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  setTheme(next);
+  try { globalThis.localStorage?.setItem('brsf.theme', next); } catch { /* Session only. */ }
+});
 
 run(async () => { const session = await api.session(); if (session.authenticated) await loadWorkbench(); else showLogin(); });

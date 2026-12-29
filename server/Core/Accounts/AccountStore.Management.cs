@@ -56,7 +56,21 @@ public sealed partial class AccountStore
  public ManagementResult ManagementAccounts()=>ManagementRead((c,t)=>
  {
   var actors=new List<(long,string,long)>();using(var q=Command(c,t,"SELECT account_id,player_json,created_at FROM accounts ORDER BY account_id"))using(var r=q.ExecuteReader())while(r.Read())actors.Add((r.GetInt64(0),r.GetString(1),r.GetInt64(2)));
-  return new{items=actors.Select(a=>new{uid=ManagementUid(a.Item2),name=JsonNode.Parse(a.Item2)!["name"]!.GetValue<string>(),rank=JsonNode.Parse(a.Item2)!["rank"]!.GetValue<int>(),createdAt=a.Item3,cardCount=ManagementCount(c,t,"SELECT COUNT(*) FROM owned_cards WHERE account_id=$a",a.Item1),equipmentCount=ManagementCount(c,t,"SELECT COUNT(*) FROM owned_equips WHERE account_id=$a AND is_deleted=0",a.Item1),busy=ManagementBusy(c,t,a.Item1)}).ToArray()};
+  return new
+  {
+   items=actors.Select(a=>
+   {
+    var player=JsonNode.Parse(a.Item2)!;
+    return new
+    {
+     uid=ManagementUid(a.Item2),name=player["name"]!.GetValue<string>(),rank=player["rank"]!.GetValue<int>(),createdAt=a.Item3,
+     profileCardId=ReadUserProfile(c,t,a.Item1)?.CardId,
+     cardCount=ManagementCount(c,t,"SELECT COUNT(*) FROM owned_cards WHERE account_id=$a",a.Item1),
+     equipmentCount=ManagementCount(c,t,"SELECT COUNT(*) FROM owned_equips WHERE account_id=$a AND is_deleted=0",a.Item1),
+     busy=ManagementBusy(c,t,a.Item1)
+    };
+   }).ToArray()
+  };
  });
  private static readonly string[] ManagementRevisionTables=["owned_cards","owned_card_skins","owned_equips","owned_equip_materials","owned_awakenings","owned_consumes","owned_enhances","owned_event_items","owned_backgrounds","owned_titles"];
  private static string Canonical(JsonElement e)=>e.ValueKind switch

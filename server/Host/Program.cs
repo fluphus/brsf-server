@@ -103,7 +103,7 @@ try
     using var content = ArchiveImporter.HasPublishedGeneration(contentRoot) ?
         ImportedContentSnapshot.Open(contentRoot, runtime.Inputs.PathFor("--catalog"), runtime.Overlay, runtime.Inputs.PathFor("--local-content-manifest")) : null;
     var ready = false;
-    object Readiness() => new { format = "brsf-host", formatVersion = 1, hostVersion = "0.1.14", schemaVersion = Brs.Local.Accounts.AccountStore.AccountSchemaVersion,
+    object Readiness() => new { format = "brsf-host", formatVersion = 1, hostVersion = "0.1.15", schemaVersion = Brs.Local.Accounts.AccountStore.AccountSchemaVersion,
         apiReady = ready, adminReady = ready, contentReady = content is not null, tlsEnabled = false,
         gameOrigin = $"http://127.0.0.1:{gamePort}", adminOrigin = $"http://127.0.0.1:{adminPort}",
         resourceRevision = runtime.Overlay.CaptureDynamicContent()?.ResourceRevision ?? runtime.Bootstrap.ResourceRevision,

@@ -21,6 +21,13 @@ public sealed class ManagementAssets
             ("i18n.js", "text/javascript; charset=utf-8"), ("catalog-locales.js", "text/javascript; charset=utf-8"),
             ("api.js", "text/javascript; charset=utf-8"), ("styles.css", "text/css; charset=utf-8")
         }) assets.Add("/" + (name == "index.html" ? "" : name), (ReadResource(name), contentType));
+        using var cover = typeof(ManagementAssets).Assembly.GetManifestResourceStream("Brs.Local.Management.LoginCover.jpg");
+        if (cover is not null)
+        {
+            var bytes = new byte[cover.Length];
+            cover.ReadExactly(bytes);
+            assets.Add("/management/images/login.jpg", (bytes, "image/jpeg"));
+        }
         AddThumbnails(assets);
         AddItemThumbnails(assets);
         return new ManagementAssets(assets);

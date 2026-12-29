@@ -152,7 +152,8 @@ for (const [action, key] of [
 test('equipment grant uses the smaller per-command or remaining inventory cap', async () => {
   const h = load(); h.openGrant(5); assert.match(h.select('#review-body').innerHTML, /max="200"/);
   h.state.data.equipment = new Array(995); h.openGrant(5); assert.match(h.select('#review-body').innerHTML, /max="4"/);
-  h.state.data.equipment = new Array(999); h.openGrant(5); assert.match(h.select('#review-body').innerHTML, /max="0"/);
+  h.state.data.equipment = new Array(999);
+  assert.throws(() => h.openGrant(5), error => error.code === 'capacity_exceeded');
 });
 
 test('create review describes deferred gifts and puts untrusted account name into a text node', async () => {
@@ -429,9 +430,12 @@ test('account UID/name text selection does not change accounts, while its explic
   const row = accountRow(renderedTree(h.renderAccounts()), uid); const name = descendants(row, node => node.matches('.name'))[0];
   h.window.getSelection = () => ({ toString: () => uid, containsNode: node => node.dataset.accountIdentity === 'true' });
   await click(h, name.children[0] || name); assert.equal(h.state.uid, ''); assert.equal(fixture.reads.length, 0);
-  const choice = descendants(row, node => node.tag === 'button' && node.dataset.selectAccount === uid && !node.dataset.accountIdentity)[0];
+  const choice = descendants(row, node => node.dataset.selectAccount === uid && node.dataset.destination === 'resources')[0];
   h.events.get('click')({ target: choice }); h.events.get('click')({ target: choice }); await new Promise(setImmediate);
   assert.equal(h.state.uid, uid); assert.equal(fixture.reads.join(','), uid);
+  assert.equal(h.state.page, 'resources'); assert.equal(h.state.lease, null);
+  const nav = renderedTree(fs.readFileSync(path.join(webRoot, 'index.html'), 'utf8'));
+  await click(h, descendants(nav, node => node.dataset.page === 'accounts')[0]);
   const selected = accountRow(renderedTree(h.renderAccounts()), uid);
   assert.ok(selected.matches('.selected')); assert.ok(descendants(selected, node => node.attrs['aria-pressed'] === 'true').length);
 });
@@ -447,7 +451,7 @@ test('native credential restoration and session refresh do not clear or replace 
   assert.equal(h.state.unreadCredentials.uid, fixture.ids[0]); assert.equal(fixture.reads.join(','), selectedUid);
 });
 
-test('rendered account/material cards keep primary controls visible with zero-min-width layouts at 320/360/fold widths', async () => {
+test('account and material rows keep primary controls reachable at narrow widths', async () => {
   const h = load(); const fixture = accountSelectionFixture(h); const tree = renderedTree(h.renderAccounts());
   const table = descendants(tree, node => node.matches('.accounts-table'))[0]; assert.ok(table);
   for (const uid of fixture.ids) {
@@ -455,7 +459,10 @@ test('rendered account/material cards keep primary controls visible with zero-mi
     const action = descendants(row, node => node.matches('.account-choose'))[0]; assert.ok(action);
     assert.equal(descendants(action, node => node.dataset.selectAccount === uid).length, 1);
   }
-  const css = fs.readFileSync(path.join(webRoot, 'styles.css'), 'utf8'); const start = css.lastIndexOf('@media(max-width:1024px)'); assert.ok(start >= 0);
+  const css = fs.readFileSync(path.join(webRoot, 'styles.css'), 'utf8')
+    .replace(/\s*([:>,(){}])\s*/g, '$1');
+  const start = css.lastIndexOf('@media(max-width:1024px)');
+  assert.ok(start >= 0);
   const mobile = css.slice(start); assert.match(mobile, /\.table-wrap>table\.accounts-table\{[^}]*min-width:0/);
   assert.match(mobile, /\.accounts-table tbody\{[^}]*grid-template-columns:minmax\(0,1fr\)/);
   assert.match(mobile, /\.accounts-table \.account-choose button\{[^}]*width:100%/);
@@ -468,7 +475,7 @@ test('rendered account/material cards keep primary controls visible with zero-mi
   }
   assert.match(mobile, /\.table-wrap>table\.items-table\{[^}]*min-width:0/);
   assert.match(mobile, /\.items-table \.item-target input\{[^}]*width:100%/);
-  for (const width of [320, 360, 673, 841, 1024]) assert.ok(width <= 1024, 'Static card breakpoint covers ' + width + 'px; this is not a browser render claim');
+  for (const width of [320, 360, 673, 841, 1024]) assert.ok(width <= 1024, 'Static layout breakpoint covers ' + width + 'px; this is not a browser render claim');
 });
 
 function materialFixture(h) {

@@ -15,6 +15,12 @@ labels, translations and content policy. Their exact identities remain pinned by
 backend. Original bulk resources, protocol/codec bytes, generated Master templates,
 signing keys, owner credentials and account databases are absent.
 
+During restore, the management project tries to cache this repository's GitHub
+cover under `server/Management/obj/`. Only the pinned SHA-256 match is embedded.
+Pass `-p:FetchLoginCover=false` to restore or build without downloading it. The
+sign-in page uses local game portraits from the imported resource archive when
+the cover is unavailable. The running manager makes no requests to GitHub.
+
 ## Import one resource archive
 
 After building, import the supplied `brs-resources.tar` into a data directory outside

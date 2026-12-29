@@ -54,6 +54,8 @@ try
     Check(new AccountStore(database, inventoryMaterial: materials).Login(uuid).Status == 200, "fresh store reopens persisted account");
     var account = Element(store.ManagementAccounts().Value).GetProperty("items")[0];
     var uid = account.GetProperty("uid").GetString()!;
+    Check(account.GetProperty("profileCardId").ValueKind == JsonValueKind.Null,
+        "an account without units has no profile portrait");
     var lease = Element(store.ManagementBeginMaintenance(uid, "test-owner").Value).GetProperty("leaseId").GetString()!;
     Check(store.Login(uuid).Status == 409, "same store maintenance lease blocks game login");
     Check(store.ManagementEndMaintenance(uid, "other-owner", lease).Status == 409, "lease rejects another owner");
@@ -80,6 +82,15 @@ try
     }
     await using (var response = await Send("HEAD", "/app.js"))
         Check(response.StatusCode == 200 && response.ContentLength > 0 && response.Body.ReadByte() == -1, "HEAD retains asset length with empty body");
+    await using (var response = await Send("GET", "/management/images/login.jpg"))
+    {
+        if (typeof(ManagementAssets).Assembly.GetManifestResourceNames().Contains("Brs.Local.Management.LoginCover.jpg"))
+            Check(response.StatusCode == 200 && response.Headers["Content-Type"].Single() == "image/jpeg" &&
+                Convert.ToHexStringLower(SHA256.HashData(response.Body)) == "48cad306375b55e8626f145265b5c16559d122292af3b6e407e2988ff280b454",
+                "sign-in serves the verified repository cover before authentication");
+        else
+            Check(response.StatusCode == 404, "builds without the cover leave the image route unavailable for the portrait fallback");
+    }
     await using (var response = await Send("GET", "/management/v1/accounts"))
         Check(response.StatusCode == 401, "account projection requires owner session");
     await using (var response = await Send("POST", "/management/v1/session", new { key = ownerKey }, origin: "http://untrusted.example"))
@@ -101,6 +112,19 @@ try
         Check(response.StatusCode == 403, "owner cookie alone cannot bypass CSRF");
     await using (var response = await Send("GET", "/api/user/login"))
         Check(response.StatusCode == 404, "management listener excludes game API");
+
+    Sql("""
+        INSERT INTO owned_cards
+          (account_id,card_id,chara_id,lv,exp,mastery_lv,mastery_exp,awakening_count,main_skill_lv,
+           kill_ability_lv,kill_zone_skill_lv,card_skin_id,home_skin_id,profile_skin_id)
+        SELECT account_id,50010001,1,1,0,1,0,0,1,1,1,500100011,500100011,500100011 FROM accounts
+        UNION ALL
+        SELECT account_id,50010002,2,1,0,1,0,0,1,1,1,500100021,500100021,500100021 FROM accounts;
+        """);
+    int Portrait() => Element(store.ManagementAccounts().Value).GetProperty("items")[0].GetProperty("profileCardId").GetInt32();
+    Check(Portrait() == 50010001, "the first owned unit supplies the fallback portrait");
+    Sql("INSERT INTO user_profiles SELECT account_id,'',50010002,0,0 FROM accounts");
+    Check(Portrait() == 50010002, "the game profile takes precedence over the first owned unit");
 
     var invalidKey = Path.Combine(temporary, "wrong-key.bin"); File.WriteAllBytes(invalidKey, new byte[16]);
     failed = false; try { using var wrong = SupportedClientCipher.Load(invalidKey); } catch (InvalidDataException) { failed = true; }
