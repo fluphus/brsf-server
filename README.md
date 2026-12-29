@@ -12,12 +12,14 @@
 
 ## 下载
 
-在 Android 上游玩，请下载下面的 **两个 APK 和全部四个资源分卷**。
+从 v0.1.14 升级时，结束战斗、退出游戏并停止服务，只需覆盖安装 **BRS 本机服务**。请勿卸载或清除数据，以免丢失存档。
+
+首次在 Android 上游玩，请下载下面的 **两个 APK 和全部四个资源分卷**。
 
 | 用途 | 文件 |
 | --- | --- |
 | 游戏客户端 | [BRSFragment-2.5.0-local-arm64.apk](https://github.com/fluphus/brsf-server/releases/download/v0.1.14/BRSFragment-2.5.0-local-arm64.apk) |
-| BRS 本机服务 | [BRSFragment-LocalHost-0.1.14.apk](https://github.com/fluphus/brsf-server/releases/download/v0.1.14/BRSFragment-LocalHost-0.1.14.apk) |
+| BRS 本机服务 | [BRSFragment-LocalHost-0.1.15.apk](https://github.com/fluphus/brsf-server/releases/download/v0.1.15/BRSFragment-LocalHost-0.1.15.apk) |
 | 资源分卷 1 | [brs-resources.z01](https://github.com/fluphus/brsf-server/releases/download/v0.1.14/brs-resources.z01) |
 | 资源分卷 2 | [brs-resources.z02](https://github.com/fluphus/brsf-server/releases/download/v0.1.14/brs-resources.z02) |
 | 资源分卷 3 | [brs-resources.z03](https://github.com/fluphus/brsf-server/releases/download/v0.1.14/brs-resources.z03) |
@@ -35,7 +37,7 @@
 
 解压和导入期间建议准备约 25 GB 可用空间。导入成功后，可以删除下载分卷及解出的 TAR，宿主会保留已导入资源。
 
-更新时先正常结束战斗、退出游戏并停止本机服务，再覆盖安装新版 APK。资源细节见[资源导入说明](docs/resource-import.md)。
+资源细节见[资源导入说明](docs/resource-import.md)。
 
 ## 仓库内容
 
@@ -53,9 +55,11 @@ docs/      构建与资源导入说明
 
 ## PC 使用
 
-下载 [Windows x64 服务端 ZIP](https://github.com/fluphus/brsf-server/releases/download/v0.1.14/BRSFragment-Server-0.1.14-win-x64.zip) 和上面列出的四个资源分卷。Windows 包内含服务端、网页管理界面和 .NET 运行时。
+下载 [Windows x64 服务端 ZIP](https://github.com/fluphus/brsf-server/releases/download/v0.1.15/BRSFragment-Server-0.1.15-win-x64.zip)，内含服务端、网页管理界面和 .NET 运行时。
 
-解压服务端 ZIP。将四个资源分卷放在同一目录，用支持分卷 ZIP 的工具打开 `brs-resources.zip`，把解出的 `brs-resources.tar` 放到 `Brs.Local.Host.exe` 旁。在服务端目录打开 PowerShell，依次执行：
+从 v0.1.14 升级时，停止服务，备份并保留原来的 `local-data`。解压新版 ZIP 后继续使用原数据目录，无需再次导入资源。
+
+首次使用请下载上面的四个资源分卷。解压服务端 ZIP。将四个资源分卷放在同一目录，用支持分卷 ZIP 的工具打开 `brs-resources.zip`，把解出的 `brs-resources.tar` 放到 `Brs.Local.Host.exe` 旁。在服务端目录打开 PowerShell，依次执行：
 
 ```powershell
 .\Brs.Local.Host.exe --data-directory .\local-data --import-content .\brs-resources.tar

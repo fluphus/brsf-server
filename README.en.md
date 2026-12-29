@@ -12,12 +12,14 @@ An unofficial server for Black Rock Shooter Fragment. Run it on a PC or through 
 
 ## Downloads
 
-To play on Android, download **both APKs and all four resource volumes**.
+To upgrade from v0.1.14, finish your battle, close the game and stop the service. Install only **BRS Local Host** over the existing app. Do not uninstall it or clear app data, as this deletes local saves.
+
+For a first install on Android, download **both APKs and all four resource volumes**.
 
 | Purpose | File |
 | --- | --- |
 | Game client | [BRSFragment-2.5.0-local-arm64.apk](https://github.com/fluphus/brsf-server/releases/download/v0.1.14/BRSFragment-2.5.0-local-arm64.apk) |
-| BRS local host | [BRSFragment-LocalHost-0.1.14.apk](https://github.com/fluphus/brsf-server/releases/download/v0.1.14/BRSFragment-LocalHost-0.1.14.apk) |
+| BRS local host | [BRSFragment-LocalHost-0.1.15.apk](https://github.com/fluphus/brsf-server/releases/download/v0.1.15/BRSFragment-LocalHost-0.1.15.apk) |
 | Resource volume 1 | [brs-resources.z01](https://github.com/fluphus/brsf-server/releases/download/v0.1.14/brs-resources.z01) |
 | Resource volume 2 | [brs-resources.z02](https://github.com/fluphus/brsf-server/releases/download/v0.1.14/brs-resources.z02) |
 | Resource volume 3 | [brs-resources.z03](https://github.com/fluphus/brsf-server/releases/download/v0.1.14/brs-resources.z03) |
@@ -35,13 +37,13 @@ Import resources once. For later sessions, start the local host service before o
 
 Allow about 25 GB of free space during extraction and import. After a successful import, you can delete the downloaded volumes and extracted TAR. The host retains the imported resources.
 
-To update, finish your battle, close the game, stop the host service, and install the new APKs over the existing apps.
-
 ## Windows server
 
-Download the [Windows x64 server ZIP](https://github.com/fluphus/brsf-server/releases/download/v0.1.14/BRSFragment-Server-0.1.14-win-x64.zip) and the four resource volumes listed above. The Windows package includes the server, browser management interface, and .NET runtime.
+Download the [Windows x64 server ZIP](https://github.com/fluphus/brsf-server/releases/download/v0.1.15/BRSFragment-Server-0.1.15-win-x64.zip). It includes the server, browser management interface and .NET runtime.
 
-Unzip the server package. Put all four resource volumes in one folder and open `brs-resources.zip` with a split ZIP extractor. Place the extracted `brs-resources.tar` next to `Brs.Local.Host.exe`, then open PowerShell in that folder and run:
+To upgrade from v0.1.14, stop the server, back up and keep `local-data`, then extract the new ZIP and use the same data directory. You can skip the import step.
+
+For a first install, download all four resource volumes listed above. Unzip the server package. Put all four resource volumes in one folder and open `brs-resources.zip` with a split ZIP extractor. Place the extracted `brs-resources.tar` next to `Brs.Local.Host.exe`, then open PowerShell in that folder and run:
 
 ```powershell
 .\Brs.Local.Host.exe --data-directory .\local-data --import-content .\brs-resources.tar

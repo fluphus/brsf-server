@@ -12,12 +12,14 @@
 
 ## ダウンロード
 
-Android でプレイするには、**APK 2 個とリソース分割ファイル 4 個すべて**をダウンロードしてください。
+v0.1.14 から更新する場合は、戦闘を終えてゲームを閉じ、サービスを停止してから **BRS ローカルサービス** だけを上書きインストールします。セーブデータが消えるため、アンインストールやデータの消去はしないでください。
+
+Android で初めてプレイする場合は、**APK 2 個とリソース分割ファイル 4 個すべて**をダウンロードしてください。
 
 | 用途 | ファイル |
 | --- | --- |
 | ゲームクライアント | [BRSFragment-2.5.0-local-arm64.apk](https://github.com/fluphus/brsf-server/releases/download/v0.1.14/BRSFragment-2.5.0-local-arm64.apk) |
-| BRS ローカルサービス | [BRSFragment-LocalHost-0.1.14.apk](https://github.com/fluphus/brsf-server/releases/download/v0.1.14/BRSFragment-LocalHost-0.1.14.apk) |
+| BRS ローカルサービス | [BRSFragment-LocalHost-0.1.15.apk](https://github.com/fluphus/brsf-server/releases/download/v0.1.15/BRSFragment-LocalHost-0.1.15.apk) |
 | リソース分割ファイル 1 | [brs-resources.z01](https://github.com/fluphus/brsf-server/releases/download/v0.1.14/brs-resources.z01) |
 | リソース分割ファイル 2 | [brs-resources.z02](https://github.com/fluphus/brsf-server/releases/download/v0.1.14/brs-resources.z02) |
 | リソース分割ファイル 3 | [brs-resources.z03](https://github.com/fluphus/brsf-server/releases/download/v0.1.14/brs-resources.z03) |
@@ -35,13 +37,13 @@ Android でプレイするには、**APK 2 個とリソース分割ファイル 
 
 解凍と取り込みのため、約 25 GB の空き容量を用意してください。取り込み完了後は、ダウンロードした分割ファイルと TAR を削除できます。取り込んだリソースはホスト内に保存されます。
 
-更新時は戦闘を正常に終了し、ゲームとホストのサービスを終了してから、新しい APK を上書きインストールしてください。
-
 ## Windows 版サーバー
 
-[Windows x64 サーバー ZIP](https://github.com/fluphus/brsf-server/releases/download/v0.1.14/BRSFragment-Server-0.1.14-win-x64.zip) と、上記のリソース分割ファイル 4 個をダウンロードします。Windows 版にはサーバー、ブラウザー管理画面、.NET ランタイムが含まれます。
+[Windows x64 サーバー ZIP](https://github.com/fluphus/brsf-server/releases/download/v0.1.15/BRSFragment-Server-0.1.15-win-x64.zip) をダウンロードします。サーバー、ブラウザー管理画面、.NET ランタイムが含まれます。
 
-サーバー ZIP を解凍します。分割ファイルを同じフォルダーに置き、分割 ZIP 対応ツールで `brs-resources.zip` を開きます。取り出した `brs-resources.tar` を `Brs.Local.Host.exe` と同じフォルダーに置き、そこで PowerShell を開いて次のコマンドを順に実行します。
+v0.1.14 から更新する場合はサーバーを停止し、既存の `local-data` をバックアップして残します。新しい ZIP を展開し、元のデータディレクトリを指定すれば、リソースの再取り込みは不要です。
+
+初回は上記のリソース分割ファイル 4 個もダウンロードします。サーバー ZIP を解凍します。分割ファイルを同じフォルダーに置き、分割 ZIP 対応ツールで `brs-resources.zip` を開きます。取り出した `brs-resources.tar` を `Brs.Local.Host.exe` と同じフォルダーに置き、そこで PowerShell を開いて次のコマンドを順に実行します。
 
 ```powershell
 .\Brs.Local.Host.exe --data-directory .\local-data --import-content .\brs-resources.tar
